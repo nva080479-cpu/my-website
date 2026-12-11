@@ -1,0 +1,1370 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lịch Đinh Mùi 2027</title>
+<meta name="claude:search" content="Lịch vạn niên năm 2027 (Đinh Mùi) với âm lịch, ngày lễ và Tết có chi tiết, ngày hoàng đạo hắc đạo, trực, sao, giờ tốt. Chấm điểm ngày tốt xấu theo việc như khai trương, xây nhà, xuất hành, cưới hỏi. Nhập ngày giờ sinh để xem tuổi, mệnh, hạn năm và lập lá số tử vi. Có công cụ đổi ngày âm dương và đếm ngược Tết.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap">
+<style>
+/* Bố cục: thanh tab dính trên cùng; lịch tháng là trung tâm, mỗi ô là một tờ lịch bloc thu nhỏ; chi tiết mở thành tờ bloc đầy đủ. */
+:root {
+  --bg: #F1F3EF; --surface: #FBFCFA; --surface-2: #E6EAE4; --ink: #14201B; --muted: #56655E; --line: #D3D9D2;
+  --red: #B3261E; --red-ink: #FFFFFF; --red-soft: #F6E1DD;
+  --jade: #1B7A5A; --jade-ink: #FFFFFF; --jade-soft: #D8EEE4;
+  --amber: #86570A; --amber-soft: #F6E8C8;
+  --focus: #1B5FB3; --scrim: rgba(12, 19, 17, .55);
+  --shadow: 0 1px 2px rgba(20, 32, 27, .06), 0 10px 30px rgba(20, 32, 27, .08);
+  --f-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
+  --f-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1311; --surface: #141D19; --surface-2: #1C2823; --ink: #E5ECE7; --muted: #9BABA3; --line: #27342E;
+    --red: #FF7A68; --red-ink: #2A0A06; --red-soft: #3A1C18;
+    --jade: #52C79F; --jade-ink: #06241A; --jade-soft: #14312A;
+    --amber: #E6B955; --amber-soft: #35290F;
+    --focus: #7DB3FF; --scrim: rgba(0, 0, 0, .65);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1311; --surface: #141D19; --surface-2: #1C2823; --ink: #E5ECE7; --muted: #9BABA3; --line: #27342E;
+  --red: #FF7A68; --red-ink: #2A0A06; --red-soft: #3A1C18;
+  --jade: #52C79F; --jade-ink: #06241A; --jade-soft: #14312A;
+  --amber: #E6B955; --amber-soft: #35290F;
+  --focus: #7DB3FF; --scrim: rgba(0, 0, 0, .65);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-body); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* thanh trên */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; padding-block: 10px; }
+.brand { font: 800 19px/1 var(--f-display); letter-spacing: -.02em; white-space: nowrap; }
+.brand b { color: var(--red); font-weight: 800; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.tab:hover { background: var(--surface-2); color: var(--ink); }
+.tab[aria-current="page"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 640px) { .top .wrap { gap: 10px; } .brand { font-size: 16px; } .brand span { display: none; } }
+
+main { padding-block: 22px 56px; }
+.view { display: none; }
+.view.on { display: block; }
+.sec-title { font-size: 22px; margin-bottom: 4px; }
+.sec-sub { color: var(--muted); margin-bottom: 16px; max-width: 70ch; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 20px; align-items: stretch; margin-bottom: 22px; }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -.03em; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero p.lead { color: var(--muted); margin-top: 10px; max-width: 56ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--surface-2); font-size: 13px; font-weight: 500; }
+.count { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.count .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.count .big { font: 800 56px/1 var(--f-display); color: var(--red); letter-spacing: -.03em; }
+.count .big small { font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+.count .d { color: var(--muted); font-size: 13px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--jade); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 14px; } .hero p.lead, .hero .chips { display: none; } .hero h1 { font-size: 30px; } .count { padding: 12px 16px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; } .count .k { flex: 1 0 100%; } .count .big { font-size: 38px; } .count .d { flex: 1 1 140px; } }
+
+/* điều khiển lịch */
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.mnav { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mtitle { font: 800 26px/1.1 var(--f-display); letter-spacing: -.02em; }
+.mlunar { color: var(--muted); font-size: 13px; }
+.ibtn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 18px; }
+.ibtn:hover { background: var(--surface-2); }
+.months { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: thin; }
+.mbtn { flex: 0 0 auto; min-width: 46px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 13px; }
+.mbtn:hover { background: var(--surface-2); }
+.mbtn[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .lbl { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .03em; }
+.in { height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); width: 100%; min-width: 0; }
+select.in { padding-right: 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.row > .field { flex: 1 1 160px; }
+.check { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; }
+.check input { width: 18px; height: 18px; accent-color: var(--jade); }
+
+/* lưới lịch */
+.cal-wrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--line); box-shadow: var(--shadow); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; }
+.dow { background: var(--surface-2); text-align: center; padding: 8px 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dow.we { color: var(--red); }
+.cell { position: relative; background: var(--surface); border: 0; text-align: left; min-height: 96px; padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; border-radius: 0; }
+.cell.empty { background: var(--bg); cursor: default; }
+.cell:not(.empty):hover { background: var(--surface-2); }
+.cell .sd { font: 700 22px/1 var(--f-display); letter-spacing: -.02em; }
+.cell.sun .sd, .cell.off .sd { color: var(--red); }
+.cell .ld { position: absolute; right: 8px; bottom: 6px; font-size: 12px; color: var(--muted); }
+.cell .ld.first { color: var(--red); font-weight: 700; }
+.cell .hd { position: absolute; right: 8px; top: 8px; width: 9px; height: 9px; border-radius: 50%; }
+.cell .hd.y { background: var(--jade); }
+.cell .hd.n { border: 1.5px solid var(--muted); opacity: .7; }
+.cell .ev { margin-top: auto; padding-right: 30px; font-size: 11px; line-height: 1.25; font-weight: 600; color: var(--red); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cell .ev.soft { color: var(--muted); font-weight: 500; }
+.cell .tag { position: absolute; left: 8px; bottom: 6px; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: var(--red-soft); color: var(--red); }
+.cell.today { box-shadow: inset 0 0 0 2px var(--focus); }
+.cell.off { background: color-mix(in srgb, var(--red-soft) 55%, var(--surface)); }
+.cell.hl-great { background: var(--jade-soft); box-shadow: inset 0 0 0 2px var(--jade); }
+.cell.hl-good { background: var(--jade-soft); }
+.cell.hl-bad { background: repeating-linear-gradient(135deg, var(--surface) 0 6px, var(--surface-2) 6px 7px); }
+.cell .star { position: absolute; left: 8px; top: 34px; font-size: 11px; font-weight: 700; color: var(--jade); }
+@media (max-width: 640px) {
+  .cell { min-height: 62px; padding: 5px 4px 4px; align-items: center; }
+  .cell .sd { font-size: 17px; }
+  .cell .ld { position: static; font-size: 10px; }
+  .cell .hd { top: 4px; right: 4px; width: 7px; height: 7px; }
+  .cell .ev, .cell .tag { display: none; }
+  .cell.hasev::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red); margin-top: 2px; }
+  .cell .star { left: 4px; top: 4px; }
+  .mtitle { font-size: 21px; }
+}
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+.legend .y { background: var(--jade); } .legend .n { border: 1.5px solid var(--muted); } .legend .r { background: var(--red); border-radius: 2px; }
+
+/* danh sách */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.panel + .panel { margin-top: 16px; }
+.panel h3 { font-size: 18px; margin-bottom: 10px; }
+.evlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+.evrow { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.evrow:hover { border-color: var(--muted); background: var(--surface-2); }
+.evd { flex: 0 0 auto; width: 46px; text-align: center; line-height: 1.1; }
+.evd b { display: block; font: 800 20px/1 var(--f-display); }
+.evd span { font-size: 11px; color: var(--muted); }
+.evt { min-width: 0; }
+.evt strong { display: block; font-size: 14px; font-weight: 600; }
+.evt span { font-size: 12.5px; color: var(--muted); }
+.evrow.red .evd b { color: var(--red); }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.p-great { background: var(--jade); color: var(--jade-ink); }
+.p-good { background: var(--jade-soft); color: var(--jade); }
+.p-ok { background: var(--surface-2); color: var(--muted); }
+.p-bad { background: var(--amber-soft); color: var(--amber); }
+.p-awful { background: var(--red-soft); color: var(--red); }
+.p-red { background: var(--red-soft); color: var(--red); }
+.p-jade { background: var(--jade-soft); color: var(--jade); }
+.p-gray { background: var(--surface-2); color: var(--muted); }
+
+/* kỳ nghỉ */
+.blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; margin-bottom: 22px; }
+.block { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.block h3 { font-size: 17px; }
+.block .range { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.block .range b { font: 800 26px/1 var(--f-display); letter-spacing: -.02em; }
+.block .range span { color: var(--muted); font-size: 13px; }
+.block p { font-size: 13.5px; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.fbtn { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; }
+.fbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mgroup { margin-bottom: 18px; }
+.mgroup h3 { font-size: 15px; color: var(--muted); font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* modal */
+.scrim { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: max(16px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.scrim.on { display: flex; }
+.sheet { background: var(--surface); width: min(100%, 720px); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; margin: auto 0; }
+.sheet-top { background: var(--red); color: var(--red-ink); padding: 14px 20px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.sheet-top .bn { font: 800 84px/0.9 var(--f-display); letter-spacing: -.05em; }
+.sheet-top .mo { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; opacity: .9; }
+.sheet-top .wd { font: 700 22px/1.15 var(--f-display); }
+.sheet-top .lu { font-size: 14px; opacity: .95; margin-top: 2px; }
+.sheet-top .cc { font-size: 12.5px; opacity: .9; margin-top: 4px; }
+.xbtn { align-self: start; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; color: inherit; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.xbtn:hover { background: rgba(255, 255, 255, .18); }
+.sheet-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 18px; }
+.sheet h4 { font: 700 13px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.score-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.sc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.sc:first-child { border-top: 0; }
+.sc.focus { background: var(--jade-soft); }
+.sc .n { font-weight: 600; font-size: 14px; }
+.sc .why { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+.sc .r { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.sc .v { font-weight: 700; font-size: 13px; min-width: 28px; text-align: right; }
+.hours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.hr { text-align: center; padding: 6px 2px; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 12px; line-height: 1.25; }
+.hr b { display: block; font-size: 14px; }
+.hr.g { background: var(--jade-soft); color: var(--jade); }
+@media (max-width: 520px) { .hours { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sheet-top .bn { font-size: 64px; } .sheet-top { gap: 12px; padding: 12px 14px 14px; } .sheet-body { padding: 16px 14px 18px; } }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.kv { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.kv .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kv .v { font-weight: 600; }
+.note { font-size: 13px; color: var(--muted); }
+.warn { background: var(--amber-soft); color: var(--amber); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+.sheet-foot { display: flex; justify-content: space-between; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg); }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 14px; }
+.btn:hover { background: var(--surface-2); }
+.btn.pri { background: var(--jade); color: var(--jade-ink); border-color: var(--jade); }
+.btn.pri:hover { filter: brightness(1.08); }
+.btn.red { background: var(--red); color: var(--red-ink); border-color: var(--red); }
+
+/* tìm ngày */
+.finder-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .finder-grid { grid-template-columns: minmax(0, 1fr); } }
+.rrow { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 8px; }
+.rrow:hover { background: var(--surface-2); }
+.rrow .dd { text-align: center; line-height: 1.1; }
+.rrow .dd b { display: block; font: 800 26px/1 var(--f-display); }
+.rrow .dd span { font-size: 11px; color: var(--muted); }
+.rrow .tx { min-width: 0; font-size: 13px; color: var(--muted); }
+.rrow .tx strong { color: var(--ink); font-size: 14px; display: block; }
+.rrow .rt { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.empty-state { padding: 26px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+
+/* tử vi */
+.tv-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .tv-grid { grid-template-columns: minmax(0, 1fr); } }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg label { text-align: center; padding: 9px 6px; font-size: 14px; font-weight: 600; cursor: pointer; border-left: 1px solid var(--line); }
+.seg label:first-child { border-left: 0; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg input:checked + span { color: var(--jade-ink); }
+.seg label:has(input:checked) { background: var(--jade); color: var(--jade-ink); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+.sample { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--amber-soft); color: var(--amber); margin-bottom: 10px; }
+.who { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: baseline; margin-bottom: 14px; }
+.who h2 { font-size: 28px; }
+.kvgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.cuu { display: flex; flex-direction: column; gap: 6px; }
+.chart-scroll { overflow-x: auto; border-radius: 12px; }
+.chart { display: grid; grid-template-columns: repeat(4, minmax(132px, 1fr)); grid-template-rows: repeat(4, minmax(122px, auto)); gap: 1px; background: var(--line); border: 1px solid var(--line); min-width: 560px; border-radius: 12px; overflow: hidden; }
+.pal { background: var(--surface); padding: 6px 7px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pal.menh { background: var(--jade-soft); }
+.pal.than { box-shadow: inset 0 0 0 2px var(--amber); }
+.pal .ph { display: flex; justify-content: space-between; gap: 4px; align-items: baseline; }
+.pal .cn { font-weight: 700; color: var(--muted); font-size: 11px; }
+.pal .cg { font-weight: 700; font-size: 12.5px; }
+.pal .st { font-weight: 700; font-size: 12.5px; line-height: 1.3; }
+.pal .mi { color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.pal .bd { color: var(--red); font-size: 11.5px; line-height: 1.3; font-weight: 600; }
+.pal .dh { margin-top: auto; font-size: 10.5px; color: var(--muted); }
+.pal .tg { font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; background: var(--amber-soft); color: var(--amber); margin-left: 4px; }
+.pal-center { grid-column: 2 / span 2; grid-row: 2 / span 2; background: var(--surface); padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-size: 13px; }
+.pal-center h3 { font-size: 18px; }
+.read { display: flex; flex-direction: column; gap: 12px; }
+.read .it { border-left: 3px solid var(--jade); padding: 2px 0 2px 12px; }
+.read .it strong { display: block; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.tbl th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.tools .panel + .panel { margin-top: 0; }
+@media (max-width: 860px) { .tools { grid-template-columns: minmax(0, 1fr); } }
+.out { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--surface-2); font-size: 14px; }
+footer { color: var(--muted); font-size: 12.5px; padding-block: 8px 40px; border-top: 1px solid var(--line); }
+footer .wrap > p { max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Lịch <b>Đinh Mùi</b> <span>2027</span></div>
+    <nav class="tabs" id="tabs" aria-label="Các mục">
+      <button class="tab" data-tab="lich">Lịch tháng</button>
+      <button class="tab" data-tab="le">Ngày lễ, Tết</button>
+      <button class="tab" data-tab="ngay-tot">Tìm ngày tốt</button>
+      <button class="tab" data-tab="tu-vi">Tuổi và tử vi</button>
+      <button class="tab" data-tab="cong-cu">Công cụ</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section class="view" id="v-lich" aria-label="Lịch tháng"></section>
+  <section class="view" id="v-le" aria-label="Ngày lễ, Tết"></section>
+  <section class="view" id="v-ngay-tot" aria-label="Tìm ngày tốt"></section>
+  <section class="view" id="v-tu-vi" aria-label="Tuổi và tử vi"></section>
+  <section class="view" id="v-cong-cu" aria-label="Công cụ"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Lịch âm tính theo giờ Việt Nam (UTC+7) bằng thuật toán thiên văn, đã đối chiếu với các mốc Tết Đinh Mùi (6/2/2027), Lập xuân (4/2/2027) và Giỗ Tổ (16/4/2027). Ngày tốt xấu, tử vi và hạn năm dựa trên kinh nghiệm dân gian, các trường phái và sách lịch khác nhau có thể cho kết quả khác. Nội dung chỉ để tham khảo, không thay cho tư vấn chuyên môn. Lịch nghỉ lễ do cơ quan nhà nước công bố là căn cứ chính thức.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"></div></div>
+
+<script>
+/* ===== Bộ máy lịch âm dương Việt Nam (UTC+7), can chi, trực, tú, tiết khí ===== */
+var LichVN = (function () {
+  var TZ = 7;
+  function INT(d) { return Math.floor(d); }
+  function jdFromDate(dd, mm, yy) {
+    var a = INT((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+    var jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    return jd;
+  }
+  function jdToDate(jd) {
+    var a, b, c;
+    if (jd > 2299160) { a = jd + 32044; b = INT((4 * a + 3) / 146097); c = a - INT(b * 146097 / 4); }
+    else { b = 0; c = jd + 32082; }
+    var d = INT((4 * c + 3) / 1461), e = c - INT(1461 * d / 4), m = INT((5 * e + 2) / 153);
+    return [e - INT((153 * m + 2) / 5) + 1, m + 3 - 12 * INT(m / 10), b * 100 + d - 4800 + INT(m / 10)];
+  }
+  function NewMoon(k) {
+    var T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
+    var Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    var M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    var Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    var F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    var C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+    C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    var dt = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+                     : -0.000278 + 0.000265 * T + 0.000262 * T2;
+    return Jd1 + C1 - dt;
+  }
+  function SunLongitude(jdn) {
+    var T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = Math.PI / 180;
+    var M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    var L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    var DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    var L = (L0 + DL) * dr;
+    return L - Math.PI * 2 * INT(L / (Math.PI * 2));
+  }
+  function sunDeg(jd) { return SunLongitude(jd - 0.5 - TZ / 24) * 180 / Math.PI; }
+  function sunMajor(jd) { return INT(SunLongitude(jd - 0.5 - TZ / 24) / Math.PI * 6); }
+  function newMoonDay(k) { return INT(NewMoon(k) + 0.5 + TZ / 24); }
+  function lunarMonth11(yy) {
+    var off = jdFromDate(31, 12, yy) - 2415021, k = INT(off / 29.530588853), nm = newMoonDay(k);
+    if (sunMajor(nm) >= 9) nm = newMoonDay(k - 1);
+    return nm;
+  }
+  function leapOffset(a11) {
+    var k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5), last = 0, i = 1, arc = sunMajor(newMoonDay(k + i));
+    do { last = arc; i++; arc = sunMajor(newMoonDay(k + i)); } while (arc != last && i < 14);
+    return i - 1;
+  }
+  function solar2lunar(dd, mm, yy) {
+    var dayNumber = jdFromDate(dd, mm, yy), k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+    var monthStart = newMoonDay(k + 1);
+    if (monthStart > dayNumber) monthStart = newMoonDay(k);
+    var a11 = lunarMonth11(yy), b11 = a11, lunarYear;
+    if (a11 >= monthStart) { lunarYear = yy; a11 = lunarMonth11(yy - 1); }
+    else { lunarYear = yy + 1; b11 = lunarMonth11(yy + 1); }
+    var lunarDay = dayNumber - monthStart + 1, diff = INT((monthStart - a11) / 29), leap = 0, lunarMonth = diff + 11;
+    if (b11 - a11 > 365) {
+      var ld = leapOffset(a11);
+      if (diff >= ld) { lunarMonth = diff + 10; if (diff == ld) leap = 1; }
+    }
+    if (lunarMonth > 12) lunarMonth -= 12;
+    if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+    return { d: lunarDay, m: lunarMonth, y: lunarYear, leap: leap };
+  }
+  function lunar2solar(ld, lm, ly, leap) {
+    var a11, b11;
+    if (lm < 11) { a11 = lunarMonth11(ly - 1); b11 = lunarMonth11(ly); }
+    else { a11 = lunarMonth11(ly); b11 = lunarMonth11(ly + 1); }
+    var k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853), off = lm - 11;
+    if (off < 0) off += 12;
+    if (b11 - a11 > 365) {
+      var lo = leapOffset(a11), lmth = lo - 2;
+      if (lmth < 0) lmth += 12;
+      if (leap != 0 && lm != lmth) return null;
+      else if (leap != 0 || off >= lo) off += 1;
+    }
+    var ms = newMoonDay(k + off);
+    return jdToDate(ms + ld - 1);
+  }
+
+  var CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+  var CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+  var CON_GIAP = ['Chuột', 'Trâu', 'Hổ', 'Mèo', 'Rồng', 'Rắn', 'Ngựa', 'Dê', 'Khỉ', 'Gà', 'Chó', 'Lợn'];
+  var THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+  var TERMS = ['Xuân phân', 'Thanh minh', 'Cốc vũ', 'Lập hạ', 'Tiểu mãn', 'Mang chủng', 'Hạ chí', 'Tiểu thử', 'Đại thử', 'Lập thu', 'Xử thử', 'Bạch lộ', 'Thu phân', 'Hàn lộ', 'Sương giáng', 'Lập đông', 'Tiểu tuyết', 'Đại tuyết', 'Đông chí', 'Tiểu hàn', 'Đại hàn', 'Lập xuân', 'Vũ thủy', 'Kinh trập'];
+  var TRUC = ['Kiến', 'Trừ', 'Mãn', 'Bình', 'Định', 'Chấp', 'Phá', 'Nguy', 'Thành', 'Thu', 'Khai', 'Bế'];
+  var THAN = ['Thanh Long', 'Minh Đường', 'Thiên Hình', 'Chu Tước', 'Kim Quỹ', 'Bảo Quang', 'Bạch Hổ', 'Ngọc Đường', 'Thiên Lao', 'Huyền Vũ', 'Tư Mệnh', 'Câu Trận'];
+  var THAN_HD = [1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0];
+  var GIO_HD = [[0, 1, 3, 6, 8, 9], [2, 3, 5, 8, 10, 11], [0, 1, 4, 5, 7, 10], [0, 2, 3, 6, 7, 9], [2, 4, 5, 8, 9, 11], [1, 4, 6, 7, 10, 11]];
+  var GIO_TXT = ['23h–1h', '1h–3h', '3h–5h', '5h–7h', '7h–9h', '9h–11h', '11h–13h', '13h–15h', '15h–17h', '17h–19h', '19h–21h', '21h–23h'];
+  var TU = [
+    ['Giác', 'Mộc', 'Giao', 1, 'Tốt cho cưới hỏi, xây dựng, khởi công. Kỵ an táng.'],
+    ['Cang', 'Kim', 'Long', -1, 'Kỵ xây cất, cưới gả, an táng. Nên tránh việc lớn.'],
+    ['Đê', 'Thổ', 'Lạc', -1, 'Kỵ khởi công, cưới gả, xây dựng, xuất hành.'],
+    ['Phòng', 'Nhật', 'Thố', 1, 'Sao tốt, hợp cưới hỏi, xây dựng, xuất hành, khai trương.'],
+    ['Tâm', 'Nguyệt', 'Hồ', -1, 'Kỵ việc lớn: cưới gả, xây dựng, khai trương.'],
+    ['Vĩ', 'Hỏa', 'Hổ', 1, 'Tốt cho cưới hỏi, xây dựng, khai trương.'],
+    ['Cơ', 'Thủy', 'Báo', 1, 'Tốt cho xây dựng, mở cửa hàng, khai trương. Kỵ an táng.'],
+    ['Đẩu', 'Mộc', 'Giải', 1, 'Tốt cho xây dựng, cưới hỏi, khai trương.'],
+    ['Ngưu', 'Kim', 'Ngưu', -1, 'Kỵ phần lớn việc lớn, nên làm việc nhỏ, giữ gìn.'],
+    ['Nữ', 'Thổ', 'Bức', -1, 'Kỵ cưới gả, khai trương, xây dựng.'],
+    ['Hư', 'Nhật', 'Thử', -1, 'Kỵ khởi công, cưới gả, xây dựng.'],
+    ['Nguy', 'Nguyệt', 'Yến', -1, 'Kỵ xây cất, cưới gả, an táng, leo cao.'],
+    ['Thất', 'Hỏa', 'Trư', 1, 'Tốt cho cưới hỏi, xây dựng, khai trương.'],
+    ['Bích', 'Thủy', 'Du', 1, 'Sao tốt: khai trương, cưới hỏi, xây dựng đều thuận.'],
+    ['Khuê', 'Mộc', 'Lang', -1, 'Kỵ xây cất, an táng, khai trương. Hợp việc học hành.'],
+    ['Lâu', 'Kim', 'Cẩu', 1, 'Tốt cho khởi công, cưới hỏi, xây dựng.'],
+    ['Vị', 'Thổ', 'Trĩ', 1, 'Sao tốt, nhiều việc thuận lợi.'],
+    ['Mão', 'Nhật', 'Kê', -1, 'Kỵ cưới gả, xây cất, an táng.'],
+    ['Tất', 'Nguyệt', 'Ô', 1, 'Tốt cho khởi công, cưới hỏi, an táng.'],
+    ['Chủy', 'Hỏa', 'Hầu', -1, 'Kỵ phần lớn việc lớn.'],
+    ['Sâm', 'Thủy', 'Viên', 1, 'Tốt cho nhiều việc. Kỵ an táng.'],
+    ['Tỉnh', 'Mộc', 'Hãn', 1, 'Tốt cho xây dựng, khai trương.'],
+    ['Quỷ', 'Kim', 'Dương', -1, 'Kỵ phần lớn việc lớn, chỉ hợp việc an táng.'],
+    ['Liễu', 'Thổ', 'Chương', -1, 'Kỵ phần lớn việc lớn.'],
+    ['Tinh', 'Nhật', 'Mã', -1, 'Kỵ cưới gả. Xây dựng, tạo tác thuận lợi.'],
+    ['Trương', 'Nguyệt', 'Lộc', 1, 'Sao tốt: cưới hỏi, khai trương, nhiều việc thuận.'],
+    ['Dực', 'Hỏa', 'Xà', -1, 'Kỵ cưới gả, xây dựng, khai trương.'],
+    ['Chẩn', 'Thủy', 'Dẫn', 1, 'Tốt cho xây dựng, cưới hỏi, khai trương.']
+  ];
+  // neo: ngày 6/2/2027 là sao Đê (chỉ số 2)
+  var TU_REF_JD = jdFromDate(6, 2, 2027), TU_REF_IDX = 2;
+  var TU_EXTRA = { 0: { at: -2 }, 20: { at: -2 }, 22: { at: 2 }, 18: { at: 1 }, 24: { xd: 2 }, 14: { xd: -1 }, 6: { at: -1 } };
+
+  var ACTS = [
+    { id: 'kt', name: 'Khai trương, làm ăn' },
+    { id: 'xd', name: 'Động thổ, xây nhà' },
+    { id: 'xh', name: 'Xuất hành, đi xa' },
+    { id: 'ch', name: 'Cưới hỏi' },
+    { id: 'nt', name: 'Nhập trạch, dọn nhà' },
+    { id: 'kk', name: 'Ký kết, giao dịch' },
+    { id: 'at', name: 'An táng, cải táng' }
+  ];
+  //            kt  xd  xh  ch  nt  kk  at
+  var TRUC_SC = [
+    [1, -1, 2, 1, 0, 1, -2],   // Kiến
+    [0, 0, 0, 0, 0, 0, 0],     // Trừ
+    [1, 0, 1, 0, 0, 1, -1],    // Mãn
+    [0, 1, 0, 0, 0, 0, 0],     // Bình
+    [1, 1, 0, 2, 1, 2, 0],     // Định
+    [0, 1, -1, 0, 0, 0, 0],    // Chấp
+    [-2, -2, -2, -2, -2, -2, -1], // Phá
+    [-1, -2, -2, -1, -1, -1, -1], // Nguy
+    [2, 2, 1, 2, 2, 2, 0],     // Thành
+    [0, 0, -1, 0, 0, 0, -1],   // Thu
+    [2, 2, 2, 2, 2, 1, -1],    // Khai
+    [-2, -1, -2, -1, -1, -1, 1] // Bế
+  ];
+  var TRUC_TXT = [
+    ['Xuất hành, giao dịch, nhập học, kết hôn.', 'Động thổ, an táng, đào giếng.'],
+    ['Dọn dẹp, cúng giải hạn, chữa bệnh, trừ bỏ điều xấu.', 'Xuất hành xa, cưới hỏi.'],
+    ['Xuất hành, mua bán, vay mượn, sửa chữa.', 'Nhậm chức, uống thuốc, an táng.'],
+    ['Sửa chữa, đi lại, các việc thường ngày.', 'Việc hệ trọng cần ngày đại cát.'],
+    ['Cưới hỏi, ký hợp đồng, xây dựng, nhập học.', 'Kiện tụng, xuất hành xa.'],
+    ['Xây dựng, bắt đầu việc dài hạn, trồng cấy.', 'Xuất hành, dời chỗ ở, mở kho.'],
+    ['Phá dỡ, dọn dẹp, thanh lý.', 'Khai trương, cưới hỏi, xây dựng, ký kết, xuất hành.'],
+    ['Cúng lễ, các việc trong nhà.', 'Leo cao, đi xa, khai trương, xây dựng.'],
+    ['Khai trương, cưới hỏi, xây dựng, ký kết, nhập trạch.', 'Kiện tụng, tranh chấp.'],
+    ['Thu hoạch, thu nợ, mua sắm tích trữ.', 'An táng, xuất hành.'],
+    ['Khai trương, động thổ, xuất hành, cưới hỏi, mở cửa.', 'An táng.'],
+    ['Lấp hố, đắp đê, việc đóng kín, giữ gìn.', 'Khai trương, xuất hành, động thổ, cưới hỏi.']
+  ];
+  var HY = { 0: 'Đông Bắc', 1: 'Tây Bắc', 2: 'Tây Nam', 3: 'Chính Nam', 4: 'Đông Nam' };
+  var TAI = ['Đông Nam', 'Đông Nam', 'Chính Đông', 'Chính Đông', 'Chính Bắc', 'Chính Nam', 'Tây Nam', 'Tây Nam', 'Chính Tây', 'Tây Bắc'];
+  var DCK = { 1: [13], 2: [11], 3: [9], 4: [7], 5: [5], 6: [3], 7: [1, 29], 8: [27], 9: [25], 10: [23], 11: [21], 12: [19] };
+
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function canChiNam(y) { return { can: mod(y + 6, 10), chi: mod(y + 8, 12) }; }
+  function canChiName(o) { return CAN[o.can] + ' ' + CHI[o.chi]; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function termIdx(jd) { return INT(sunDeg(jd) / 15); }
+
+  var cache = {};
+  function day(d, m, y) {
+    var key = y * 10000 + m * 100 + d;
+    if (cache[key]) return cache[key];
+    var jd = jdFromDate(d, m, y), lu = solar2lunar(d, m, y);
+    var info = { d: d, m: m, y: y, jd: jd, dow: mod(jd + 1, 7), lunar: lu };
+    info.canDay = mod(jd + 9, 10); info.chiDay = mod(jd + 1, 12);
+    info.canMonth = mod(lu.y * 12 + lu.m + 3, 10); info.chiMonth = mod(lu.m + 1, 12);
+    var cy = canChiNam(lu.y); info.canYear = cy.can; info.chiYear = cy.chi;
+    var jieIdx = INT(mod(sunDeg(jd) - 315, 360) / 30);
+    info.chiJie = mod(jieIdx + 2, 12);
+    info.truc = mod(info.chiDay - info.chiJie, 12);
+    var tu = mod(jd - TU_REF_JD + TU_REF_IDX, 28); info.tu = tu;
+    var start = 2 * (mod(info.chiJie - 2, 6));
+    info.than = mod(info.chiDay - start, 12);
+    info.hd = THAN_HD[info.than] === 1;
+    info.gioHD = GIO_HD[info.chiDay % 6];
+    var t0 = termIdx(jd), t1 = termIdx(jd + 1);
+    info.term = t0 !== t1 ? TERMS[t1] : null;
+    var t2 = termIdx(jd + 2);
+    info.nextTermIdx = t1 !== t2 ? t2 : null;
+    info.tuLy = info.nextTermIdx !== null && [0, 6, 12, 18].indexOf(info.nextTermIdx) >= 0;
+    info.tuTuyet = info.nextTermIdx !== null && [21, 3, 9, 15].indexOf(info.nextTermIdx) >= 0;
+    info.tamNuong = [3, 7, 13, 18, 22, 27].indexOf(lu.d) >= 0;
+    info.nguyetKy = [5, 14, 23].indexOf(lu.d) >= 0;
+    info.duongCongKy = DCK[lu.m].indexOf(lu.d) >= 0;
+    info.hyThan = HY[mod(info.canDay, 5)]; info.taiThan = TAI[info.canDay];
+    info.scores = {};
+    ACTS.forEach(function (a, i) { info.scores[a.id] = score(info, i); });
+    cache[key] = info;
+    return info;
+  }
+  function score(info, ai) {
+    var f = [], s = 0;
+    function add(label, v) { if (v) { f.push({ label: label, v: v }); s += v; } }
+    add(info.hd ? 'Ngày hoàng đạo (' + THAN[info.than] + ')' : 'Ngày hắc đạo (' + THAN[info.than] + ')', info.hd ? 1 : -1);
+    add('Trực ' + TRUC[info.truc], TRUC_SC[info.truc][ai]);
+    var tu = TU[info.tu], tv = tu[3], ex = TU_EXTRA[info.tu];
+    var id = ACTS[ai].id;
+    add('Sao ' + tu[0] + (tv > 0 ? ' (kiết)' : ' (hung)'), tv + (ex && ex[id] ? ex[id] : 0));
+    if (id !== 'at') {
+      if (info.tamNuong) add('Ngày Tam Nương', -1);
+      if (info.nguyetKy) add('Ngày Nguyệt Kỵ', -1);
+      if (info.tuLy || info.tuTuyet) add(info.tuLy ? 'Ngày Tứ ly' : 'Ngày Tứ tuyệt', -2);
+    }
+    if (info.duongCongKy) add('Dương Công Kỵ nhật', -2);
+    return { s: s, f: f };
+  }
+  function rating(s) {
+    if (s >= 3) return { k: 'great', t: 'Rất tốt' };
+    if (s >= 1) return { k: 'good', t: 'Tốt' };
+    if (s >= 0) return { k: 'ok', t: 'Bình thường' };
+    if (s >= -2) return { k: 'bad', t: 'Xấu' };
+    return { k: 'awful', t: 'Rất xấu' };
+  }
+
+  // ----- Quan hệ địa chi -----
+  var TAM_HOP = [[8, 0, 4], [2, 6, 10], [11, 3, 7], [5, 9, 1]];
+  var HAI = [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]];
+  var PHA = [[0, 9], [1, 4], [2, 11], [3, 6], [5, 8], [7, 10]];
+  function inPair(list, a, b) { return list.some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); }
+  function chiRelation(a, b) {
+    var r = [];
+    if (a === b) r.push({ k: 'trung', t: 'Trùng chi', v: 0 });
+    if (mod(a - b, 12) === 6) r.push({ k: 'xung', t: 'Lục xung', v: -3 });
+    TAM_HOP.forEach(function (g) { if (a !== b && g.indexOf(a) >= 0 && g.indexOf(b) >= 0) r.push({ k: 'tamhop', t: 'Tam hợp', v: 1 }); });
+    if (a + b === 1 || mod(a + b, 12) === 1) r.push({ k: 'lucHop', t: 'Lục hợp', v: 1 });
+    if (inPair(HAI, a, b)) r.push({ k: 'hai', t: 'Tương hại', v: -1 });
+    if (inPair(PHA, a, b)) r.push({ k: 'pha', t: 'Tương phá', v: -1 });
+    var hinh = [[2, 5, 8], [1, 10, 7]];
+    hinh.forEach(function (g) { if (a !== b && g.indexOf(a) >= 0 && g.indexOf(b) >= 0) r.push({ k: 'hinh', t: 'Tương hình', v: -1 }); });
+    if ((a === 0 && b === 3) || (a === 3 && b === 0)) r.push({ k: 'hinh', t: 'Tương hình', v: -1 });
+    if (a === b && [4, 6, 9, 11].indexOf(a) >= 0) r.push({ k: 'hinh', t: 'Tự hình', v: -1 });
+    return r;
+  }
+  function lucHop(chi) { return mod(1 - chi, 12); }
+
+  // ----- Nạp âm, ngũ hành -----
+  var NAP_AM = ['Hải Trung Kim', 'Lư Trung Hỏa', 'Đại Lâm Mộc', 'Lộ Bàng Thổ', 'Kiếm Phong Kim', 'Sơn Đầu Hỏa', 'Giản Hạ Thủy', 'Thành Đầu Thổ', 'Bạch Lạp Kim', 'Dương Liễu Mộc', 'Tuyền Trung Thủy', 'Ốc Thượng Thổ', 'Tích Lịch Hỏa', 'Tùng Bách Mộc', 'Trường Lưu Thủy', 'Sa Trung Kim', 'Sơn Hạ Hỏa', 'Bình Địa Mộc', 'Bích Thượng Thổ', 'Kim Bạch Kim', 'Phú Đăng Hỏa', 'Thiên Hà Thủy', 'Đại Trạch Thổ', 'Thoa Xuyến Kim', 'Tang Đố Mộc', 'Đại Khê Thủy', 'Sa Trung Thổ', 'Thiên Thượng Hỏa', 'Thạch Lựu Mộc', 'Đại Hải Thủy'];
+  function napAm(can, chi) {
+    for (var i = 0; i < 60; i++) if (i % 10 === can && i % 12 === chi) {
+      var n = NAP_AM[INT(i / 2)], parts = n.split(' ');
+      return { ten: n, hanh: parts[parts.length - 1] };
+    }
+  }
+  var SINH = { 'Mộc': 'Hỏa', 'Hỏa': 'Thổ', 'Thổ': 'Kim', 'Kim': 'Thủy', 'Thủy': 'Mộc' };
+  var KHAC = { 'Mộc': 'Thổ', 'Thổ': 'Thủy', 'Thủy': 'Hỏa', 'Hỏa': 'Kim', 'Kim': 'Mộc' };
+  function hanhRelation(a, b) { // a (bạn) so với b (đối chiếu)
+    if (a === b) return 'Bình hòa';
+    if (SINH[a] === b) return a + ' sinh ' + b + ' (bạn sinh xuất, hao sức)';
+    if (SINH[b] === a) return b + ' sinh ' + a + ' (được tương sinh, thuận lợi)';
+    if (KHAC[a] === b) return a + ' khắc ' + b + ' (bạn chế được, tương đối thuận)';
+    if (KHAC[b] === a) return b + ' khắc ' + a + ' (bị tương khắc, cần thận trọng)';
+    return '';
+  }
+  var HANH_INFO = {
+    'Kim': { mau: 'trắng, ghi, vàng nhạt (hợp); xám, bạc', sinh: 'Thổ', so: '4, 9 (bản mệnh); 2, 5, 8 (Thổ sinh Kim)', huong: 'Tây, Tây Bắc' },
+    'Mộc': { mau: 'xanh lá (bản mệnh); xanh lam, đen (Thủy sinh Mộc)', sinh: 'Thủy', so: '3, 8 (bản mệnh); 1, 6 (Thủy sinh Mộc)', huong: 'Đông, Đông Nam' },
+    'Thủy': { mau: 'đen, xanh dương (bản mệnh); trắng, ghi (Kim sinh Thủy)', sinh: 'Kim', so: '1, 6 (bản mệnh); 4, 9 (Kim sinh Thủy)', huong: 'Bắc' },
+    'Hỏa': { mau: 'đỏ, hồng, cam, tím (bản mệnh); xanh lá (Mộc sinh Hỏa)', sinh: 'Mộc', so: '2, 7 (bản mệnh); 3, 8 (Mộc sinh Hỏa)', huong: 'Nam' },
+    'Thổ': { mau: 'vàng, nâu (bản mệnh); đỏ, cam, hồng (Hỏa sinh Thổ)', sinh: 'Hỏa', so: '5, 10 (bản mệnh); 2, 7 (Hỏa sinh Thổ)', huong: 'Tây Nam, Đông Bắc' }
+  };
+
+  // ----- Cung phi bát trạch -----
+  var CUNG = { 1: 'Khảm', 2: 'Khôn', 3: 'Chấn', 4: 'Tốn', 6: 'Càn', 7: 'Đoài', 8: 'Cấn', 9: 'Ly' };
+  var CUNG_HANH = { 1: 'Thủy', 2: 'Thổ', 3: 'Mộc', 4: 'Mộc', 6: 'Kim', 7: 'Kim', 8: 'Thổ', 9: 'Hỏa' };
+  var BAT_TRACH = {
+    1: { nhom: 'Đông tứ mệnh', sk: 'Đông Nam', ty: 'Đông', dn: 'Nam', pv: 'Bắc', hung: 'Tây Nam (Tuyệt mệnh), Đông Bắc (Ngũ quỷ), Tây Bắc (Lục sát), Tây (Họa hại)' },
+    9: { nhom: 'Đông tứ mệnh', sk: 'Đông', ty: 'Đông Nam', dn: 'Bắc', pv: 'Nam', hung: 'Tây Bắc (Tuyệt mệnh), Tây (Ngũ quỷ), Đông Bắc (Lục sát), Tây Nam (Họa hại)' },
+    3: { nhom: 'Đông tứ mệnh', sk: 'Nam', ty: 'Bắc', dn: 'Đông Nam', pv: 'Đông', hung: 'Tây (Tuyệt mệnh), Tây Nam (Ngũ quỷ), Đông Bắc (Họa hại), Tây Bắc (Lục sát)' },
+    4: { nhom: 'Đông tứ mệnh', sk: 'Bắc', ty: 'Nam', dn: 'Đông', pv: 'Đông Nam', hung: 'Đông Bắc (Tuyệt mệnh), Tây Bắc (Ngũ quỷ), Tây Nam (Lục sát), Tây (Họa hại)' },
+    6: { nhom: 'Tây tứ mệnh', sk: 'Tây', ty: 'Đông Bắc', dn: 'Tây Nam', pv: 'Tây Bắc', hung: 'Nam (Tuyệt mệnh), Đông (Ngũ quỷ), Bắc (Lục sát), Đông Nam (Họa hại)' },
+    2: { nhom: 'Tây tứ mệnh', sk: 'Đông Bắc', ty: 'Tây', dn: 'Tây Bắc', pv: 'Tây Nam', hung: 'Bắc (Tuyệt mệnh), Đông Nam (Ngũ quỷ), Nam (Lục sát), Đông (Họa hại)' },
+    8: { nhom: 'Tây tứ mệnh', sk: 'Tây Nam', ty: 'Tây Bắc', dn: 'Tây', pv: 'Đông Bắc', hung: 'Đông Nam (Tuyệt mệnh), Nam (Ngũ quỷ), Đông (Lục sát), Bắc (Họa hại)' },
+    7: { nhom: 'Tây tứ mệnh', sk: 'Tây Bắc', ty: 'Tây Nam', dn: 'Đông Bắc', pv: 'Tây', hung: 'Đông (Tuyệt mệnh), Bắc (Ngũ quỷ), Đông Nam (Lục sát), Nam (Họa hại)' }
+  };
+  function cungPhi(lunarYear, male) {
+    var s = 0, t = lunarYear; while (t > 0) { s += t % 10; t = INT(t / 10); }
+    while (s > 9) { var q = 0, u = s; while (u > 0) { q += u % 10; u = INT(u / 10); } s = q; }
+    var c;
+    if (lunarYear < 2000) c = male ? 11 - s : 4 + s; else c = male ? 9 - s : 6 + s;
+    while (c > 9) c -= 9; while (c < 1) c += 9;
+    if (c === 5) c = male ? 2 : 8;
+    return c;
+  }
+
+  // ----- Hạn năm -----
+  var TAM_TAI = [[[8, 0, 4], [2, 3, 4]], [[2, 6, 10], [8, 9, 10]], [[11, 3, 7], [5, 6, 7]], [[5, 9, 1], [11, 0, 1]]];
+  function tamTai(birthChi, yearChi) {
+    for (var i = 0; i < 4; i++) if (TAM_TAI[i][0].indexOf(birthChi) >= 0) {
+      var p = TAM_TAI[i][1].indexOf(yearChi);
+      return p >= 0 ? p + 1 : 0;
+    }
+    return 0;
+  }
+  var KIM_LAU = { 1: 'Kim Lâu Thân (bản thân)', 3: 'Kim Lâu Thê (vợ/chồng)', 6: 'Kim Lâu Tử (con cái)', 8: 'Kim Lâu Lục súc (vật nuôi, tài sản)' };
+  var HOANG_OC = ['Lục Hoang Ốc (xấu)', 'Nhất Cát (tốt)', 'Nhì Nghi (tốt vừa)', 'Tam Địa Sát (xấu)', 'Tứ Tấn Tài (tốt)', 'Ngũ Thọ Tử (xấu)'];
+  var CUU_DIEU = {
+    nam: ['Mộc Đức', 'La Hầu', 'Thổ Tú', 'Thủy Diệu', 'Thái Bạch', 'Thái Dương', 'Vân Hớn', 'Kế Đô', 'Thái Âm'],
+    nu: ['Thủy Diệu', 'Kế Đô', 'Vân Hớn', 'Mộc Đức', 'Thái Âm', 'Thổ Tú', 'La Hầu', 'Thái Dương', 'Thái Bạch']
+  };
+  var CUU_DIEU_TXT = {
+    'La Hầu': ['xấu', 'Sao xấu nhất trong Cửu diệu: dễ thị phi, kiện tụng, tai tiếng; kỵ đi xa, ký kết vội.'],
+    'Kế Đô': ['xấu', 'Dễ gặp trục trặc về sức khỏe, tình cảm, người thân.'],
+    'Thổ Tú': ['xấu', 'Dễ gặp trở ngại, hao tài, gia đạo bất yên; kỵ việc lớn về nhà đất.'],
+    'Thái Bạch': ['xấu', 'Dễ hao tài, tiểu nhân quấy phá; chú ý giữ tiền bạc và hợp đồng.'],
+    'Vân Hớn': ['xấu', 'Dễ gặp thị phi, bệnh tật nhẹ, công việc trì trệ.'],
+    'Thủy Diệu': ['tốt', 'Sao khá tốt, tài lộc ổn; kỵ đi sông nước, cẩn trọng chuyện ăn nói.'],
+    'Thái Dương': ['tốt', 'Sao tốt: công danh, tài lộc hanh thông'],
+    'Thái Âm': ['tốt', 'Sao tốt: bình an, tài lộc, nhiều may mắn'],
+    'Mộc Đức': ['tốt', 'Sao tốt: vui vẻ, gặp may, hợp cưới hỏi và việc hỷ.']
+  };
+
+  // ----- Tử vi -----
+  var CUNG_TV = ['Mệnh', 'Phụ Mẫu', 'Phúc Đức', 'Điền Trạch', 'Quan Lộc', 'Nô Bộc', 'Thiên Di', 'Tật Ách', 'Tài Bạch', 'Tử Tức', 'Phu Thê', 'Huynh Đệ'];
+  var CUC = { 'Thủy': [2, 'Thủy nhị cục'], 'Mộc': [3, 'Mộc tam cục'], 'Kim': [4, 'Kim tứ cục'], 'Thổ': [5, 'Thổ ngũ cục'], 'Hỏa': [6, 'Hỏa lục cục'] };
+  var LOC_TON = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+  function laSo(lu, hourIdx, male) {
+    var cy = canChiNam(lu.y), mo = lu.m, mIdx = mod(2 + mo - 1 - hourIdx, 12), tIdx = mod(2 + mo - 1 + hourIdx, 12);
+    var danStem = (2 * (cy.can % 5) + 2) % 10;
+    function stem(pos) { return (danStem + mod(pos - 2, 12)) % 10; }
+    var na = napAm(stem(mIdx), mIdx), cuc = CUC[na.hanh];
+    var c = cuc[0], x = 0; while ((lu.d + x) % c !== 0) x++;
+    var q = (lu.d + x) / c, tv = x % 2 === 0 ? mod(2 + q - 1 + x, 12) : mod(2 + q - 1 - x, 12);
+    var pal = []; for (var i = 0; i < 12; i++) pal.push({ chi: i, can: stem(i), stars: [], minor: [], bad: [] });
+    function put(arr, pos, n) { pal[mod(pos, 12)][arr].push(n); }
+    put('stars', tv, 'Tử Vi'); put('stars', tv - 1, 'Thiên Cơ'); put('stars', tv - 3, 'Thái Dương');
+    put('stars', tv - 4, 'Vũ Khúc'); put('stars', tv - 5, 'Thiên Đồng'); put('stars', tv - 8, 'Liêm Trinh');
+    var ph = mod(4 - tv, 12);
+    ['Thiên Phủ', 'Thái Âm', 'Tham Lang', 'Cự Môn', 'Thiên Tướng', 'Thiên Lương', 'Thất Sát'].forEach(function (n, k) { put('stars', ph + k, n); });
+    put('stars', ph + 10, 'Phá Quân');
+    put('minor', 4 + mo - 1, 'Tả Phụ'); put('minor', 10 - (mo - 1), 'Hữu Bật');
+    put('minor', 10 - hourIdx, 'Văn Xương'); put('minor', 4 + hourIdx, 'Văn Khúc');
+    var lt = LOC_TON[cy.can]; put('minor', lt, 'Lộc Tồn'); put('bad', lt + 1, 'Kình Dương'); put('bad', lt - 1, 'Đà La');
+    var tm = { 2: 8, 6: 8, 10: 8, 8: 2, 0: 2, 4: 2, 5: 11, 9: 11, 1: 11, 11: 5, 3: 5, 7: 5 }[cy.chi]; put('minor', tm, 'Thiên Mã');
+    var duong = cy.can % 2 === 0, thuan = (duong && male) || (!duong && !male);
+    for (var k = 0; k < 12; k++) {
+      var p = pal[mod(mIdx + k, 12)]; p.cung = CUNG_TV[k];
+      var pp = thuan ? mod(mIdx + k, 12) : mod(mIdx - k, 12);
+      pal[pp].dh = [c + 10 * k, c + 10 * k + 9];
+    }
+    pal[mIdx].isMenh = true; pal[tIdx].isThan = true;
+    return { cy: cy, menh: mIdx, than: tIdx, napAm: na, cuc: cuc[1], cucSo: c, tuVi: tv, pal: pal, amDuong: (duong ? 'Dương' : 'Âm') + (male ? ' nam' : ' nữ'), thuan: thuan };
+  }
+
+  function cungHoangDao(d, m) {
+    var z = [['Ma Kết', 1, 19], ['Bảo Bình', 2, 18], ['Song Ngư', 3, 20], ['Bạch Dương', 4, 19], ['Kim Ngưu', 5, 20], ['Song Tử', 6, 20], ['Cự Giải', 7, 22], ['Sư Tử', 8, 22], ['Xử Nữ', 9, 22], ['Thiên Bình', 10, 22], ['Bọ Cạp', 11, 21], ['Nhân Mã', 12, 21], ['Ma Kết', 13, 31]];
+    for (var i = 0; i < z.length; i++) if (m < z[i][1] || (m === z[i][1] && d <= z[i][2])) return z[i][0];
+    return 'Ma Kết';
+  }
+  function daysInMonth(m, y) { return new Date(y, m, 0).getDate(); }
+  function lunarLabel(l) { return l.d + '/' + l.m + (l.leap ? 'n' : ''); }
+
+  return {
+    CAN: CAN, CHI: CHI, CON_GIAP: CON_GIAP, THU: THU, TERMS: TERMS, TRUC: TRUC, THAN: THAN, TU: TU, ACTS: ACTS,
+    GIO_TXT: GIO_TXT, TRUC_TXT: TRUC_TXT, HANH_INFO: HANH_INFO, CUNG: CUNG, CUNG_HANH: CUNG_HANH, BAT_TRACH: BAT_TRACH,
+    KIM_LAU: KIM_LAU, HOANG_OC: HOANG_OC, CUU_DIEU: CUU_DIEU, CUU_DIEU_TXT: CUU_DIEU_TXT, CUNG_TV: CUNG_TV,
+    jdFromDate: jdFromDate, jdToDate: jdToDate, solar2lunar: solar2lunar, lunar2solar: lunar2solar,
+    day: day, rating: rating, canChiNam: canChiNam, canChiName: canChiName, chiRelation: chiRelation, lucHop: lucHop,
+    napAm: napAm, hanhRelation: hanhRelation, cungPhi: cungPhi, tamTai: tamTai, laSo: laSo, cungHoangDao: cungHoangDao,
+    daysInMonth: daysInMonth, lunarLabel: lunarLabel, mod: mod, pad: pad, TAM_HOP: TAM_HOP, SINH: SINH, KHAC: KHAC
+  };
+})();
+
+
+/* ===== Dữ liệu ngày lễ, kỳ nghỉ, diễn giải sao ===== */
+var CATS = { nghi: 'Nghỉ lễ chính thức', truyen: 'Truyền thống', ky: 'Kỷ niệm, ngày đặc biệt' };
+
+// s: [ngày, tháng] dương lịch; l: [ngày, tháng, năm âm] âm lịch; eve: ngày trước mùng 1 Tết
+var HOLIDAYS = [
+  { id: 'tet-duong', name: 'Tết Dương lịch', short: 'Tết Dương lịch', cat: 'nghi', s: [1, 1],
+    ynghia: 'Ngày đầu tiên của năm mới theo dương lịch, mở đầu một năm với những dự định mới. Đây là ngày nghỉ lễ chính thức đầu tiên trong năm.',
+    phongtuc: 'Mọi người thường đi chơi, du lịch ngắn ngày, gặp gỡ bạn bè, xem pháo hoa và đếm ngược đêm 31/12. Nhiều gia đình nhân dịp này dọn dẹp, đặt mục tiêu cho năm mới.',
+    ghichu: 'Năm 2027, ngày 1/1 rơi vào thứ Sáu, nên người nghỉ cuối tuần có kỳ nghỉ 3 ngày liền (1 đến 3/1).' },
+  { id: 'tet-nd-eve', name: 'Giao thừa', short: 'Giao thừa', cat: 'truyen', eve: true,
+    ynghia: 'Khoảnh khắc chuyển giao giữa năm cũ và năm mới (Bính Ngọ sang Đinh Mùi). Người Việt tin đây là lúc trời đất giao hòa, gia đình sum họp đón vận mới.',
+    phongtuc: 'Cúng Giao thừa trong nhà và ngoài trời với mâm cỗ, hoa quả, hương đèn để tiễn thần cũ, đón thần mới. Cả nhà quây quần xem pháo hoa, đi lễ chùa đầu năm, hái lộc.',
+    ghichu: 'Tháng Chạp năm Bính Ngọ chỉ có 29 ngày, nên Giao thừa là tối thứ Sáu 5/2/2027 (29 tháng Chạp).' },
+  { id: 'tet-1', name: 'Mùng 1 Tết Nguyên Đán', short: 'Mùng 1 Tết', cat: 'nghi', l: [1, 1, 2027],
+    ynghia: 'Ngày đầu năm âm lịch, lễ hội lớn nhất của người Việt. Tết Nguyên Đán 2027 là Tết Đinh Mùi, năm con Dê, nạp âm Thiên Hà Thủy.',
+    phongtuc: 'Xông đất người hợp tuổi, mừng tuổi (lì xì), mặc đồ mới, chúc Tết ông bà cha mẹ. Mùng 1 thường kiêng quét nhà, đổ rác, cho lửa nước, nói lời không may. Thăm họ hàng bên nội.',
+    ghichu: 'Mùng 1 Tết Đinh Mùi rơi vào thứ Bảy, 6/2/2027.' },
+  { id: 'tet-2', name: 'Mùng 2 Tết', short: 'Mùng 2 Tết', cat: 'nghi', l: [2, 1, 2027],
+    ynghia: '"Mùng một Tết cha, mùng hai Tết mẹ, mùng ba Tết thầy": mùng 2 dành cho bên ngoại.',
+    phongtuc: 'Về thăm nhà ngoại, chúc Tết cha mẹ vợ, anh em họ hàng bên mẹ. Nhiều nơi bắt đầu đi chúc Tết bạn bè.',
+    ghichu: '' },
+  { id: 'tet-3', name: 'Mùng 3 Tết', short: 'Mùng 3 Tết', cat: 'nghi', l: [3, 1, 2027],
+    ynghia: 'Ngày Tết thầy, dành để tri ân thầy cô và những người đã dạy dỗ mình.',
+    phongtuc: 'Học trò thăm, chúc Tết thầy cô. Nhiều gia đình làm lễ hóa vàng, tiễn ông bà tổ tiên vào mùng 3 hoặc mùng 4 tùy phong tục từng vùng.',
+    ghichu: '' },
+  { id: 'khai-ha', name: 'Lễ Khai hạ (mùng 7 tháng Giêng)', short: 'Khai hạ', cat: 'truyen', l: [7, 1, 2027],
+    ynghia: 'Ngày hạ cây nêu, kết thúc những ngày Tết cổ truyền, mở đầu năm làm việc mới.',
+    phongtuc: 'Cúng khai hạ, hạ nêu, bắt đầu khai trương, khai bút, trở lại làm ăn, buôn bán.',
+    ghichu: '' },
+  { id: 'than-tai', name: 'Vía Thần Tài (mùng 10 tháng Giêng)', short: 'Vía Thần Tài', cat: 'truyen', l: [10, 1, 2027],
+    ynghia: 'Ngày vía Thần Tài, thần giữ của cải, được các gia đình buôn bán, kinh doanh cúng cầu tài lộc cả năm.',
+    phongtuc: 'Cúng Thần Tài, Thổ Địa với hoa quả, rượu, trầu cau, vàng mã; nhiều người mua vàng lấy may đầu năm.',
+    ghichu: 'Tục mua vàng ngày vía Thần Tài mang tính cầu may, không phải khuyến nghị đầu tư.' },
+  { id: 'ram-gieng', name: 'Rằm tháng Giêng (Tết Nguyên Tiêu)', short: 'Rằm tháng Giêng', cat: 'truyen', l: [15, 1, 2027],
+    ynghia: 'Rằm đầu tiên của năm, còn gọi là Tết Thượng Nguyên. Đây là ngày lễ lớn cuối cùng của dịp Tết.',
+    phongtuc: 'Đi chùa, cúng Phật, cúng gia tiên với hoa quả, xôi chè. Dân gian có câu "Lễ Phật quanh năm không bằng rằm tháng Giêng".',
+    ghichu: '' },
+  { id: 'ong-tao', name: 'Ông Công, Ông Táo (23 tháng Chạp)', short: 'Ông Táo', cat: 'truyen', l: [23, 12, 2026],
+    ynghia: 'Ngày tiễn Táo quân (ba vị thần bếp) lên trời báo cáo việc trong năm của gia đình với Ngọc Hoàng.',
+    phongtuc: 'Cúng mâm cơm, hương hoa, mũ áo Táo quân và cá chép sống, sau đó thả cá ra sông hồ. Nhiều nhà nhân dịp này dọn dẹp nhà cửa, bếp núc để đón Tết.',
+    ghichu: 'Đây là ngày 23 tháng Chạp năm Bính Ngọ, rơi vào cuối tháng 1 dương lịch 2027.' },
+  { id: 'han-thuc', name: 'Tết Hàn Thực (mùng 3 tháng Ba)', short: 'Tết Hàn Thực', cat: 'truyen', l: [3, 3, 2027],
+    ynghia: 'Ngày ăn đồ nguội, bắt nguồn từ điển tích Giới Tử Thôi ở Trung Hoa cổ, du nhập vào Việt Nam và gắn với tưởng nhớ tổ tiên.',
+    phongtuc: 'Làm bánh trôi, bánh chay để cúng gia tiên rồi cùng ăn.',
+    ghichu: '' },
+  { id: 'gio-to', name: 'Giỗ Tổ Hùng Vương (10 tháng Ba)', short: 'Giỗ Tổ Hùng Vương', cat: 'nghi', l: [10, 3, 2027],
+    ynghia: 'Ngày tưởng nhớ các vua Hùng, những người dựng nước Văn Lang. UNESCO ghi danh "Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ" là di sản văn hóa phi vật thể của nhân loại năm 2012.',
+    phongtuc: 'Lễ hội Đền Hùng ở Phú Thọ với dâng hương, rước kiệu, hát xoan. Nhiều địa phương và gia đình cúng giỗ Tổ. Câu ca quen thuộc: "Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng mười tháng Ba".',
+    ghichu: 'Năm 2027, 10/3 âm lịch rơi vào thứ Sáu 16/4, người nghỉ cuối tuần có 3 ngày nghỉ liền.' },
+  { id: 'phat-dan', name: 'Lễ Phật Đản (15 tháng Tư)', short: 'Phật Đản', cat: 'truyen', l: [15, 4, 2027],
+    ynghia: 'Ngày kỷ niệm Đản sinh của Đức Phật Thích Ca Mâu Ni, một trong những đại lễ của Phật giáo Việt Nam.',
+    phongtuc: 'Chư tăng ni và Phật tử làm lễ tắm Phật, rước kiệu, thả đèn hoa đăng, nghe thuyết pháp, làm việc thiện.',
+    ghichu: '' },
+  { id: 'doan-ngo', name: 'Tết Đoan Ngọ (mùng 5 tháng Năm)', short: 'Tết Đoan Ngọ', cat: 'truyen', l: [5, 5, 2027],
+    ynghia: 'Còn gọi là Tết diệt sâu bọ, thời điểm giao mùa nắng nóng, dân gian tin rằng sâu bọ và dịch bệnh dễ phát sinh.',
+    phongtuc: 'Ăn sáng sớm bằng rượu nếp, hoa quả (mận, vải), bánh tro để "diệt sâu bọ". Nhiều nơi hái lá thuốc, cúng tổ tiên.',
+    ghichu: '' },
+  { id: 'vu-lan', name: 'Lễ Vu Lan (Rằm tháng Bảy)', short: 'Vu Lan', cat: 'truyen', l: [15, 7, 2027],
+    ynghia: 'Ngày báo hiếu cha mẹ và nhớ ơn người đã khuất, gắn với tích Mục Kiền Liên cứu mẹ. Rằm tháng Bảy cũng là ngày xá tội vong nhân.',
+    phongtuc: 'Đi chùa dâng hương, cài hoa hồng lên áo (hoa hồng đỏ khi còn mẹ, hoa hồng trắng khi mất mẹ), phóng sinh, cúng cô hồn, làm việc thiện.',
+    ghichu: '' },
+  { id: 'trung-thu', name: 'Tết Trung Thu (Rằm tháng Tám)', short: 'Tết Trung Thu', cat: 'truyen', l: [15, 8, 2027],
+    ynghia: 'Tết của thiếu nhi và đoàn viên dưới ánh trăng rằm tháng Tám, trăng sáng và tròn nhất năm.',
+    phongtuc: 'Rước đèn ông sao, múa lân, phá cỗ, ngắm trăng; bánh nướng, bánh dẻo, trái cây theo mùa.',
+    ghichu: 'Năm 2027, Rằm tháng Tám rơi vào thứ Tư 15/9.' },
+  { id: 'ha-nguyen', name: 'Tết Hạ Nguyên (Rằm tháng Mười)', short: 'Hạ Nguyên', cat: 'truyen', l: [15, 10, 2027],
+    ynghia: 'Một trong ba ngày Nguyên (Thượng, Trung, Hạ), dịp cúng bái cầu bình an.',
+    phongtuc: 'Cúng gia tiên, đi chùa, làm lễ giải hạn cuối năm.',
+    ghichu: '' },
+  { id: 'dang', name: 'Ngày thành lập Đảng Cộng sản Việt Nam', short: 'Thành lập Đảng', cat: 'ky', s: [3, 2],
+    ynghia: 'Kỷ niệm ngày thành lập Đảng Cộng sản Việt Nam, 3/2/1930.', phongtuc: '', ghichu: '' },
+  { id: 'valentine', name: 'Valentine', short: 'Valentine', cat: 'ky', s: [14, 2],
+    ynghia: 'Ngày lễ tình nhân theo văn hóa phương Tây, được giới trẻ Việt Nam đón nhận rộng rãi.',
+    phongtuc: 'Tặng hoa, socola, quà nhỏ và hẹn hò. Năm 2027 Valentine (14/2) rơi vào Chủ nhật, mùng 9 Tết.', ghichu: '' },
+  { id: 'thay-thuoc', name: 'Ngày Thầy thuốc Việt Nam', short: 'Thầy thuốc VN', cat: 'ky', s: [27, 2],
+    ynghia: 'Ngày tôn vinh đội ngũ y bác sĩ, ngày 27/2.', phongtuc: '', ghichu: '' },
+  { id: '8-3', name: 'Quốc tế Phụ nữ', short: 'Quốc tế Phụ nữ', cat: 'ky', s: [8, 3],
+    ynghia: 'Ngày tôn vinh phụ nữ trên toàn thế giới.', phongtuc: 'Tặng hoa, quà, bữa ăn gia đình hoặc buổi gặp mặt dành cho chị em.', ghichu: '' },
+  { id: '26-3', name: 'Ngày thành lập Đoàn TNCS Hồ Chí Minh', short: 'Thành lập Đoàn', cat: 'ky', s: [26, 3],
+    ynghia: 'Kỷ niệm ngày thành lập Đoàn Thanh niên Cộng sản Hồ Chí Minh, 26/3/1931.', phongtuc: '', ghichu: '' },
+  { id: 'cathang4', name: 'Cá tháng Tư', short: 'Cá tháng Tư', cat: 'ky', s: [1, 4],
+    ynghia: 'Ngày nói đùa, trêu nhau vô hại theo thông lệ phương Tây.', phongtuc: '', ghichu: '' },
+  { id: '30-4', name: 'Ngày Giải phóng miền Nam, thống nhất đất nước', short: '30/4 Giải phóng', cat: 'nghi', s: [30, 4],
+    ynghia: 'Kỷ niệm ngày 30/4/1975, kết thúc chiến tranh, đất nước thống nhất.',
+    phongtuc: 'Lễ kỷ niệm, thăm các di tích lịch sử, du lịch ngắn ngày. Dịp nghỉ lễ này thường nối liền ngày 1/5.',
+    ghichu: 'Năm 2027, 30/4 là thứ Sáu và 1/5 là thứ Bảy, nên được nghỉ bù vào thứ Hai 3/5. Kỳ nghỉ kéo dài từ 30/4 đến hết 3/5.' },
+  { id: '1-5', name: 'Quốc tế Lao động', short: '1/5 Lao động', cat: 'nghi', s: [1, 5],
+    ynghia: 'Ngày tôn vinh người lao động trên toàn thế giới, bắt nguồn từ phong trào đòi ngày làm 8 giờ ở Chicago năm 1886.',
+    phongtuc: 'Nghỉ lễ, du lịch, hoạt động tri ân người lao động.',
+    ghichu: '1/5/2027 rơi vào thứ Bảy, ngày nghỉ bù là thứ Hai 3/5.' },
+  { id: 'dien-bien', name: 'Chiến thắng Điện Biên Phủ', short: 'Điện Biên Phủ', cat: 'ky', s: [7, 5],
+    ynghia: 'Kỷ niệm chiến thắng Điện Biên Phủ ngày 7/5/1954.', phongtuc: '', ghichu: '' },
+  { id: 'me', name: 'Ngày của Mẹ', short: 'Ngày của Mẹ', cat: 'ky', s: [9, 5],
+    ynghia: 'Chủ nhật thứ hai của tháng 5, ngày tri ân người mẹ theo thông lệ quốc tế.', phongtuc: '', ghichu: '' },
+  { id: 'sinh-nhat-bac', name: 'Ngày sinh Chủ tịch Hồ Chí Minh', short: 'Sinh nhật Bác', cat: 'ky', s: [19, 5],
+    ynghia: 'Kỷ niệm ngày sinh Chủ tịch Hồ Chí Minh (19/5/1890).', phongtuc: '', ghichu: '' },
+  { id: 'thieu-nhi', name: 'Quốc tế Thiếu nhi', short: 'Quốc tế Thiếu nhi', cat: 'ky', s: [1, 6],
+    ynghia: 'Ngày dành cho trẻ em trên toàn thế giới, 1/6.', phongtuc: 'Tặng quà, đưa con đi chơi, tổ chức vui chơi cho trẻ.', ghichu: '' },
+  { id: 'cha', name: 'Ngày của Cha', short: 'Ngày của Cha', cat: 'ky', s: [20, 6],
+    ynghia: 'Chủ nhật thứ ba của tháng 6, ngày tri ân người cha theo thông lệ quốc tế.', phongtuc: '', ghichu: '' },
+  { id: 'bao-chi', name: 'Ngày Báo chí Cách mạng Việt Nam', short: 'Báo chí VN', cat: 'ky', s: [21, 6], ynghia: 'Ngày 21/6, tôn vinh người làm báo.', phongtuc: '', ghichu: '' },
+  { id: 'gia-dinh', name: 'Ngày Gia đình Việt Nam', short: 'Gia đình VN', cat: 'ky', s: [28, 6],
+    ynghia: 'Ngày 28/6, dịp nhắc nhớ về giá trị gia đình.', phongtuc: 'Bữa cơm đoàn tụ, các hoạt động kết nối ông bà, cha mẹ, con cái.', ghichu: '' },
+  { id: 'liet-si', name: 'Ngày Thương binh Liệt sĩ', short: 'Thương binh Liệt sĩ', cat: 'ky', s: [27, 7],
+    ynghia: 'Ngày 27/7, tri ân các anh hùng liệt sĩ và thương binh.', phongtuc: 'Viếng nghĩa trang liệt sĩ, thăm gia đình chính sách.', ghichu: '' },
+  { id: 'cmt8', name: 'Cách mạng Tháng Tám', short: 'Cách mạng T8', cat: 'ky', s: [19, 8],
+    ynghia: 'Kỷ niệm thành công của Cách mạng Tháng Tám 1945.', phongtuc: '', ghichu: '' },
+  { id: '2-9', name: 'Quốc khánh', short: 'Quốc khánh 2/9', cat: 'nghi', s: [2, 9],
+    ynghia: 'Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.',
+    phongtuc: 'Treo cờ, xem bắn pháo hoa, đi chơi, du lịch. Nhiều nơi tổ chức lễ kỷ niệm.',
+    ghichu: 'Năm 2027, 2/9 là thứ Năm. Theo thông tin dự kiến, khối nhà nước nghỉ 2 đến 5/9; khối doanh nghiệp nghỉ 2 ngày (2/9 cùng 1/9 hoặc 3/9). Cần theo dõi thông báo chính thức.' },
+  { id: 'giai-phong-thu-do', name: 'Ngày Giải phóng Thủ đô', short: 'Giải phóng Thủ đô', cat: 'ky', s: [10, 10], ynghia: 'Kỷ niệm ngày 10/10/1954 quân đội ta tiếp quản Thủ đô Hà Nội.', phongtuc: '', ghichu: '' },
+  { id: 'doanh-nhan', name: 'Ngày Doanh nhân Việt Nam', short: 'Doanh nhân VN', cat: 'ky', s: [13, 10], ynghia: 'Ngày 13/10, tôn vinh doanh nhân Việt Nam.', phongtuc: '', ghichu: '' },
+  { id: '20-10', name: 'Ngày Phụ nữ Việt Nam', short: 'Phụ nữ VN 20/10', cat: 'ky', s: [20, 10],
+    ynghia: 'Kỷ niệm ngày thành lập Hội Liên hiệp Phụ nữ Việt Nam (20/10/1930).',
+    phongtuc: 'Tặng hoa, quà và bữa tiệc nhỏ cho mẹ, vợ, chị em, đồng nghiệp nữ.', ghichu: '' },
+  { id: 'halloween', name: 'Halloween', short: 'Halloween', cat: 'ky', s: [31, 10], ynghia: 'Lễ hội hóa trang phổ biến trong giới trẻ.', phongtuc: '', ghichu: '' },
+  { id: 'phap-luat', name: 'Ngày Pháp luật Việt Nam', short: 'Pháp luật VN', cat: 'ky', s: [9, 11], ynghia: 'Ngày 9/11, nâng cao ý thức tuân thủ pháp luật.', phongtuc: '', ghichu: '' },
+  { id: '20-11', name: 'Ngày Nhà giáo Việt Nam', short: 'Nhà giáo VN 20/11', cat: 'ky', s: [20, 11],
+    ynghia: 'Ngày tri ân thầy cô giáo, được tổ chức từ năm 1982.',
+    phongtuc: 'Học sinh, sinh viên tặng hoa, thiệp, tổ chức văn nghệ và thăm thầy cô.', ghichu: '' },
+  { id: 'van-hoa', name: 'Ngày Văn hóa Việt Nam', short: 'Văn hóa VN 24/11', cat: 'nghi', s: [24, 11],
+    ynghia: 'Ngày 24/11 gắn với Hội nghị Văn hóa toàn quốc năm 1946 và được chọn làm Ngày Văn hóa Việt Nam.',
+    phongtuc: 'Các hoạt động văn hóa, nghệ thuật, triển lãm.',
+    ghichu: 'Theo thông tin báo chí tổng hợp tháng 9/2026, ngày này được nghỉ 1 ngày hưởng nguyên lương. Bạn nên đối chiếu thông báo chính thức khi có.' },
+  { id: 'quan-doi', name: 'Ngày thành lập Quân đội nhân dân Việt Nam', short: 'Quân đội 22/12', cat: 'ky', s: [22, 12], ynghia: 'Ngày 22/12/1944, thành lập Đội Việt Nam Tuyên truyền Giải phóng quân.', phongtuc: '', ghichu: '' },
+  { id: 'noel-eve', name: 'Đêm Giáng sinh', short: 'Đêm Noel', cat: 'ky', s: [24, 12], ynghia: 'Đêm trước Lễ Giáng sinh, được đón rộng rãi ở các thành phố.', phongtuc: 'Dạo phố, đi lễ nhà thờ, tụ họp bạn bè gia đình.', ghichu: '' },
+  { id: 'noel', name: 'Lễ Giáng sinh', short: 'Giáng sinh', cat: 'ky', s: [25, 12], ynghia: 'Lễ kỷ niệm Chúa Giêsu giáng sinh của người Công giáo và Tin lành, được đón như dịp lễ chung.', phongtuc: 'Trang trí cây thông, tặng quà, đi lễ nhà thờ.', ghichu: '' }
+];
+
+// Các kỳ nghỉ. status: ok = thông báo chính thức, du = dự kiến, luat = theo quy định
+var BLOCKS = [
+  { id: 'b1', name: 'Tết Dương lịch', from: [1, 1], to: [3, 1], total: 3, status: 'luat',
+    note: 'Nghỉ lễ 1 ngày (thứ Sáu 1/1). Cùng thứ Bảy, Chủ nhật thành 3 ngày liền.', off: [[1, 1]] },
+  { id: 'b2', name: 'Tết Nguyên Đán Đinh Mùi', from: [4, 2], to: [10, 2], total: 7, status: 'ok',
+    note: 'Khối cơ quan nhà nước nghỉ 7 ngày liên tục, từ thứ Năm 4/2 (28 Tết) đến hết thứ Tư 10/2 (mùng 5), gồm 5 ngày nghỉ Tết và 2 ngày nghỉ bù. Làm việc lại thứ Năm 11/2. Theo báo chí dẫn Thông báo số 11483/TB-BNV của Bộ Nội vụ (9/10/2026). Doanh nghiệp tự chọn một trong ba cách chia 5 ngày Tết và báo trước ít nhất 30 ngày.',
+    off: [[4, 2], [5, 2], [6, 2], [7, 2], [8, 2], [9, 2], [10, 2]] },
+  { id: 'b3', name: 'Giỗ Tổ Hùng Vương', from: [16, 4], to: [18, 4], total: 3, status: 'luat',
+    note: 'Mùng 10 tháng Ba rơi vào thứ Sáu 16/4. Cùng cuối tuần thành 3 ngày liền.', off: [[16, 4]] },
+  { id: 'b4', name: '30/4 và 1/5', from: [30, 4], to: [3, 5], total: 4, status: 'luat',
+    note: '30/4 là thứ Sáu, 1/5 là thứ Bảy nên nghỉ bù thứ Hai 3/5. Kỳ nghỉ 4 ngày liền từ 30/4 đến 3/5.', off: [[30, 4], [1, 5], [3, 5]] },
+  { id: 'b5', name: 'Quốc khánh 2/9', from: [2, 9], to: [5, 9], total: 4, status: 'du',
+    note: 'Dự kiến: khối nhà nước nghỉ 4 ngày từ thứ Năm 2/9 đến Chủ nhật 5/9. Doanh nghiệp nghỉ 2 ngày gồm 2/9 và thêm 1/9 hoặc 3/9. Chưa có thông báo chính thức.', off: [[2, 9]] },
+  { id: 'b6', name: 'Ngày Văn hóa Việt Nam', from: [24, 11], to: [24, 11], total: 1, status: 'du',
+    note: 'Theo thông tin báo chí, nghỉ 1 ngày vào thứ Tư 24/11. Cần đối chiếu văn bản chính thức.', off: [[24, 11]] }
+];
+
+var STAR_TXT = {
+  'Tử Vi': { hanh: 'Thổ', tc: 'Tự tin, có uy, thích làm chủ; thường được quý nhân giúp đỡ.', cong: 'Hợp vị trí quản lý, lãnh đạo, công việc có quyền hạn.', tai: 'Tài lộc ổn định, có người nâng đỡ.', tinh: 'Trọng tình nghĩa nhưng đòi hỏi cao, muốn giữ vai trò chủ động.' },
+  'Thiên Cơ': { hanh: 'Mộc', tc: 'Thông minh, nhanh trí, giỏi mưu tính nhưng hay lo nghĩ.', cong: 'Hợp tham mưu, kỹ thuật, nghiên cứu, tư vấn.', tai: 'Kiếm tiền bằng trí óc, thu nhập thay đổi theo thời cơ.', tinh: 'Tinh tế nhưng hay suy tính, dễ đổi ý.' },
+  'Thái Dương': { hanh: 'Hỏa', tc: 'Nhiệt tình, rộng rãi, thích giúp người, trọng danh tiếng.', cong: 'Hợp công việc có tiếp xúc công chúng, giáo dục, pháp lý.', tai: 'Tiền đến nhờ danh tiếng, thường chi nhiều cho người khác.', tinh: 'Ấm áp, hào phóng. Nam mạng thường thuận hơn.' },
+  'Vũ Khúc': { hanh: 'Kim', tc: 'Cương trực, quyết đoán, thực tế, coi trọng tiền bạc.', cong: 'Hợp tài chính, kinh doanh, kỹ thuật.', tai: 'Sao tài chính: biết làm ra tiền và giữ tiền.', tinh: 'Ít lời ngọt ngào, thể hiện bằng hành động; dễ thiếu thời gian cho nhau.' },
+  'Thiên Đồng': { hanh: 'Thủy', tc: 'Hiền hòa, dễ chịu, thích yên ổn, đôi khi ngại va chạm.', cong: 'Hợp công việc ổn định, dịch vụ, chăm sóc.', tai: 'Tiền đủ dùng, ít vất vả nhưng khó đại phú.', tinh: 'Dịu dàng, dễ hòa hợp.' },
+  'Liêm Trinh': { hanh: 'Hỏa', tc: 'Cá tính mạnh, thẳng thắn, tự trọng, đam mê.', cong: 'Hợp pháp lý, quản lý, kỹ thuật.', tai: 'Tiền có lúc thăng trầm, cần kỷ luật chi tiêu.', tinh: 'Đam mê mãnh liệt, cần biết kiềm chế cảm xúc.' },
+  'Thiên Phủ': { hanh: 'Thổ', tc: 'Ổn trọng, bao dung, chu đáo, biết giữ của.', cong: 'Hợp quản lý tài chính, hành chính, kho vận.', tai: 'Kho của cải, tích lũy tốt.', tinh: 'Chung thủy, biết che chở gia đình.' },
+  'Thái Âm': { hanh: 'Thủy', tc: 'Tinh tế, nhạy cảm, yêu cái đẹp, hơi kín đáo.', cong: 'Hợp nghệ thuật, giáo dục, bất động sản, dịch vụ.', tai: 'Tiền vào đều, tích lũy bền bỉ.', tinh: 'Lãng mạn, sâu sắc. Nữ mạng thường thuận hơn.' },
+  'Tham Lang': { hanh: 'Thủy', tc: 'Đa tài, nhiều ham muốn, giao thiệp rộng, thích hưởng thụ.', cong: 'Hợp kinh doanh, giải trí, ngoại giao.', tai: 'Nhiều cơ hội kiếm tiền nhưng cũng dễ tiêu.', tinh: 'Hấp dẫn, nhiều duyên, cần giữ chung thủy.' },
+  'Cự Môn': { hanh: 'Thủy', tc: 'Giỏi ăn nói, lý luận sắc bén, hay nghi ngờ.', cong: 'Hợp luật, giảng dạy, truyền thông, tư vấn.', tai: 'Kiếm tiền nhờ chuyên môn và lời nói; cần tránh thị phi.', tinh: 'Dễ hiểu lầm nếu thiếu tin tưởng.' },
+  'Thiên Tướng': { hanh: 'Thủy', tc: 'Công bằng, trọng nghĩa, hay lo cho người khác.', cong: 'Hợp tham mưu, hành chính, phục vụ.', tai: 'Tiền ổn, có người hỗ trợ.', tinh: 'Chu đáo, biết quan tâm.' },
+  'Thiên Lương': { hanh: 'Mộc', tc: 'Nhân hậu, ngay thẳng, thích che chở, hay làm việc thiện.', cong: 'Hợp y tế, giáo dục, pháp lý, thiện nguyện.', tai: 'Lộc đến chậm mà vững, có quý nhân.', tinh: 'Chín chắn, hay chăm sóc người kia.' },
+  'Thất Sát': { hanh: 'Kim', tc: 'Dũng cảm, quyết liệt, thích thử thách; hơi nóng và thích tự lập.', cong: 'Hợp việc cần quyết đoán: khởi nghiệp, quân đội, thể thao.', tai: 'Kiếm tiền mạnh nhưng nhiều biến động.', tinh: 'Tình cảm mạnh nhưng cứng, cần mềm mỏng hơn.' },
+  'Phá Quân': { hanh: 'Thủy', tc: 'Dám đổi mới, thích phá cách, phóng khoáng.', cong: 'Hợp cải cách, khởi nghiệp, nghệ thuật, tiên phong.', tai: 'Tiền ra vào mạnh, dễ lên xuống; nên chú ý tích lũy.', tinh: 'Mới mẻ, nhiều biến chuyển, thích tự do.' }
+};
+var CUNG_NGHIA = {
+  'Mệnh': 'Bản thân, tính cách, vận mệnh chung', 'Phụ Mẫu': 'Cha mẹ, học vấn, quý nhân', 'Phúc Đức': 'Phúc phần, đời sống tinh thần',
+  'Điền Trạch': 'Nhà đất, tài sản cố định', 'Quan Lộc': 'Công danh, sự nghiệp', 'Nô Bộc': 'Bạn bè, đồng nghiệp, cấp dưới',
+  'Thiên Di': 'Ra ngoài, giao tiếp xã hội, đi xa', 'Tật Ách': 'Sức khỏe, tai ách', 'Tài Bạch': 'Tiền bạc, khả năng kiếm tiền',
+  'Tử Tức': 'Con cái', 'Phu Thê': 'Hôn nhân, vợ chồng', 'Huynh Đệ': 'Anh chị em, người ngang vai'
+};
+var CHI_CUNG_NAME = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+
+function resolveHolidays(year) {
+  var L = LichVN, map = {}, list = [];
+  function addH(h, m, d) {
+    var o = {}; for (var k in h) o[k] = h[k]; o.m = m; o.d = d;
+    var key = m + '-' + d; (map[key] = map[key] || []).push(o); list.push(o);
+  }
+  HOLIDAYS.forEach(function (h) {
+    if (h.s) { addH(h, h.s[1], h.s[0]); return; }
+    if (h.eve) {
+      var t = L.lunar2solar(1, 1, year, 0), jd = L.jdFromDate(t[0], t[1], t[2]) - 1, e = L.jdToDate(jd);
+      if (e[2] === year) addH(h, e[1], e[0]); return;
+    }
+    if (h.l) {
+      var s = L.lunar2solar(h.l[0], h.l[1], h.l[2], 0);
+      if (s && s[2] === year) addH(h, s[1], s[0]);
+    }
+  });
+  // Tết Đinh Mùi: các ngày cuối tháng Chạp của năm trước
+  list.sort(function (a, b) { return a.m * 100 + a.d - (b.m * 100 + b.d); });
+  return { map: map, list: list };
+}
+
+/* ===== Ứng dụng ===== */
+(function () {
+  var L = LichVN, YEAR = 2027, YEAR_CHI = 7;
+  var HOL = resolveHolidays(YEAR);
+  var OFF = {}, OFFNOTE = {};
+  BLOCKS.forEach(function (b) { b.off.forEach(function (o) { OFF[o[1] + '-' + o[0]] = b; }); });
+  var DOWS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function p2(n) { return n < 10 ? '0' + n : '' + n; }
+  function today() { var t = new Date(); return { d: t.getDate(), m: t.getMonth() + 1, y: t.getFullYear() }; }
+  function chiName(i) { return L.CHI[i]; }
+  function lunarLong(l) {
+    var mn = ['Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười một', 'Chạp'];
+    return (l.d === 1 ? 'Mùng 1' : l.d < 11 ? 'Mùng ' + l.d : 'Ngày ' + l.d) + ' tháng ' + mn[l.m - 1] + (l.leap ? ' (nhuận)' : '') + ' năm ' + L.canChiName(L.canChiNam(l.y));
+  }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  var state = { tab: 'lich', month: 2, act: '', usePerson: true, filterCat: 'all', find: { act: 'kt', from: 1, to: 12, onlyHD: false, max: 15 }, profile: null, sample: false };
+  var t0 = today(); if (t0.y === YEAR) state.month = t0.m;
+
+  /* ---------- Hồ sơ cá nhân ---------- */
+  var SAMPLE = { name: 'Minh Anh', male: false, cal: 'sol', sy: 1995, sm: 8, sd: 15, ly: 1995, lm: 7, ld: 20, leap: 0, hour: 5, place: 'Hà Nội' };
+  function derive(p) {
+    var lu;
+    if (p.cal === 'sol') {
+      if (!(p.sy >= 1900 && p.sy <= 2100) || p.sm < 1 || p.sm > 12 || p.sd < 1 || p.sd > L.daysInMonth(p.sm, p.sy)) return { err: 'Ngày sinh dương lịch không hợp lệ (năm từ 1900 đến 2100).' };
+      lu = L.solar2lunar(p.sd, p.sm, p.sy); var s = [p.sd, p.sm, p.sy];
+    } else {
+      if (!(p.ly >= 1900 && p.ly <= 2100) || p.lm < 1 || p.lm > 12 || p.ld < 1 || p.ld > 30) return { err: 'Ngày sinh âm lịch không hợp lệ.' };
+      var s = L.lunar2solar(p.ld, p.lm, p.ly, p.leap ? 1 : 0);
+      if (!s) return { err: 'Năm ' + p.ly + ' không có tháng ' + p.lm + ' nhuận.' };
+      lu = L.solar2lunar(s[0], s[1], s[2]);
+      if (lu.d !== p.ld || lu.m !== p.lm) return { err: 'Ngày âm lịch này không tồn tại (tháng đó chỉ có 29 ngày).' };
+    }
+    var cy = L.canChiNam(lu.y), na = L.napAm(cy.can, cy.chi), cp = L.cungPhi(lu.y, p.male);
+    var age = YEAR - lu.y + 1;
+    return { p: p, solar: s, lunar: lu, cy: cy, na: na, cp: cp, age: age, realAge: YEAR - s[2], bt: L.BAT_TRACH[cp], cpName: L.CUNG[cp],
+      zodiac: L.cungHoangDao(s[0], s[1]), info: L.day(s[0], s[1], s[2]) };
+  }
+  function loadProfile() {
+    var saved = store('lich2027.profile');
+    if (saved && saved.p) { state.profile = saved.p; state.sample = false; }
+    else { state.profile = SAMPLE; state.sample = true; }
+  }
+  function prof() { return derive(state.profile); }
+  function savedReal() { return !state.sample; }
+
+  function personalDelta(info, pd) {
+    if (!pd || pd.err) return { v: 0, notes: [] };
+    var rel = L.chiRelation(info.chiDay, pd.cy.chi), v = 0, notes = [];
+    rel.forEach(function (r) { v += r.v; notes.push(r); });
+    v = Math.max(-3, Math.min(1, v));
+    return { v: v, notes: notes };
+  }
+  function actScore(info, id, pd, usePerson) {
+    var b = info.scores[id], s = b.s, f = b.f.slice();
+    if (usePerson && pd && !pd.err) {
+      var pdv = personalDelta(info, pd);
+      if (pdv.v) { s += pdv.v; f.push({ label: 'Ngày ' + L.CHI[info.chiDay] + ' với tuổi ' + L.CHI[pd.cy.chi] + ' (' + pdv.notes.map(function (n) { return n.t.toLowerCase(); }).join(', ') + ')', v: pdv.v }); }
+    }
+    return { s: s, f: f };
+  }
+  function fmtF(f) { return f.map(function (x) { return esc(x.label) + ' <b>' + (x.v > 0 ? '+' : '−') + Math.abs(x.v) + '</b>'; }).join(' · '); }
+
+  /* ---------- Điều hướng ---------- */
+  var TABS = ['lich', 'le', 'ngay-tot', 'tu-vi', 'cong-cu'];
+  function setTab(t, noHash) {
+    if (TABS.indexOf(t) < 0) t = 'lich';
+    state.tab = t;
+    TABS.forEach(function (k) { $('v-' + k).classList.toggle('on', k === t); });
+    document.querySelectorAll('.tab').forEach(function (b) { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    if (!noHash && location.hash !== '#' + t) { try { history.replaceState(null, '', '#' + t); } catch (e) { location.hash = t; } }
+    renderTab(t);
+    if (!noHash) window.scrollTo(0, 0);
+  }
+  function renderTab(t) { ({ 'lich': renderCal, 'le': renderHol, 'ngay-tot': renderFinder, 'tu-vi': renderTuvi, 'cong-cu': renderTools })[t](); }
+  window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (TABS.indexOf(h) >= 0 && h !== state.tab) setTab(h, true); });
+
+  /* ---------- Lịch tháng ---------- */
+  function countdown() {
+    var t = new Date(), tet = new Date(2027, 1, 6, 0, 0, 0), ms = tet - t;
+    if (ms <= 0) return { big: 'Đã Tết', sm: '', d: 'Chúc mừng năm mới Đinh Mùi.' };
+    var days = Math.floor(ms / 86400000), hrs = Math.floor(ms % 86400000 / 3600000);
+    return { big: days, sm: 'ngày', d: 'và ' + hrs + ' giờ nữa đến mùng 1 Tết Đinh Mùi, thứ Bảy 6/2/2027.' };
+  }
+  function monthLunarSpan(m) {
+    var a = L.day(1, m, YEAR).lunar, b = L.day(L.daysInMonth(m, YEAR), m, YEAR).lunar;
+    function nm(l) { return 'tháng ' + l.m + (l.leap ? ' nhuận' : '') + ' ' + L.canChiName(L.canChiNam(l.y)).split(' ').join(' '); }
+    return a.m === b.m && a.y === b.y ? 'Âm lịch: ' + nm(a) : 'Âm lịch: ' + nm(a) + ' đến ' + nm(b);
+  }
+  function renderCal() {
+    var c = countdown(), m = state.month, pd = savedReal() ? prof() : null, up = state.usePerson && pd && !pd.err;
+    var first = L.day(1, m, YEAR), offset = (first.dow + 6) % 7, nd = L.daysInMonth(m, YEAR), tt = today();
+    var h = '<div class="hero"><div><h1>Năm <em>Đinh Mùi</em> 2027</h1>' +
+      '<p class="lead">Lịch âm dương cả năm, có đánh dấu ngày lễ, Tết, ngày hoàng đạo, hắc đạo. Bấm vào một ngày để xem trực, sao, giờ tốt, hướng xuất hành và điểm theo từng việc.</p>' +
+      '<div class="chips"><span class="chip">Năm con Dê</span><span class="chip">Nạp âm Thiên Hà Thủy</span><span class="chip">Mùng 1 Tết: 6/2/2027</span><span class="chip">Âm lịch không có tháng nhuận</span></div></div>' +
+      '<div class="count"><div class="k">Đếm ngược Tết</div><div class="big num">' + c.big + (c.sm ? '<small>' + c.sm + '</small>' : '') + '</div><div class="d">' + c.d + '</div>' +
+      '<button class="linkbtn" data-go-month="2">Xem tháng 2 năm 2027</button></div></div>';
+    h += '<div class="months" role="group" aria-label="Chọn tháng">';
+    for (var i = 1; i <= 12; i++) h += '<button class="mbtn" data-month="' + i + '" aria-pressed="' + (i === m) + '">T' + i + '</button>';
+    h += '</div><div class="bar"><div class="mnav"><button class="ibtn" data-month-step="-1" aria-label="Tháng trước"' + (m === 1 ? ' disabled' : '') + '>‹</button>' +
+      '<div><div class="mtitle">Tháng ' + m + ' năm ' + YEAR + '</div><div class="mlunar">' + monthLunarSpan(m) + '</div></div>' +
+      '<button class="ibtn" data-month-step="1" aria-label="Tháng sau"' + (m === 12 ? ' disabled' : '') + '>›</button></div>' +
+      '<div class="row" style="flex:0 1 auto"><div class="field"><label for="hl-act">Tô sáng ngày tốt cho</label><select class="in" id="hl-act"><option value="">Không tô</option>' +
+      L.ACTS.map(function (a) { return '<option value="' + a.id + '"' + (state.act === a.id ? ' selected' : '') + '>' + a.name + '</option>'; }).join('') + '</select></div>' +
+      (pd && !pd.err ? '<label class="check"><input type="checkbox" id="hl-person"' + (state.usePerson ? ' checked' : '') + '> Theo tuổi ' + L.CHI[pd.cy.chi] + ' của tôi</label>' : '') + '</div></div>';
+    h += '<div class="cal-wrap"><div class="cal" role="grid">';
+    DOWS.forEach(function (d, i) { h += '<div class="dow' + (i === 6 ? ' we' : '') + '">' + d + '</div>'; });
+    for (var e = 0; e < offset; e++) h += '<div class="cell empty" aria-hidden="true"></div>';
+    for (var d = 1; d <= nd; d++) {
+      var info = L.day(d, m, YEAR), evs = HOL.map[m + '-' + d] || [], off = OFF[m + '-' + d], cls = ['cell'];
+      if (info.dow === 0) cls.push('sun'); if (off) cls.push('off'); if (evs.length) cls.push('hasev');
+      if (tt.y === YEAR && tt.m === m && tt.d === d) cls.push('today');
+      var star = '';
+      if (state.act) {
+        var r = L.rating(actScore(info, state.act, pd, up).s);
+        if (r.k === 'great') { cls.push('hl-great'); star = '<span class="star">★★</span>'; }
+        else if (r.k === 'good') { cls.push('hl-good'); star = '<span class="star">★</span>'; }
+        else if (r.k === 'bad' || r.k === 'awful') cls.push('hl-bad');
+      }
+      var lu = info.lunar, ld = lu.d === 1 ? lu.d + '/' + lu.m + (lu.leap ? 'n' : '') : String(lu.d);
+      var evtxt = evs.length ? evs[0].short : (info.term ? info.term : (lu.d === 15 ? 'Rằm' : ''));
+      var evcls = evs.length ? 'ev' : 'ev soft';
+      var label = d + '/' + m + ', ' + L.THU[info.dow] + ', âm lịch ' + lu.d + '/' + lu.m + (evs.length ? ', ' + evs.map(function (x) { return x.name; }).join(', ') : '') + (info.hd ? ', ngày hoàng đạo' : ', ngày hắc đạo');
+      h += '<button class="' + cls.join(' ') + '" data-day="' + d + '" aria-label="' + esc(label) + '"><span class="sd num">' + d + '</span><i class="hd ' + (info.hd ? 'y' : 'n') + '"></i>' + star +
+        (evtxt ? '<span class="' + evcls + '">' + esc(evtxt) + '</span>' : '') +
+        '<span class="ld num' + (lu.d === 1 ? ' first' : '') + '">' + ld + '</span></button>';
+    }
+    var tail = (7 - (offset + nd) % 7) % 7; for (var q = 0; q < tail; q++) h += '<div class="cell empty" aria-hidden="true"></div>';
+    h += '</div></div><div class="legend"><span><i class="y"></i>Ngày hoàng đạo</span><span><i class="n"></i>Ngày hắc đạo</span><span><i class="r"></i>Chữ đỏ: ngày lễ, nghỉ, Chủ nhật</span><span>Số nhỏ góc phải: ngày âm lịch (ngày mùng 1 ghi cả tháng)</span>' +
+      (state.act ? '<span>★ ngày tốt, ★★ rất tốt, ô gạch chéo: ngày xấu</span>' : '') + '</div>';
+    // sự kiện trong tháng
+    var items = [];
+    for (var k = 1; k <= nd; k++) {
+      var inf = L.day(k, m, YEAR), es = HOL.map[m + '-' + k] || [];
+      es.forEach(function (x) { items.push({ d: k, t: x.name, s: CATS[x.cat], hid: x.id, red: !!OFF[m + '-' + k] }); });
+      if (inf.term) items.push({ d: k, t: 'Tiết ' + inf.term, s: 'Tiết khí', red: false });
+      if (inf.lunar.d === 1 && !es.some(function (x) { return x.l; })) items.push({ d: k, t: 'Mùng 1 tháng ' + inf.lunar.m + (inf.lunar.leap ? ' nhuận' : '') + ' âm lịch', s: 'Ngày sóc', red: false });
+      if (inf.lunar.d === 15 && !es.some(function (x) { return x.l; })) items.push({ d: k, t: 'Rằm tháng ' + inf.lunar.m + ' âm lịch', s: 'Ngày vọng', red: false });
+    }
+    h += '<div class="panel" style="margin-top:18px"><h3>Ngày đáng chú ý trong tháng ' + m + '</h3><ul class="evlist">' + items.map(function (x) {
+      return '<li><button class="evrow' + (x.red ? ' red' : '') + '" data-day="' + x.d + '"' + (x.hid ? ' data-hol="' + x.hid + '"' : '') + '><span class="evd"><b class="num">' + x.d + '</b><span>' + L.THU[L.day(x.d, m, YEAR).dow].replace('Chủ nhật', 'CN').replace('Thứ ', 'T') + '</span></span><span class="evt"><strong>' + esc(x.t) + '</strong><span>' + esc(x.s) + ' · âm ' + L.lunarLabel(L.day(x.d, m, YEAR).lunar) + '</span></span></button></li>';
+    }).join('') + '</ul></div>';
+    $('v-lich').innerHTML = h;
+  }
+
+  /* ---------- Chi tiết ngày ---------- */
+  var lastFocus = null, openDayKey = null;
+  function openSheet(html, key) {
+    lastFocus = document.activeElement; openDayKey = key || null;
+    $('sheet').innerHTML = html; $('scrim').classList.add('on'); $('scrim').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden'; $('scrim').scrollTop = 0;
+    var x = $('sheet').querySelector('.xbtn'); if (x) x.focus();
+  }
+  function closeSheet() {
+    $('scrim').classList.remove('on'); $('scrim').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; openDayKey = null;
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  function dayHTML(d, m, y, actId) {
+    var info = L.day(d, m, y), lu = info.lunar, evs = y === YEAR ? (HOL.map[m + '-' + d] || []) : [];
+    var pd = savedReal() ? prof() : null, up = state.usePerson && pd && !pd.err;
+    var tu = L.TU[info.tu], trucTxt = L.TRUC_TXT[info.truc];
+    var h = '<div class="sheet-top"><div class="bn num">' + d + '</div><div><div class="mo">Tháng ' + m + ' · ' + y + '</div><div class="wd" id="sheet-title">' + L.THU[info.dow] + ', ' + lunarLong(lu) + '</div>' +
+      '<div class="lu">Âm lịch ' + lu.d + '/' + lu.m + (lu.leap ? ' nhuận' : '') + '/' + lu.y + '</div>' +
+      '<div class="cc">Ngày ' + L.CAN[info.canDay] + ' ' + L.CHI[info.chiDay] + ' · tháng ' + L.CAN[info.canMonth] + ' ' + L.CHI[info.chiMonth] + ' · năm ' + L.canChiName(L.canChiNam(lu.y)) + '</div></div>' +
+      '<button class="xbtn" data-close aria-label="Đóng">×</button></div><div class="sheet-body">';
+    var tags = '<span class="pill ' + (info.hd ? 'p-jade' : 'p-gray') + '">' + (info.hd ? 'Hoàng đạo' : 'Hắc đạo') + ': ' + L.THAN[info.than] + '</span>' +
+      '<span class="pill p-gray">Trực ' + L.TRUC[info.truc] + '</span><span class="pill ' + (tu[3] > 0 ? 'p-jade' : 'p-bad') + '">Sao ' + tu[0] + ' (' + tu[1] + ' ' + tu[2] + ')</span>' +
+      (info.term ? '<span class="pill p-gray">Tiết ' + info.term + '</span>' : '') + (OFF[m + '-' + d] && y === YEAR ? '<span class="pill p-red">Ngày nghỉ</span>' : '');
+    h += '<div class="tags">' + tags + '</div>';
+    if (evs.length) h += '<div><h4>Ngày lễ</h4><div class="tags">' + evs.map(function (e) { return '<button class="pill p-red" data-hol="' + e.id + '" style="border:0">' + esc(e.name) + ' ›</button>'; }).join('') + '</div></div>';
+    // điểm
+    h += '<div><h4>Chấm điểm theo việc' + (up ? ' · theo tuổi ' + L.CHI[pd.cy.chi] + ' của bạn' : '') + '</h4><div class="score-list">';
+    L.ACTS.forEach(function (a) {
+      var sc = actScore(info, a.id, pd, up), r = L.rating(sc.s);
+      h += '<div class="sc' + (actId === a.id ? ' focus' : '') + '"><div class="n">' + a.name + '</div><div class="r"><span class="pill p-' + r.k + '">' + r.t + '</span><span class="v num">' + (sc.s > 0 ? '+' : sc.s < 0 ? '−' : '') + Math.abs(sc.s) + '</span></div><div class="why">' + (sc.f.length ? fmtF(sc.f) : 'Không có yếu tố nổi bật.') + '</div></div>';
+    });
+    h += '</div>' + (pd && !pd.err ? '<p class="note" style="margin-top:8px">' + (up ? 'Đang cộng thêm quan hệ giữa chi của ngày và tuổi của bạn. ' : 'Tính theo ngày thuần, không theo tuổi. ') + '<button class="linkbtn" data-toggle-person>' + (up ? 'Tắt' : 'Bật') + ' theo tuổi của tôi</button></p>' : '<p class="note" style="margin-top:8px">Nhập ngày sinh ở mục <button class="linkbtn" data-tab-go="tu-vi">Tuổi và tử vi</button> để điểm tính theo tuổi của bạn.</p>') + '</div>';
+    // nên kỵ
+    h += '<div class="two"><div class="kv"><div class="k">Nên làm (theo Trực ' + L.TRUC[info.truc] + ')</div><div class="v" style="font-weight:500">' + trucTxt[0] + '</div></div><div class="kv"><div class="k">Nên tránh (theo Trực ' + L.TRUC[info.truc] + ')</div><div class="v" style="font-weight:500">' + trucTxt[1] + '</div></div></div>';
+    h += '<div class="kv"><div class="k">Sao ' + tu[0] + ' (' + (tu[3] > 0 ? 'kiết tú' : 'hung tú') + ', ' + tu[1] + ' ' + tu[2] + ')</div><div class="v" style="font-weight:500">' + esc(tu[4]) + '</div></div>';
+    // giờ
+    h += '<div><h4>Giờ hoàng đạo (xanh) và hắc đạo</h4><div class="hours">';
+    for (var i = 0; i < 12; i++) h += '<div class="hr' + (info.gioHD.indexOf(i) >= 0 ? ' g' : '') + '"><b>' + L.CHI[i] + '</b>' + L.GIO_TXT[i] + '</div>';
+    h += '</div></div>';
+    h += '<div class="two"><div class="kv"><div class="k">Hỷ thần (hướng đón niềm vui)</div><div class="v">' + info.hyThan + '</div></div><div class="kv"><div class="k">Tài thần (hướng cầu tài)</div><div class="v">' + info.taiThan + '</div></div></div>';
+    // ngày kỵ
+    var ky = [];
+    if (info.tamNuong) ky.push('Ngày Tam Nương: kỵ khởi sự việc lớn.');
+    if (info.nguyetKy) ky.push('Ngày Nguyệt Kỵ (mùng 5, 14, 23): nên hạn chế xuất hành, khởi sự.');
+    if (info.duongCongKy) ky.push('Dương Công Kỵ nhật: ngày đại kỵ, tránh việc quan trọng.');
+    if (info.tuLy) ky.push('Ngày Tứ ly (trước xuân phân, hạ chí, thu phân, đông chí): kỵ cưới hỏi, xuất hành.');
+    if (info.tuTuyet) ky.push('Ngày Tứ tuyệt (trước lập xuân, hạ, thu, đông): kỵ cưới hỏi, xuất hành, khởi công.');
+    if (info.truc === 6) ky.push('Ngày Nguyệt Phá (trực Phá): xấu cho hầu hết việc lớn.');
+    h += '<div><h4>Ngày kỵ</h4>' + (ky.length ? '<div class="warn">' + ky.map(esc).join('<br>') + '</div>' : '<p class="note">Không phạm các ngày kỵ lớn (Tam Nương, Nguyệt Kỵ, Dương Công Kỵ, Tứ ly, Tứ tuyệt).</p>') + '</div>';
+    // tuổi
+    var xungChi = (info.chiDay + 6) % 12;
+    h += '<div class="kv"><div class="k">Tuổi xung với ngày này</div><div class="v" style="font-weight:500">Tuổi ' + L.CHI[xungChi] + ' (' + L.CON_GIAP[xungChi] + ') xung ngày ' + L.CHI[info.chiDay] + '. Tuổi hợp: ' + hopTuoi(info.chiDay) + '.</div></div>';
+    if (pd && !pd.err) {
+      var rel = L.chiRelation(info.chiDay, pd.cy.chi);
+      h += '<div class="kv"><div class="k">Với tuổi ' + L.canChiName(pd.cy) + ' của bạn</div><div class="v" style="font-weight:500">' + (rel.length ? 'Ngày ' + L.CHI[info.chiDay] + ' và tuổi ' + L.CHI[pd.cy.chi] + ': ' + rel.map(function (x) { return x.t; }).join(', ').toLowerCase() + '.' : 'Không có quan hệ hợp, xung đặc biệt.') + '</div></div>';
+    }
+    h += '</div><div class="sheet-foot"><button class="btn" data-nav-day="-1">‹ Hôm trước</button><button class="btn" data-close>Đóng</button><button class="btn" data-nav-day="1">Hôm sau ›</button></div>';
+    return h;
+  }
+  function hopTuoi(chi) {
+    var r = [];
+    L.TAM_HOP.forEach(function (g) { if (g.indexOf(chi) >= 0) g.forEach(function (c) { if (c !== chi) r.push(L.CHI[c]); }); });
+    r.push(L.CHI[L.lucHop(chi)]);
+    return r.join(', ');
+  }
+  function showDay(d, m, y, act) { openSheet(dayHTML(d, m, y, act), { d: d, m: m, y: y, act: act }); }
+  function stepDay(n) {
+    if (!openDayKey) return;
+    var jd = L.jdFromDate(openDayKey.d, openDayKey.m, openDayKey.y) + n, t = L.jdToDate(jd);
+    showDay(t[0], t[1], t[2], openDayKey.act); var b = $('sheet').querySelector('[data-nav-day="' + n + '"]'); if (b) b.focus();
+  }
+
+  /* ---------- Ngày lễ ---------- */
+  function fmtD(m, d) { var i = L.day(d, m, YEAR); return L.THU[i.dow] + ' ' + d + '/' + m; }
+  function renderHol() {
+    var h = '<h2 class="sec-title">Ngày lễ, Tết năm 2027</h2><p class="sec-sub">Các kỳ nghỉ dài ngày và toàn bộ ngày lễ, Tết, ngày kỷ niệm trong năm. Bấm vào từng mục để xem ý nghĩa và phong tục.</p>';
+    h += '<div class="blocks">' + BLOCKS.map(function (b) {
+      var st = { ok: ['p-jade', 'Đã công bố'], du: ['p-bad', 'Dự kiến'], luat: ['p-gray', 'Theo quy định'] }[b.status];
+      var rng = b.from[0] === b.to[0] && b.from[1] === b.to[1] ? fmtD(b.from[1], b.from[0]) : fmtD(b.from[1], b.from[0]) + ' đến ' + fmtD(b.to[1], b.to[0]);
+      return '<div class="block"><div class="tags"><span class="pill ' + st[0] + '">' + st[1] + '</span></div><h3>' + b.name + '</h3><div class="range"><b class="num">' + b.total + ' ngày</b><span>' + rng + '</span></div><p>' + esc(b.note) + '</p>' +
+        '<button class="linkbtn" data-go-month="' + b.from[1] + '" data-go-day="' + b.from[0] + '">Xem trên lịch</button></div>';
+    }).join('') + '</div>';
+    h += '<div class="filters" role="group" aria-label="Lọc loại ngày">' + [['all', 'Tất cả'], ['nghi', 'Nghỉ lễ chính thức'], ['truyen', 'Truyền thống'], ['ky', 'Kỷ niệm']].map(function (f) {
+      return '<button class="fbtn" data-cat="' + f[0] + '" aria-pressed="' + (state.filterCat === f[0]) + '">' + f[1] + '</button>';
+    }).join('') + '</div>';
+    var byM = {}; HOL.list.forEach(function (x) { if (state.filterCat === 'all' || x.cat === state.filterCat) (byM[x.m] = byM[x.m] || []).push(x); });
+    for (var m = 1; m <= 12; m++) if (byM[m]) {
+      h += '<div class="mgroup"><h3>Tháng ' + m + '</h3><ul class="evlist">' + byM[m].map(function (x) {
+        var inf = L.day(x.d, m, YEAR);
+        return '<li><button class="evrow' + (x.cat !== 'ky' ? ' red' : '') + '" data-hol="' + x.id + '" data-d="' + x.d + '" data-m="' + m + '"><span class="evd"><b class="num">' + x.d + '</b><span>' + L.THU[inf.dow].replace('Chủ nhật', 'CN').replace('Thứ ', 'T') + '</span></span><span class="evt"><strong>' + esc(x.name) + '</strong><span>' + CATS[x.cat] + ' · âm ' + L.lunarLabel(inf.lunar) + '</span></span></button></li>';
+      }).join('') + '</ul></div>';
+    }
+    $('v-le').innerHTML = h;
+  }
+  function showHol(id, m, d) {
+    var x = null; HOL.list.forEach(function (e) { if (e.id === id && (!m || (e.m === m && e.d === d))) x = x || e; }); if (!x) return;
+    var info = L.day(x.d, x.m, YEAR), off = OFF[x.m + '-' + x.d];
+    var h = '<div class="sheet-top"><div class="bn num">' + x.d + '</div><div><div class="mo">Tháng ' + x.m + ' · ' + YEAR + ' · ' + CATS[x.cat] + '</div><div class="wd" id="sheet-title">' + esc(x.name) + '</div><div class="lu">' + L.THU[info.dow] + ' ' + x.d + '/' + x.m + '/' + YEAR + ' · âm lịch ' + info.lunar.d + '/' + info.lunar.m + '</div></div><button class="xbtn" data-close aria-label="Đóng">×</button></div><div class="sheet-body">';
+    if (off) h += '<div class="warn" style="background:var(--red-soft);color:var(--red)">Thuộc kỳ nghỉ: ' + esc(off.name) + ' (' + off.total + ' ngày, ' + (off.status === 'ok' ? 'đã công bố' : off.status === 'du' ? 'dự kiến' : 'theo quy định') + ').</div>';
+    if (x.ynghia) h += '<div><h4>Ý nghĩa</h4><p>' + esc(x.ynghia) + '</p></div>';
+    if (x.phongtuc) h += '<div><h4>Phong tục, hoạt động</h4><p>' + esc(x.phongtuc) + '</p></div>';
+    if (x.ghichu) h += '<div><h4>Năm 2027 cần lưu ý</h4><p>' + esc(x.ghichu) + '</p></div>';
+    var r = L.rating(info.scores.kt.s);
+    h += '<div class="kv"><div class="k">Ngày ' + L.CAN[info.canDay] + ' ' + L.CHI[info.chiDay] + ' · trực ' + L.TRUC[info.truc] + ' · ' + (info.hd ? 'hoàng đạo' : 'hắc đạo') + '</div><div class="v" style="font-weight:500">Với việc làm ăn, khai trương: <span class="pill p-' + r.k + '">' + r.t + '</span></div></div>';
+    h += '</div><div class="sheet-foot"><button class="btn" data-close>Đóng</button><button class="btn pri" data-open-day-from="' + x.d + '-' + x.m + '">Xem chi tiết ngày này</button></div>';
+    openSheet(h, null);
+  }
+
+  /* ---------- Tìm ngày tốt ---------- */
+  function renderFinder() {
+    var f = state.find, pd = savedReal() ? prof() : null, has = pd && !pd.err;
+    var h = '<h2 class="sec-title">Tìm ngày tốt</h2><p class="sec-sub">Chọn việc cần làm và khoảng thời gian. Ngày được chấm theo hoàng đạo, trực, sao 28 tú, các ngày kỵ và, nếu bạn bật, theo quan hệ với tuổi của bạn.</p><div class="finder-grid"><div class="panel form">';
+    h += '<div class="field"><label for="f-act">Việc cần làm</label><select class="in" id="f-act">' + L.ACTS.map(function (a) { return '<option value="' + a.id + '"' + (f.act === a.id ? ' selected' : '') + '>' + a.name + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="row"><div class="field"><label for="f-from">Từ tháng</label><select class="in" id="f-from">' + monthOpts(f.from) + '</select></div><div class="field"><label for="f-to">Đến tháng</label><select class="in" id="f-to">' + monthOpts(f.to) + '</select></div></div>';
+    h += '<label class="check"><input type="checkbox" id="f-hd"' + (f.onlyHD ? ' checked' : '') + '> Chỉ lấy ngày hoàng đạo</label>';
+    h += has ? '<label class="check"><input type="checkbox" id="f-person"' + (state.usePerson ? ' checked' : '') + '> Tránh ngày xung với tuổi ' + L.canChiName(pd.cy) + '</label>' : '<p class="note">Muốn tránh ngày xung tuổi, hãy nhập ngày sinh ở mục <button class="linkbtn" data-tab-go="tu-vi">Tuổi và tử vi</button>.</p>';
+    h += '<div class="field"><label for="f-max">Số ngày hiển thị</label><select class="in" id="f-max">' + [10, 15, 25, 40].map(function (n) { return '<option' + (f.max === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div>';
+    h += '</div><div id="finder-out"></div></div>';
+    $('v-ngay-tot').innerHTML = h; drawFinder();
+  }
+  function monthOpts(sel) { var s = ''; for (var i = 1; i <= 12; i++) s += '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>Tháng ' + i + '</option>'; return s; }
+  function drawFinder() {
+    var f = state.find, pd = savedReal() ? prof() : null, up = state.usePerson && pd && !pd.err, list = [];
+    var a = Math.min(f.from, f.to), b = Math.max(f.from, f.to);
+    for (var m = a; m <= b; m++) for (var d = 1; d <= L.daysInMonth(m, YEAR); d++) {
+      var info = L.day(d, m, YEAR); if (f.onlyHD && !info.hd) continue;
+      var sc = actScore(info, f.act, pd, up); if (sc.s >= 1) list.push({ info: info, d: d, m: m, sc: sc });
+    }
+    var total = list.length; list.sort(function (x, y) { return y.sc.s - x.sc.s || (x.m * 100 + x.d) - (y.m * 100 + y.d); });
+    var shown = list.slice(0, f.max).sort(function (x, y) { return (x.m * 100 + x.d) - (y.m * 100 + y.d); });
+    var act = L.ACTS.filter(function (x) { return x.id === f.act; })[0];
+    var h = '<h3 style="margin-bottom:6px;font-size:18px">' + total + ' ngày tốt cho ' + act.name.toLowerCase() + '</h3><p class="note" style="margin-bottom:12px">Tháng ' + a + (a !== b ? ' đến tháng ' + b : '') + ', hiện ' + shown.length + ' ngày điểm cao nhất theo thứ tự thời gian.</p>';
+    if (up && (f.act === 'xd' || f.act === 'nt' || f.act === 'ch')) { var w = yearWarnings(pd); if (w.length) h += '<div class="warn" style="margin-bottom:12px">Lưu ý năm 2027 với tuổi ' + L.canChiName(pd.cy) + ': ' + w.join('; ') + '. Xem thêm ở mục Tuổi và tử vi.</div>'; }
+    if (!shown.length) h += '<div class="empty-state">Không có ngày nào đạt mức tốt trong khoảng này. Hãy mở rộng khoảng tháng hoặc bỏ lọc hoàng đạo.</div>';
+    shown.forEach(function (x) {
+      var r = L.rating(x.sc.s), inf = x.info, best = inf.gioHD.slice().sort(function (p, q) { return p - q; }).map(function (i) { return L.CHI[i]; }).join(', ');
+      h += '<button class="rrow" data-fday="' + x.d + '-' + x.m + '"><span class="dd"><b class="num">' + x.d + '/' + x.m + '</b><span>' + L.THU[inf.dow] + '</span></span><span class="tx"><strong>Âm ' + L.lunarLabel(inf.lunar) + ' · ngày ' + L.CAN[inf.canDay] + ' ' + L.CHI[inf.chiDay] + '</strong>Trực ' + L.TRUC[inf.truc] + ', sao ' + L.TU[inf.tu][0] + ', ' + (inf.hd ? 'hoàng đạo ' : 'hắc đạo ') + L.THAN[inf.than] + '. Giờ tốt: ' + best + '.</span><span class="rt"><span class="pill p-' + r.k + '">' + r.t + '</span><span class="note num">' + (x.sc.s > 0 ? '+' : '') + x.sc.s + ' điểm</span></span></button>';
+    });
+    $('finder-out').innerHTML = h;
+  }
+  function yearWarnings(pd) {
+    var w = [], a = pd.age;
+    if (L.KIM_LAU[a % 9]) w.push('phạm ' + L.KIM_LAU[a % 9]);
+    var ho = L.HOANG_OC[a % 6]; if (/xấu/.test(ho)) w.push('rơi vào cung ' + ho.replace(/ \(.*/, ''));
+    var tt = L.tamTai(pd.cy.chi, YEAR_CHI); if (tt) w.push('đang trong hạn Tam Tai (năm thứ ' + tt + ')');
+    return w;
+  }
+
+  /* ---------- Tuổi và tử vi ---------- */
+  function renderTuvi() {
+    var p = state.profile, hourOpts = '<option value="-1"' + (p.hour < 0 ? ' selected' : '') + '>Không rõ giờ sinh</option>';
+    for (var i = 0; i < 12; i++) hourOpts += '<option value="' + i + '"' + (p.hour === i ? ' selected' : '') + '>Giờ ' + L.CHI[i] + ' (' + L.GIO_TXT[i] + ')</option>';
+    var iso = p.sy + '-' + p2(p.sm) + '-' + p2(p.sd);
+    var places = ['Hà Nội', 'TP. Hồ Chí Minh', 'Hải Phòng', 'Đà Nẵng', 'Cần Thơ', 'Huế', 'Quảng Ninh', 'Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Nam Định', 'Thái Bình', 'Bắc Ninh', 'Phú Thọ', 'Quảng Nam', 'Khánh Hòa', 'Lâm Đồng', 'Đồng Nai', 'Bình Dương', 'An Giang', 'Nước ngoài'];
+    var h = '<h2 class="sec-title">Tuổi và tử vi</h2><p class="sec-sub">Nhập thông tin của một người để xem tuổi, mệnh, hướng nhà, hạn năm 2027 và lập lá số tử vi. Thông tin chỉ nằm trong trình duyệt của bạn.</p><div class="tv-grid"><form class="panel form" id="tv-form" autocomplete="off">';
+    h += '<div class="field"><label for="p-name">Họ tên (không bắt buộc)</label><input class="in" id="p-name" maxlength="60" value="' + esc(state.sample ? '' : p.name) + '" placeholder="Ví dụ: Minh Anh"></div>';
+    h += '<div class="field"><span class="lbl" id="g-l">Giới tính</span><div class="seg" role="radiogroup" aria-labelledby="g-l"><label><input type="radio" name="gender" value="nam"' + (p.male ? ' checked' : '') + '><span>Nam</span></label><label><input type="radio" name="gender" value="nu"' + (!p.male ? ' checked' : '') + '><span>Nữ</span></label></div></div>';
+    h += '<div class="field"><span class="lbl" id="c-l">Ngày sinh theo</span><div class="seg" role="radiogroup" aria-labelledby="c-l"><label><input type="radio" name="cal" value="sol"' + (p.cal === 'sol' ? ' checked' : '') + '><span>Dương lịch</span></label><label><input type="radio" name="cal" value="lun"' + (p.cal === 'lun' ? ' checked' : '') + '><span>Âm lịch</span></label></div></div>';
+    h += '<div class="field" id="sol-f"' + (p.cal === 'sol' ? '' : ' hidden') + '><label for="p-date">Ngày sinh dương lịch</label><input class="in" type="date" id="p-date" min="1900-01-01" max="2100-12-31" value="' + iso + '"></div>';
+    h += '<div id="lun-f"' + (p.cal === 'lun' ? '' : ' hidden') + '><div class="row"><div class="field"><label for="p-ld">Ngày</label><input class="in" type="number" id="p-ld" min="1" max="30" value="' + p.ld + '"></div><div class="field"><label for="p-lm">Tháng</label><input class="in" type="number" id="p-lm" min="1" max="12" value="' + p.lm + '"></div><div class="field"><label for="p-ly">Năm</label><input class="in" type="number" id="p-ly" min="1900" max="2100" value="' + p.ly + '"></div></div><label class="check" style="margin-top:8px"><input type="checkbox" id="p-leap"' + (p.leap ? ' checked' : '') + '> Tháng nhuận</label></div>';
+    h += '<div class="field"><label for="p-hour">Giờ sinh</label><select class="in" id="p-hour">' + hourOpts + '</select></div>';
+    h += '<div class="field"><label for="p-place">Nơi sinh</label><input class="in" id="p-place" list="places" maxlength="60" value="' + esc(p.place) + '" placeholder="Tỉnh, thành phố"><datalist id="places">' + places.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist><span class="note">Nơi sinh ghi vào lá số. Lịch tính theo giờ Việt Nam (UTC+7).</span></div>';
+    h += '<div class="row"><button type="submit" class="btn pri" style="flex:1 1 auto">Lập lá số</button><button type="button" class="btn" id="tv-reset" style="flex:0 0 auto">Xóa</button></div></form><div id="tv-out"></div></div>';
+    $('v-tu-vi').innerHTML = h; drawTuvi();
+  }
+  function readForm() {
+    var cal = document.querySelector('input[name="cal"]:checked').value, male = document.querySelector('input[name="gender"]:checked').value === 'nam';
+    var dv = $('p-date').value.split('-').map(Number);
+    return { name: $('p-name').value.trim(), male: male, cal: cal, sy: dv[0] || 0, sm: dv[1] || 0, sd: dv[2] || 0, ly: +$('p-ly').value, lm: +$('p-lm').value, ld: +$('p-ld').value, leap: $('p-leap').checked ? 1 : 0, hour: +$('p-hour').value, place: $('p-place').value.trim() };
+  }
+  function drawTuvi() {
+    var pd = prof(), out = $('tv-out'); if (pd.err) { out.innerHTML = '<div class="panel"><div class="warn">' + esc(pd.err) + '</div></div>'; return; }
+    var p = pd.p, lu = pd.lunar, cy = pd.cy, na = pd.na, hanh = na.hanh, hi = L.HANH_INFO[hanh], bt = pd.bt, age = pd.age;
+    var rel27 = L.chiRelation(cy.chi, YEAR_CHI), tt = L.tamTai(cy.chi, YEAR_CHI), kl = L.KIM_LAU[age % 9], ho = L.HOANG_OC[age % 6], cd = L.CUU_DIEU[p.male ? 'nam' : 'nu'][age % 9], cdt = L.CUU_DIEU_TXT[cd];
+    var h = '';
+    if (state.sample) h += '<span class="sample">Dữ liệu mẫu. Nhập thông tin của bạn rồi bấm Lập lá số.</span>';
+    h += '<div class="who"><h2>' + esc(p.name || 'Bạn') + '</h2><span class="muted">' + (p.male ? 'Nam' : 'Nữ') + ' · sinh ' + pd.solar[0] + '/' + pd.solar[1] + '/' + pd.solar[2] + ' dương lịch' + (p.place ? ' · ' + esc(p.place) : '') + '</span></div>';
+    h += '<div class="panel"><h3>Tổng quan</h3><div class="kvgrid">' +
+      kv('Tuổi (âm lịch)', L.canChiName(cy) + ', con ' + L.CON_GIAP[cy.chi]) + kv('Ngày sinh âm lịch', lu.d + '/' + lu.m + (lu.leap ? ' nhuận' : '') + '/' + lu.y) +
+      kv('Tuổi mụ năm 2027', age + ' tuổi') + kv('Tuổi dương lịch năm 2027', pd.realAge + ' tuổi') +
+      kv('Nạp âm, bản mệnh', na.ten + ' (' + hanh + ')') + kv('Cung phi (bát trạch)', pd.cpName + ' · ' + CUNG_H(pd.cp) + ' · ' + bt.nhom) +
+      kv('Giờ sinh', p.hour >= 0 ? 'Giờ ' + L.CHI[p.hour] + ' (' + L.GIO_TXT[p.hour] + ')' : 'Chưa rõ') + kv('Cung hoàng đạo', pd.zodiac) +
+      '</div></div>';
+    // hạn năm
+    var tvrel = rel27.map(function (r) { return r.t; });
+    var thaiTue = rel27.length ? 'Tuổi ' + L.CHI[cy.chi] + ' gặp năm Mùi: ' + tvrel.join(', ').toLowerCase() + '.' : 'Tuổi ' + L.CHI[cy.chi] + ' không có quan hệ đặc biệt với năm Mùi.';
+    var good = rel27.some(function (r) { return r.v > 0; }), bad = rel27.some(function (r) { return r.v < 0; });
+    var phamN = (kl ? 1 : 0) + (/xấu/.test(ho) ? 1 : 0) + (tt ? 1 : 0);
+    h += '<div class="panel"><h3>Vận hạn năm Đinh Mùi 2027</h3><div class="kvgrid">' +
+      kv('Thái Tuế (năm Mùi)', thaiTue) + kv('Tam Tai', tt ? 'Đang trong hạn Tam Tai, năm thứ ' + tt + '/3' : 'Không phạm') + kv('Kim Lâu (' + age + ' tuổi mụ)', kl || 'Không phạm') + kv('Hoang Ốc', ho) +
+      '</div><div class="cuu" style="margin-top:12px"><div class="kv"><div class="k">Sao chiếu mệnh (Cửu diệu)</div><div class="v">' + cd + ' <span class="pill ' + (cdt[0] === 'tốt' ? 'p-jade' : 'p-bad') + '">' + cdt[0] + '</span></div><div class="note">' + cdt[1] + '</div></div></div>' +
+      '<p style="margin-top:12px">' + (phamN === 0 ? 'Năm 2027 bạn không phạm Kim Lâu, Hoang Ốc xấu hay Tam Tai, thuận để làm nhà, cưới hỏi nếu các yếu tố khác phù hợp.' : 'Năm 2027 bạn phạm ' + phamN + ' trong 3 điều lớn (Kim Lâu, Hoang Ốc, Tam Tai). Theo kinh nghiệm dân gian, việc xây nhà, cưới hỏi nên cân nhắc hoãn hoặc nhờ người hợp tuổi đứng tên, làm lễ giải hạn.') + (bad && !good ? ' Quan hệ với Thái Tuế là điểm cần giữ gìn: hạn chế quyết định vội, đi lại nhiều, giữ sức khỏe.' : good ? ' Quan hệ với Thái Tuế là điểm thuận, được hỗ trợ.' : '') + '</p></div>';
+    // hợp tuổi, hướng
+    var tamHop = []; L.TAM_HOP.forEach(function (g) { if (g.indexOf(cy.chi) >= 0) g.forEach(function (c) { if (c !== cy.chi) tamHop.push(L.CHI[c] + ' (' + L.CON_GIAP[c] + ')'); }); });
+    var lh = L.lucHop(cy.chi), xg = (cy.chi + 6) % 12;
+    var haiL = []; for (var c2 = 0; c2 < 12; c2++) { var rr = L.chiRelation(cy.chi, c2); if (c2 !== cy.chi && rr.some(function (r) { return r.k === 'hai' || r.k === 'pha' || r.k === 'hinh'; })) haiL.push(L.CHI[c2]); }
+    h += '<div class="panel"><h3>Hợp tuổi, màu sắc, hướng nhà</h3><div class="kvgrid">' +
+      kv('Tam hợp', tamHop.join(', ')) + kv('Lục hợp', L.CHI[lh] + ' (' + L.CON_GIAP[lh] + ')') + kv('Lục xung', L.CHI[xg] + ' (' + L.CON_GIAP[xg] + ')') + kv('Hình, hại, phá', haiL.join(', ') || 'Không có') +
+      kv('Màu hợp mệnh ' + hanh, hi.mau) + kv('Số hợp', hi.so) + kv('Mệnh bạn so với mệnh năm 2027 (Thiên Hà Thủy)', L.hanhRelation(hanh, 'Thủy')) +
+      kv('Hướng tốt (' + bt.nhom + ')', 'Sinh khí ' + bt.sk + ' · Thiên y ' + bt.ty + ' · Diên niên ' + bt.dn + ' · Phục vị ' + bt.pv) + kv('Hướng nên tránh', bt.hung) + '</div></div>';
+    // lá số
+    if (p.hour >= 0) h += chartHTML(pd);
+    else h += '<div class="panel"><h3>Lá số tử vi</h3><div class="warn">Cần biết giờ sinh để lập lá số. Hãy chọn giờ sinh rồi bấm Lập lá số.</div></div>';
+    h += '<div class="panel"><h3>Việc tiếp theo</h3><p>Dùng hồ sơ này để chấm ngày theo tuổi của bạn.</p><div class="row" style="margin-top:10px"><button class="btn pri" data-tab-go="ngay-tot" style="flex:0 0 auto">Tìm ngày tốt cho tuổi ' + L.CHI[cy.chi] + '</button><button class="btn" data-tab-go="lich" style="flex:0 0 auto">Xem lịch tô theo tuổi</button></div></div>';
+    out.innerHTML = h;
+  }
+  function CUNG_H(cp) { return L.CUNG_HANH[cp]; }
+  function kv(k, v) { return '<div class="kv"><div class="k">' + esc(k) + '</div><div class="v" style="font-weight:500">' + esc(v) + '</div></div>'; }
+  function chartHTML(pd) {
+    var ls = L.laSo(pd.lunar, pd.p.hour, pd.p.male), pal = ls.pal, order = [5, 6, 7, 8, 4, null, null, 9, 3, null, null, 10, 2, 1, 0, 11];
+    var cells = '';
+    order.forEach(function (ci, idx) {
+      if (ci === null) { if (idx === 5) cells += '<div class="pal-center"><h3>' + esc(pd.p.name || 'Lá số') + '</h3><div>Năm ' + L.canChiName(ls.cy) + ' · ' + ls.napAm.ten + '</div><div><b>' + ls.cuc + '</b> · ' + ls.amDuong + '</div><div>Mệnh tại ' + L.CHI[ls.menh] + ' · Thân cư cung ' + pal[ls.than].cung + ' (' + L.CHI[ls.than] + ')</div><div>Tử Vi tại ' + L.CHI[ls.tuVi] + '</div><div class="note">Âm lịch ' + pd.lunar.d + '/' + pd.lunar.m + '/' + pd.lunar.y + ', giờ ' + L.CHI[pd.p.hour] + (pd.p.place ? ', ' + esc(pd.p.place) : '') + '</div></div>'; return; }
+      var c = pal[ci];
+      cells += '<div class="pal' + (c.isMenh ? ' menh' : '') + (c.isThan ? ' than' : '') + '"><div class="ph"><span class="cg">' + c.cung + (c.isMenh ? '' : '') + (c.isThan ? '<span class="tg">Thân</span>' : '') + '</span><span class="cn">' + L.CAN[c.can] + ' ' + L.CHI[ci] + '</span></div>' +
+        (c.stars.length ? '<div class="st">' + c.stars.join(', ') + '</div>' : '<div class="mi">Vô chính diệu</div>') +
+        (c.minor.length ? '<div class="mi">' + c.minor.join(', ') + '</div>' : '') + (c.bad.length ? '<div class="bd">' + c.bad.join(', ') + '</div>' : '') +
+        '<div class="dh">Đại hạn ' + c.dh[0] + '–' + c.dh[1] + '</div></div>';
+    });
+    var menh = pal[ls.menh];
+    function readPal(name, key) {
+      var c = pal.filter(function (x) { return x.cung === name; })[0], pos = c.chi, stars = c.stars, borrowed = false;
+      if (!stars.length) { stars = pal[(pos + 6) % 12].stars; borrowed = true; }
+      var body = stars.length ? stars.map(function (s) { return '<div><b>' + s + '</b> (' + STAR_TXT[s].hanh + '): ' + STAR_TXT[s][key] + '</div>'; }).join('') : '<div>Cung và đối cung đều vắng chính tinh, vận trình phụ thuộc nhiều vào hành động và các phụ tinh.</div>';
+      return '<div class="it"><strong>' + name + ' tại ' + L.CHI[pos] + ' <span class="muted" style="font-weight:500">· ' + CUNG_NGHIA[name] + '</span></strong>' + (borrowed ? '<div class="note">Cung vô chính diệu, mượn sao đối cung ' + L.CHI[(pos + 6) % 12] + ' để luận:</div>' : '') + body + '</div>';
+    }
+    return '<div class="panel"><h3>Lá số tử vi</h3><div class="chart-scroll"><div class="chart">' + cells + '</div></div><p class="note" style="margin-top:8px">Chính tinh in đậm, phụ tinh màu xám, sát tinh màu đỏ. Ô viền vàng là cung Thân. Đại hạn tính theo ' + (ls.thuan ? 'chiều thuận' : 'chiều nghịch') + ' (' + ls.amDuong + '), mỗi hạn 10 năm.</p></div>' +
+      '<div class="panel"><h3>Luận giải nhanh</h3><div class="read">' + readPal('Mệnh', 'tc') + readPal('Quan Lộc', 'cong') + readPal('Tài Bạch', 'tai') + readPal('Phu Thê', 'tinh') + '</div><p class="note" style="margin-top:12px">Lá số đầy đủ còn xét Tuần, Triệt, Tứ hóa, tiểu hạn và nhiều sao khác. Bản này chỉ gồm 14 chính tinh, Tả Hữu, Xương Khúc, Lộc Tồn, Kình Đà, Thiên Mã, nên chỉ để tham khảo.</p></div>';
+  }
+
+  /* ---------- Công cụ ---------- */
+  var conv = { mode: 'sl', d: 6, m: 2, y: 2027, leap: 0 };
+  function renderTools() {
+    var h = '<h2 class="sec-title">Công cụ</h2><p class="sec-sub">Đổi ngày âm dương, tra tiết khí và các ngày sóc, vọng của năm 2027.</p><div class="tools">';
+    h += '<div class="panel"><h3>Đổi ngày dương lịch và âm lịch</h3><div class="seg" role="radiogroup" aria-label="Chiều đổi"><label><input type="radio" name="cmode" value="sl"' + (conv.mode === 'sl' ? ' checked' : '') + '><span>Dương sang âm</span></label><label><input type="radio" name="cmode" value="ls"' + (conv.mode === 'ls' ? ' checked' : '') + '><span>Âm sang dương</span></label></div>' +
+      '<div class="row" style="margin-top:12px"><div class="field"><label for="c-d">Ngày</label><input class="in" type="number" id="c-d" min="1" max="31" value="' + conv.d + '"></div><div class="field"><label for="c-m">Tháng</label><input class="in" type="number" id="c-m" min="1" max="12" value="' + conv.m + '"></div><div class="field"><label for="c-y">Năm</label><input class="in" type="number" id="c-y" min="1900" max="2100" value="' + conv.y + '"></div></div>' +
+      '<label class="check" id="c-leapw" style="margin-top:8px' + (conv.mode === 'ls' ? '' : ';display:none') + '"><input type="checkbox" id="c-leap"' + (conv.leap ? ' checked' : '') + '> Tháng nhuận</label><div class="out" id="c-out" aria-live="polite"></div></div>';
+    h += '<div class="panel"><h3>Mùng 1 và Rằm năm 2027</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tháng âm</th><th>Mùng 1</th><th>Rằm (15)</th></tr></thead><tbody>';
+    var rows = {}, order = [];
+    for (var m = 1; m <= 12; m++) for (var d = 1; d <= L.daysInMonth(m, YEAR); d++) {
+      var i = L.day(d, m, YEAR), l = i.lunar; if (l.d !== 1 && l.d !== 15) continue;
+      var key = l.y + '-' + l.m + (l.leap ? 'n' : ''); if (!rows[key]) { rows[key] = { l: l }; order.push(key); }
+      rows[key][l.d === 1 ? 's' : 'v'] = L.THU[i.dow].replace('Thứ ', 'T').replace('Chủ nhật', 'CN') + ' ' + d + '/' + m;
+    }
+    order.forEach(function (k) { var r = rows[k]; h += '<tr><td>Tháng ' + r.l.m + (r.l.leap ? ' nhuận' : '') + ' ' + L.canChiName(L.canChiNam(r.l.y)).split(' ')[1] + '</td><td class="num">' + (r.s || '—') + '</td><td class="num">' + (r.v || '—') + '</td></tr>'; });
+    h += '</tbody></table></div></div>';
+    h += '<div class="panel"><h3>24 tiết khí năm 2027</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tiết khí</th><th>Ngày</th><th>Âm lịch</th></tr></thead><tbody>';
+    for (var mm = 1; mm <= 12; mm++) for (var dd = 1; dd <= L.daysInMonth(mm, YEAR); dd++) { var ii = L.day(dd, mm, YEAR); if (ii.term) h += '<tr><td>' + ii.term + '</td><td class="num">' + L.THU[ii.dow].replace('Thứ ', 'T').replace('Chủ nhật', 'CN') + ' ' + dd + '/' + mm + '</td><td class="num">' + L.lunarLabel(ii.lunar) + '</td></tr>'; }
+    h += '</tbody></table></div><p class="note" style="margin-top:8px">Tiết khí tính theo ngày giờ Việt Nam. Hai chu kỳ 12 tiết (Lập xuân, Kinh trập, Thanh minh...) xác định tháng can chi dùng cho trực.</p></div>';
+    h += '<div class="panel"><h3>Năm Đinh Mùi 2027 trong một nhìn</h3><div class="kvgrid">' + kv('Can chi', 'Đinh Mùi, con Dê') + kv('Nạp âm', 'Thiên Hà Thủy (nước sông Ngân)') + kv('Mùng 1 Tết', 'Thứ Bảy 6/2/2027') + kv('Số ngày âm lịch', 'Không có tháng nhuận') + kv('Tuổi hợp Mùi', 'Hợi, Mão (tam hợp), Ngọ (lục hợp)') + kv('Tuổi xung Mùi', 'Sửu (Trâu)') + kv('Tam Tai năm 2027', 'Tuổi Hợi, Mão, Mùi (năm thứ 3)') + '</div></div>';
+    h += '</div>'; $('v-cong-cu').innerHTML = h; drawConv();
+  }
+  function drawConv() {
+    var o = $('c-out'); if (!o) return; var c = conv, r = '';
+    if (c.mode === 'sl') {
+      if (!(c.y >= 1900 && c.y <= 2100) || c.m < 1 || c.m > 12 || c.d < 1 || c.d > L.daysInMonth(c.m, c.y)) r = 'Ngày dương lịch không hợp lệ.';
+      else { var i = L.day(c.d, c.m, c.y), l = i.lunar; r = '<b>' + L.THU[i.dow] + ' ' + c.d + '/' + c.m + '/' + c.y + '</b> là ngày <b>' + l.d + '/' + l.m + (l.leap ? ' nhuận' : '') + '/' + l.y + '</b> âm lịch.<br>Ngày ' + L.CAN[i.canDay] + ' ' + L.CHI[i.chiDay] + ', tháng ' + L.CAN[i.canMonth] + ' ' + L.CHI[i.chiMonth] + ', năm ' + L.canChiName(L.canChiNam(l.y)) + '.<br><button class="linkbtn" data-open-day-ymd="' + c.d + '-' + c.m + '-' + c.y + '">Xem chi tiết ngày</button>'; }
+    } else {
+      var s = (c.y >= 1900 && c.y <= 2100 && c.m >= 1 && c.m <= 12 && c.d >= 1 && c.d <= 30) ? L.lunar2solar(c.d, c.m, c.y, c.leap) : null;
+      if (s) { var l2 = L.solar2lunar(s[0], s[1], s[2]); if (l2.d !== c.d || l2.m !== c.m) s = null; }
+      if (!s) r = 'Ngày âm lịch không tồn tại (tháng chỉ có 29 ngày hoặc năm không nhuận tháng này).';
+      else { var i2 = L.day(s[0], s[1], s[2]); r = 'Âm lịch ' + c.d + '/' + c.m + (c.leap ? ' nhuận' : '') + '/' + c.y + ' là <b>' + L.THU[i2.dow] + ' ' + s[0] + '/' + s[1] + '/' + s[2] + '</b> dương lịch.<br>Ngày ' + L.CAN[i2.canDay] + ' ' + L.CHI[i2.chiDay] + '.<br><button class="linkbtn" data-open-day-ymd="' + s[0] + '-' + s[1] + '-' + s[2] + '">Xem chi tiết ngày</button>'; }
+    }
+    o.innerHTML = r;
+  }
+
+  /* ---------- Sự kiện ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button,[data-close]'); if (e.target === $('scrim')) { closeSheet(); return; } if (!t) return;
+    var ds = t.dataset;
+    if (ds.tab) { setTab(ds.tab); return; }
+    if (ds.tabGo !== undefined) { closeSheet(); setTab(ds.tabGo); return; }
+    if (t.hasAttribute('data-close')) { closeSheet(); return; }
+    if (ds.month) { state.month = +ds.month; renderCal(); return; }
+    if (ds.monthStep) { state.month = Math.max(1, Math.min(12, state.month + +ds.monthStep)); renderCal(); return; }
+    if (ds.goMonth) { var gm = +ds.goMonth, gd = ds.goDay ? +ds.goDay : 0; state.month = gm; setTab('lich'); if (gd) showDay(gd, gm, YEAR); return; }
+    if (ds.hol) { if (ds.d && state.tab !== 'lich') showHol(ds.hol, +ds.m, +ds.d); else showHol(ds.hol, ds.d ? +ds.m : 0, ds.d ? +ds.d : 0); return; }
+    if (ds.day && t.classList.contains('cell')) { showDay(+ds.day, state.month, YEAR, state.act); return; }
+    if (ds.day && t.classList.contains('evrow')) { showDay(+ds.day, state.month, YEAR, state.act); return; }
+    if (ds.fday) { var q = ds.fday.split('-'); showDay(+q[0], +q[1], YEAR, state.find.act); return; }
+    if (ds.cat) { state.filterCat = ds.cat; renderHol(); return; }
+    if (ds.navDay) { stepDay(+ds.navDay); return; }
+    if (ds.openDayFrom) { var z = ds.openDayFrom.split('-'); closeSheet(); showDay(+z[0], +z[1], YEAR); return; }
+    if (ds.openDayYmd) { var w = ds.openDayYmd.split('-'); showDay(+w[0], +w[1], +w[2]); return; }
+    if (t.hasAttribute('data-toggle-person')) { state.usePerson = !state.usePerson; if (openDayKey) { var k = openDayKey; showDay(k.d, k.m, k.y, k.act); } if (state.tab === 'lich') renderCal(); return; }
+    if (t.id === 'tv-reset') { try { localStorage.removeItem('lich2027.profile'); } catch (er) {} state.profile = SAMPLE; state.sample = true; renderTuvi(); return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!$('scrim').classList.contains('on')) return;
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (openDayKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { if (e.key === 'ArrowLeft') stepDay(-1); if (e.key === 'ArrowRight') stepDay(1); }
+    if (e.key === 'Tab') {
+      var f = $('sheet').querySelectorAll('button'); if (!f.length) return; var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target, id = t.id;
+    if (id === 'hl-act') { state.act = t.value; renderCal(); var s = $('hl-act'); if (s) s.focus(); }
+    else if (id === 'hl-person') { state.usePerson = t.checked; renderCal(); }
+    else if (id === 'f-act') { state.find.act = t.value; drawFinder(); }
+    else if (id === 'f-from') { state.find.from = +t.value; drawFinder(); }
+    else if (id === 'f-to') { state.find.to = +t.value; drawFinder(); }
+    else if (id === 'f-hd') { state.find.onlyHD = t.checked; drawFinder(); }
+    else if (id === 'f-person') { state.usePerson = t.checked; drawFinder(); }
+    else if (id === 'f-max') { state.find.max = +t.value; drawFinder(); }
+    else if (t.name === 'cal') { var sol = t.value === 'sol'; $('sol-f').hidden = !sol; $('lun-f').hidden = sol; }
+    else if (t.name === 'cmode') { conv.mode = t.value; var w = $('c-leapw'); if (w) w.style.display = conv.mode === 'ls' ? '' : 'none'; drawConv(); }
+  });
+  document.addEventListener('input', function (e) {
+    var id = e.target.id;
+    if (id === 'c-d') conv.d = +e.target.value; else if (id === 'c-m') conv.m = +e.target.value; else if (id === 'c-y') conv.y = +e.target.value; else return;
+    drawConv();
+  });
+  document.addEventListener('change', function (e) { if (e.target.id === 'c-leap') { conv.leap = e.target.checked ? 1 : 0; drawConv(); } });
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'tv-form') return; e.preventDefault();
+    var np = readForm(), d = derive(np);
+    if (d.err) { $('tv-out').innerHTML = '<div class="panel"><div class="warn">' + esc(d.err) + '</div></div>'; return; }
+    state.profile = np; state.sample = false; store('lich2027.profile', { p: np }); drawTuvi();
+    var o = $('tv-out'); if (o && window.innerWidth < 900) o.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  loadProfile();
+  var h0 = location.hash.replace('#', ''); setTab(TABS.indexOf(h0) >= 0 ? h0 : 'lich', true);
+})();
+
+</script>
+
+</body></html>
