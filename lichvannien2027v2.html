@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Vạn Niên & Tử Vi Đinh Mùi 2027</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Noto Serif"', 'serif'],
+                    },
+                    colors: {
+                        vermilion: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        parchment: {
+                            50: '#fdfbf7',
+                            100: '#f8f3e8',
+                            200: '#efe6d5',
+                            300: '#e2d2b5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#e2d2b5 0.6px, transparent 0.6px);
+            background-size: 20px 20px;
+            color: #292524;
+        }
+        .oriental-border {
+            border: 1px solid #e2d2b5;
+            box-shadow: 0 4px 20px -2px rgba(127, 29, 29, 0.06);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #b45309 0%, #d97706 45%, #f59e0b 100%);
+        }
+        .red-gradient {
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%);
+        }
+        .calendar-cell {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .calendar-cell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(153, 27, 27, 0.12);
+            z-index: 10;
+        }
+        @keyframes shakeStick {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            20% { transform: rotate(-12deg) translateY(-6px); }
+            40% { transform: rotate(10deg) translateY(-10px); }
+            60% { transform: rotate(-8deg) translateY(-5px); }
+            80% { transform: rotate(8deg) translateY(-8px); }
+        }
+        .shaking {
+            animation: shakeStick 0.6s ease-in-out infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f8f3e8; }
+        ::-webkit-scrollbar-thumb { background: #d6c3a3; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b45309; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-vermilion-800 selection:text-gold-100">
+
+    <!-- Header Banner -->
+    <header class="red-gradient text-parchment-50 border-b-4 border-gold-500 shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center text-vermilion-950 font-serif font-bold text-xl shadow-inner border border-gold-200 shrink-0">
+                    丁未
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-gold-200">Lịch Vạn Niên & Tử Vi 2027</h1>
+                        <span class="hidden sm:inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-gold-500/20 text-gold-200 border border-gold-400/40">Năm Đinh Mùi • Thiên Hà Thủy</span>
+                    </div>
+                    <p class="text-xs text-red-100/90">Tết Nguyên Đán Mùng 1: Thứ Bảy, 06/02/2027 Dương Lịch</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1.5 bg-vermilion-950/50 p-1 rounded-xl border border-vermilion-700/60 overflow-x-auto max-w-full">
+                <button onclick="switchTab('calendar')" id="tab-calendar" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-gold-500 text-vermilion-950 shadow shrink-0">
+                    <span>📅</span> Lịch 2027
+                </button>
+                <button onclick="switchTab('tuvi')" id="tab-tuvi" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-parchment-100 hover:bg-vermilion-800/70 shrink-0">
+                    <span>☯️</span> Tử Vi
+                </button>
+                <button onclick="switchTab('family')" id="tab-family" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-parchment-100 hover:bg-vermilion-800/70 shrink-0">
+                    <span>🌳</span> Gia Phả & Sinh Nhật
+                </button>
+                <button onclick="switchTab('vaccine')" id="tab-vaccine" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-parchment-100 hover:bg-vermilion-800/70 shrink-0">
+                    <span>💉</span> Tiêm Chủng
+                </button>
+                <button onclick="switchTab('journal')" id="tab-journal" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-parchment-100 hover:bg-vermilion-800/70 shrink-0">
+                    <span>📔</span> Nhật Ký
+                </button>
+                <button onclick="switchTab('tools')" id="tab-tools" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-parchment-100 hover:bg-vermilion-800/70 shrink-0">
+                    <span>🏮</span> Tiện Ích
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Active Profile Bar (Shows when user has entered birth info) -->
+    <div id="active-profile-bar" class="hidden bg-gold-100/90 border-b border-gold-300 text-vermilion-950 px-4 py-2 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 font-semibold text-vermilion-800">
+                    <span>✨ Đang cá nhân hóa cho:</span>
+                    <span id="bar-user-name" class="underline decoration-gold-600"></span>
+                </span>
+                <span id="bar-user-summary" class="text-stone-700"></span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden md:inline-flex items-center gap-2 text-xs">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Ngày Hợp Tuổi
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600 ml-1"></span> Ngày Xung Tuổi
+                </span>
+                <button onclick="switchTab('tuvi')" class="text-xs font-semibold text-vermilion-700 hover:text-vermilion-900 underline">Xem lá số chi tiết →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- ==================== TAB 1: LỊCH 2027 ==================== -->
+        <section id="view-calendar" class="space-y-6">
+            
+            <!-- Filter & Controls Card -->
+            <div class="bg-white/95 rounded-2xl p-4 sm:p-5 oriental-border">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                    
+                    <!-- View Mode & Month Selector -->
+                    <div class="lg:col-span-5 flex flex-wrap sm:flex-nowrap items-end gap-2.5">
+                        <div class="w-full sm:w-auto">
+                            <label class="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">Chế độ xem</label>
+                            <div class="inline-flex rounded-xl bg-parchment-100 p-1 border border-parchment-300 w-full sm:w-auto">
+                                <button onclick="setCalendarMode('month')" id="btn-mode-month" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-vermilion-700 text-white shadow-sm transition">Theo Tháng</button>
+                                <button onclick="setCalendarMode('year')" id="btn-mode-year" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:text-vermilion-800 transition">Cả Năm 2027</button>
+                            </div>
+                        </div>
+
+                        <div id="month-nav-group" class="flex items-center gap-1.5 flex-1">
+                            <button onclick="changeMonth(-1)" class="p-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-vermilion-800 font-bold" title="Tháng trước">◀</button>
+                            <select id="select-month" onchange="renderCalendar()" class="flex-1 bg-parchment-50 border border-parchment-300 rounded-xl px-3 py-2 text-sm font-semibold text-vermilion-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                <option value="1">Tháng 1 / 2027 (Chạp Bính Ngọ)</option>
+                                <option value="2" selected>Tháng 2 / 2027 (Tết Đinh Mùi)</option>
+                                <option value="3">Tháng 3 / 2027 (Giêng - Hai)</option>
+                                <option value="4">Tháng 4 / 2027 (Hai - Ba)</option>
+                                <option value="5">Tháng 5 / 2027 (Ba - Tư)</option>
+                                <option value="6">Tháng 6 / 2027 (Tư - Năm)</option>
+                                <option value="7">Tháng 7 / 2027 (Năm - Sáu)</option>
+                                <option value="8">Tháng 8 / 2027 (Bảy Âm lịch)</option>
+                                <option value="9">Tháng 9 / 2027 (Bảy - Tám)</option>
+                                <option value="10">Tháng 10 / 2027 (Tám - Chín)</option>
+                                <option value="11">Tháng 11 / 2027 (Chín - Mười)</option>
+                                <option value="12">Tháng 12 / 2027 (Mười Một - Chạp)</option>
+                            </select>
+                            <button onclick="changeMonth(1)" class="p-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-vermilion-800 font-bold" title="Tháng sau">▶</button>
+                        </div>
+                    </div>
+
+                    <!-- Purpose Filter (Tìm ngày tốt) -->
+                    <div class="lg:col-span-5">
+                        <label class="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">🔍 Lọc Ngày Đại Cát theo việc đại sự</label>
+                        <select id="filter-purpose" onchange="renderCalendar()" class="w-full bg-gold-50/70 border border-gold-300 rounded-xl px-3 py-2 text-sm font-medium text-vermilion-950 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            <option value="all">-- Hiển thị tất cả ngày (Mặc định) --</option>
+                            <option value="hoangdao">✨ Tất cả ngày Hoàng Đạo (Ngày tốt chung)</option>
+                            <option value="khaitruong">🏪 Khai trương, Mở hàng, Kinh doanh, Ký kết</option>
+                            <option value="xaynha">🏗️ Động thổ, Xây nhà, Sửa chữa, Nhập trạch</option>
+                            <option value="cuoihoi">💍 Cưới hỏi, Đính hôn, Dạm ngõ</option>
+                            <option value="xuathanh">🧭 Xuất hành, Đi xa, Nhậm chức</option>
+                            <option value="muaxe">🚗 Mua xe, Mua nhà, Giao dịch tài sản lớn</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick Personalize CTA -->
+                    <div class="lg:col-span-2 flex justify-end">
+                        <button onclick="switchTab('tuvi')" class="w-full px-3.5 py-2 rounded-xl red-gradient text-gold-200 hover:opacity-95 text-xs sm:text-sm font-semibold shadow flex items-center justify-center gap-1.5 border border-gold-500/40">
+                            <span>👤</span> <span id="btn-profile-cta">Xem Tuổi & Tử Vi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Personal Layer Toggles (Bật/tắt lớp sự kiện cá nhân trên lịch) -->
+                <div class="mt-3.5 pt-3 border-t border-parchment-200 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-semibold text-stone-600 mr-1">Hiển thị lớp cá nhân:</span>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-900 cursor-pointer select-none">
+                        <input type="checkbox" id="layer-birthday" checked onchange="renderCalendar()" class="accent-pink-600 rounded">
+                        <span>🎂 Sinh nhật & Giỗ chạp</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 cursor-pointer select-none">
+                        <input type="checkbox" id="layer-vaccine" checked onchange="renderCalendar()" class="accent-sky-600 rounded">
+                        <span>💉 Lịch tiêm chủng</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-900 cursor-pointer select-none">
+                        <input type="checkbox" id="layer-journal" checked onchange="renderCalendar()" class="accent-purple-600 rounded">
+                        <span>📔 Nhật ký & Công việc</span>
+                    </label>
+                </div>
+
+                <!-- Legend Bar -->
+                <div class="mt-3 pt-2.5 border-t border-parchment-200 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block ring-2 ring-amber-200"></span> Hoàng Đạo</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-stone-400 inline-block"></span> Hắc Đạo</span>
+                        <span class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-vermilion-100 text-vermilion-800 font-bold text-[10px]">LỄ/TẾT</span> Lễ, Tết</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border-2 border-emerald-500 bg-emerald-50 inline-block"></span> Ngày Đại Cát</span>
+                    </div>
+                    <div class="text-stone-500 italic">💡 Nhấn vào ngày bất kỳ để xem phong thủy, sự kiện gia đình & ghi nhanh nhật ký</div>
+                </div>
+            </div>
+
+            <!-- Filter Result Banner (Shown when a purpose filter is active) -->
+            <div id="filter-summary-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🎯</span>
+                    <div>
+                        <h3 id="filter-banner-title" class="font-bold text-emerald-900 text-sm sm:text-base"></h3>
+                        <p id="filter-banner-desc" class="text-xs sm:text-sm text-emerald-700"></p>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('filter-purpose').value='all'; renderCalendar();" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-100">Xóa bộ lọc</button>
+            </div>
+
+            <!-- Month View Grid -->
+            <div id="month-view-container" class="bg-white rounded-2xl oriental-border overflow-hidden">
+                <!-- Month Header -->
+                <div class="bg-parchment-100 px-4 sm:px-6 py-4 border-b border-parchment-300 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 id="month-title-display" class="font-serif text-xl sm:text-2xl font-bold text-vermilion-900">Tháng 2 Năm 2027</h2>
+                        <p id="month-subtitle-display" class="text-xs sm:text-sm text-stone-600">Tháng Chạp năm Bính Ngọ — Tháng Giêng năm Đinh Mùi</p>
+                    </div>
+                    <div id="month-holidays-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Weekday Headers -->
+                <div class="grid grid-cols-7 bg-vermilion-900 text-parchment-50 text-center text-xs sm:text-sm font-semibold py-2.5">
+                    <div>Thứ 2</div>
+                    <div>Thứ 3</div>
+                    <div>Thứ 4</div>
+                    <div>Thứ 5</div>
+                    <div>Thứ 6</div>
+                    <div class="text-gold-300">Thứ 7</div>
+                    <div class="text-rose-300">Chủ Nhật</div>
+                </div>
+
+                <!-- Days Grid -->
+                <div id="calendar-days-grid" class="grid grid-cols-7 bg-parchment-200 gap-px">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Full Year View Container -->
+            <div id="year-view-container" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Major Holidays & Solar Terms Quick Reference -->
+            <div class="bg-white rounded-2xl p-5 oriental-border">
+                <h3 class="font-serif text-lg font-bold text-vermilion-900 mb-3 flex items-center gap-2">
+                    <span>🏮</span> Danh Sách Ngày Lễ, Tết & Tiết Khí Nổi Bật Năm 2027 (Đinh Mùi)
+                </h3>
+                <div id="holidays-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: GIA PHẢ & SINH NHẬT GIA ĐÌNH ==================== -->
+        <section id="view-family" class="hidden space-y-6">
+            <!-- Top Summary & Actions -->
+            <div class="bg-white rounded-2xl p-5 oriental-border flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-vermilion-900 flex items-center gap-2">
+                        <span>🌳</span> Cây Gia Phả & Ngày Kỷ Niệm Gia Đình
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Quản lý các thế hệ, tự động tính Can Chi - Ngũ Hành, hợp xung mệnh & đồng bộ Sinh nhật / Ngày Giỗ (Âm & Dương lịch) lên Lịch 2027.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openMemberModal()" class="px-4 py-2 rounded-xl red-gradient text-gold-200 font-semibold text-xs sm:text-sm shadow hover:opacity-95 transition flex items-center gap-1.5">
+                        <span>➕</span> Thêm Thành Viên
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upcoming Family Birthdays & Anniversaries Strip -->
+            <div class="bg-white rounded-2xl p-5 oriental-border">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-vermilion-900 flex items-center gap-2">
+                        <span>🎂</span> Sinh Nhật & Ngày Giỗ Gia Đình Trong Năm 2027
+                    </h3>
+                    <span class="text-xs text-stone-500">Tự động quy đổi ngày Âm lịch sang Dương lịch 2027</span>
+                </div>
+                <div id="family-events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Visual Family Tree by Generations -->
+            <div class="bg-white rounded-2xl p-5 oriental-border space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-parchment-200 pb-3">
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-vermilion-900">🏛️ Sơ Đồ Phả Hệ Các Thế Hệ</h3>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="text-stone-500">So sánh hợp mệnh với:</span>
+                        <select id="family-compare-base" onchange="renderFamilySection()" class="rounded-lg border border-parchment-300 bg-parchment-50 px-2.5 py-1 font-semibold text-vermilion-900"></select>
+                    </div>
+                </div>
+                <div id="family-tree-container" class="space-y-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: SỔ TIÊM CHỦNG GIA ĐÌNH ==================== -->
+        <section id="view-vaccine" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Add Vaccine Form -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl p-5 oriental-border sticky top-24 space-y-4">
+                        <div class="flex items-center gap-2.5 pb-3 border-b border-parchment-200">
+                            <span class="text-2xl">💉</span>
+                            <div>
+                                <h2 class="font-serif text-lg font-bold text-vermilion-900">Ghi Nhận Mũi Tiêm</h2>
+                                <p class="text-xs text-stone-500">Ngày hẹn tiêm sẽ tự động ghim lên Lịch 2027</p>
+                            </div>
+                        </div>
+
+                        <form id="vaccine-form" onsubmit="handleVaccineSubmit(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">Thành viên gia đình *</label>
+                                <select id="vac-member" required class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-2 text-sm font-medium"></select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">Gợi ý Vắc-xin phổ biến (chọn nhanh)</label>
+                                <select id="vac-preset" onchange="applyVaccinePreset()" class="w-full rounded-xl border border-gold-300 bg-gold-50/70 px-3 py-2 text-xs font-medium text-vermilion-950">
+                                    <option value="">-- Chọn mẫu vắc-xin hoặc tự nhập bên dưới --</option>
+                                    <optgroup label="Trẻ em & Thiếu niên">
+                                        <option value="Vắc-xin 6 trong 1 (Hexaxim/Infanrix)|Mũi nhắc lại">Vắc-xin 6 trong 1 (Bạch hầu, Ho gà, Uốn ván, Bại liệt, Hib, VGB)</option>
+                                        <option value="Sởi - Quai bị - Rubella (MMR II)|Mũi 2">Sởi - Quai bị - Rubella (MMR II)</option>
+                                        <option value="Phế cầu khuẩn (Prevenar 13 / Synflorix)|Mũi nhắc">Phế cầu khuẩn (Viêm phổi, Viêm tai giữa)</option>
+                                        <option value="Thủy đậu (Varivax)|Mũi 1">Thủy đậu (Varivax)</option>
+                                        <option value="Viêm não Nhật Bản (Imojev)|Mũi nhắc">Viêm não Nhật Bản</option>
+                                    </optgroup>
+                                    <optgroup label="Người lớn & Người cao tuổi">
+                                        <option value="Cúm mùa tứ giá (Vaxigrip Tetra / Influvac)|Nhắc lại hằng năm">Cúm mùa tứ giá (Tiêm nhắc hằng năm)</option>
+                                        <option value="Vắc-xin HPV (Gardasil 9)|Mũi 2">Vắc-xin HPV (Gardasil 9)</option>
+                                        <option value="Viêm gan B (Engerix-B)|Mũi nhắc">Viêm gan B người lớn</option>
+                                        <option value="Uốn ván - Bạch hầu (Td)|Mũi nhắc">Uốn ván - Bạch hầu hấp phụ</option>
+                                        <option value="Zona thần kinh (Shingrix)|Mũi 1">Zona thần kinh (Cho người trên 50 tuổi)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="col-span-2">
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Tên Vắc-xin *</label>
+                                    <input type="text" id="vac-name" required placeholder="VD: Cúm mùa tứ giá" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Mũi số</label>
+                                    <input type="text" id="vac-dose" placeholder="Mũi 1" value="Mũi 1" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Ngày đã tiêm</label>
+                                    <input type="date" id="vac-date-done" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Ngày hẹn tiêm (2027)</label>
+                                    <input type="date" id="vac-date-next" value="2027-03-15" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">Trạng thái & Cơ sở tiêm</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <select id="vac-status" class="rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs font-semibold">
+                                        <option value="upcoming">⏳ Sắp đến hẹn</option>
+                                        <option value="done">✅ Đã hoàn thành</option>
+                                        <option value="overdue">⚠️ Quá hạn nhắc</option>
+                                    </select>
+                                    <input type="text" id="vac-location" placeholder="VNVC / Trạm y tế..." class="rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">Ghi chú phản ứng / dặn dò</label>
+                                <input type="text" id="vac-note" placeholder="VD: Theo dõi sau tiêm 30 phút..." class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-2 text-xs">
+                            </div>
+
+                            <button type="submit" class="w-full red-gradient text-gold-200 font-semibold py-2.5 px-4 rounded-xl shadow hover:opacity-95 transition text-sm">
+                                ➕ Lưu Vào Sổ Tiêm Chủng
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right: Vaccine Records List -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-white rounded-2xl p-4 oriental-border flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="vac-filter-member" onchange="renderVaccineList()" class="rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-1.5 text-xs sm:text-sm font-semibold text-vermilion-900">
+                                <option value="all">Tất cả thành viên</option>
+                            </select>
+                            <select id="vac-filter-status" onchange="renderVaccineList()" class="rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-1.5 text-xs sm:text-sm font-medium">
+                                <option value="all">Mọi trạng thái</option>
+                                <option value="upcoming">⏳ Sắp đến hẹn</option>
+                                <option value="done">✅ Đã tiêm</option>
+                                <option value="overdue">⚠️ Quá hạn</option>
+                            </select>
+                        </div>
+                        <div id="vac-stats-badges" class="flex items-center gap-2 text-xs font-semibold"></div>
+                    </div>
+
+                    <div id="vaccine-list-container" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: NHẬT KÝ CÔNG VIỆC & SỰ KIỆN ==================== -->
+        <section id="view-journal" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Create Journal Entry -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl p-5 oriental-border sticky top-24 space-y-4">
+                        <div class="flex items-center gap-2.5 pb-3 border-b border-parchment-200">
+                            <span class="text-2xl">📔</span>
+                            <div>
+                                <h2 class="font-serif text-lg font-bold text-vermilion-900">Ghi Nhật Ký & Công Việc</h2>
+                                <p class="text-xs text-stone-500">Tự động liên kết với ngày tương ứng trên Lịch 2027</p>
+                            </div>
+                        </div>
+
+                        <form id="journal-form" onsubmit="handleJournalSubmit(event)" class="space-y-3">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Ngày ghi chép *</label>
+                                    <input type="date" id="jrn-date" required value="2027-02-06" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Chuyên mục</label>
+                                    <select id="jrn-category" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs font-semibold">
+                                        <option value="work">💼 Công việc / Dự án</option>
+                                        <option value="family">🏡 Gia đình / Hiếu hỷ</option>
+                                        <option value="finance">💰 Tài chính / Đầu tư</option>
+                                        <option value="health">🌿 Sức khỏe / Thể thao</option>
+                                        <option value="personal">✨ Cá nhân / Tâm đắc</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">Tiêu đề sự kiện / công việc *</label>
+                                <input type="text" id="jrn-title" required placeholder="VD: Khai xuân mở hàng đầu năm Đinh Mùi..." class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-2 text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">Nội dung chi tiết</label>
+                                <textarea id="jrn-content" rows="4" placeholder="Ghi lại diễn biến công việc, bài học kinh nghiệm, danh sách việc cần làm hoặc cảm xúc trong ngày..." class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-vermilion-700"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Tâm trạng / Năng lượng</label>
+                                    <select id="jrn-mood" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs">
+                                        <option value="😄 Hào hứng, thuận lợi">😄 Hào hứng, thuận lợi</option>
+                                        <option value="😌 Bình an, tập trung">😌 Bình an, tập trung</option>
+                                        <option value="🤔 Suy tư, cân nhắc">🤔 Suy tư, cân nhắc</option>
+                                        <option value="😤 Áp lực, cần cố gắng">😤 Áp lực, cần cố gắng</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">Trạng thái việc</label>
+                                    <select id="jrn-done" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-2.5 py-2 text-xs">
+                                        <option value="todo">📌 Kế hoạch / Cần làm</option>
+                                        <option value="done">✅ Đã hoàn thành</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full red-gradient text-gold-200 font-semibold py-2.5 px-4 rounded-xl shadow hover:opacity-95 transition text-sm">
+                                💾 Lưu Trang Nhật Ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right: Journal Timeline & Search -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-white rounded-2xl p-4 oriental-border flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 flex-1">
+                            <input type="text" id="jrn-search" oninput="renderJournalList()" placeholder="🔍 Tìm kiếm nhật ký, công việc..." class="flex-1 min-w-[180px] rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-1.5 text-xs sm:text-sm">
+                            <select id="jrn-filter-cat" onchange="renderJournalList()" class="rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-1.5 text-xs sm:text-sm font-medium">
+                                <option value="all">Tất cả chuyên mục</option>
+                                <option value="work">💼 Công việc</option>
+                                <option value="family">🏡 Gia đình</option>
+                                <option value="finance">💰 Tài chính</option>
+                                <option value="health">🌿 Sức khỏe</option>
+                                <option value="personal">✨ Cá nhân</option>
+                            </select>
+                        </div>
+                        <div id="jrn-count-badge" class="text-xs font-bold text-vermilion-800 bg-gold-100 px-3 py-1.5 rounded-xl border border-gold-300"></div>
+                    </div>
+
+                    <div id="journal-list-container" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: TIỆN ÍCH (ĐỔI NGÀY, XÔNG ĐẤT, GIEO QUẺ, SAO LƯU) ==================== -->
+        <section id="view-tools" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Tool 1: Đổi ngày Dương <-> Âm -->
+                <div class="bg-white rounded-2xl p-5 oriental-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 pb-2.5 border-b border-parchment-200">
+                            <span class="text-xl">🔄</span>
+                            <h3 class="font-serif text-lg font-bold text-vermilion-900">Đổi Ngày Dương ↔ Âm</h3>
+                        </div>
+                        <p class="text-xs text-stone-500 mb-4">Tra cứu nhanh ngày Âm lịch, Can Chi, Hoàng Đạo cho bất kỳ ngày nào (hỗ trợ từ năm 1900 đến 2100).</p>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">Chọn ngày Dương lịch:</label>
+                                <input type="date" id="conv-solar-date" value="2027-02-06" onchange="convertSolarToLunarUI()" class="w-full rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-2 text-sm font-medium">
+                            </div>
+                            <div id="conv-result-box" class="bg-parchment-100 rounded-xl p-4 border border-parchment-300 space-y-1.5 text-sm">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="jumpToConvertedDate()" class="mt-4 w-full py-2 px-3 rounded-xl bg-vermilion-50 hover:bg-vermilion-100 text-vermilion-800 border border-vermilion-200 text-xs font-semibold transition">
+                        Xem chi tiết ngày này trên Lịch (nếu thuộc 2027) →
+                    </button>
+                </div>
+
+                <!-- Tool 2: Chọn Người Xông Đất Tết Đinh Mùi 2027 -->
+                <div class="bg-white rounded-2xl p-5 oriental-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 pb-2.5 border-b border-parchment-200">
+                            <span class="text-xl">🧧</span>
+                            <h3 class="font-serif text-lg font-bold text-vermilion-900">Chọn Tuổi Xông Đất 2027</h3>
+                        </div>
+                        <p class="text-xs text-stone-500 mb-3">Tìm người hợp tuổi gia chủ & hợp thiên thời năm Đinh Mùi (Mùng 1 Tết: 06/02/2027 - ngày Quý Mão) để xông nhà đầu năm.</p>
+                        
+                        <div class="mb-3">
+                            <label class="block text-xs font-semibold text-stone-700 mb-1">Năm sinh của Gia chủ:</label>
+                            <div class="flex gap-2">
+                                <select id="xongdat-host-year" onchange="renderXongDat()" class="flex-1 rounded-xl border border-parchment-300 bg-parchment-50 px-3 py-2 text-sm font-semibold text-vermilion-900"></select>
+                            </div>
+                        </div>
+
+                        <div id="xongdat-results" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-parchment-200 text-[11px] text-stone-500">
+                        * Ưu tiên tuổi Tam Hợp (Hợi - Mão - Mùi), Lục Hợp (Ngọ) với năm Đinh Mùi và tương sinh với gia chủ.
+                    </div>
+                </div>
+
+                <!-- Tool 3: Gieo Quẻ Kinh Dịch Đầu Năm 2027 -->
+                <div class="bg-white rounded-2xl p-5 oriental-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 pb-2.5 border-b border-parchment-200">
+                            <span class="text-xl">🎋</span>
+                            <h3 class="font-serif text-lg font-bold text-vermilion-900">Gieo Quẻ Đầu Xuân 2027</h3>
+                        </div>
+                        <p class="text-xs text-stone-500 mb-3">Tĩnh tâm nghĩ về điều mong cầu trong năm Đinh Mùi 2027, sau đó nhấn nút gieo quẻ Kinh Dịch để nhận lời khuyên.</p>
+
+                        <div id="iching-stage" class="bg-gradient-to-b from-vermilion-900 to-vermilion-950 rounded-xl p-4 text-center text-parchment-50 border border-gold-500/50 min-h-[230px] flex flex-col items-center justify-center">
+                            <div id="iching-visual" class="text-5xl mb-2 select-none">🏺</div>
+                            <h4 id="iching-title" class="font-serif font-bold text-gold-300 text-base">Ống Xăm Linh Ứng</h4>
+                            <p id="iching-desc" class="text-xs text-red-100/90 mt-1 leading-relaxed">Nhấn nút bên dưới để lắc ống xăm & lập quẻ 6 hào.</p>
+                            <div id="iching-lines" class="hidden mt-3 space-y-1 w-32 mx-auto"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="castIChing()" id="btn-cast-iching" class="mt-4 w-full py-2.5 px-4 rounded-xl gold-gradient text-vermilion-950 font-bold text-sm shadow hover:opacity-95 transition">
+                        ✨ Thành Tâm Gieo Quẻ 2027
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Backup & Restore Personal Data Card -->
+            <div class="bg-white rounded-2xl p-5 oriental-border flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-vermilion-900 flex items-center gap-2">
+                        <span>💾</span> Sao Lưu & Khôi Phục Dữ Liệu Cá Nhân (Gia Phả, Tiêm Chủng, Nhật Ký)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Toàn bộ dữ liệu được lưu tự động trên trình duyệt của bạn. Bạn có thể xuất ra tệp JSON để lưu trữ an toàn hoặc chuyển sang thiết bị khác.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="exportAllDataJSON()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow transition flex items-center gap-1.5">
+                        <span>⬇️</span> Xuất File Sao Lưu (.JSON)
+                    </button>
+                    <label class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-vermilion-950 border border-amber-300 text-xs sm:text-sm font-semibold cursor-pointer transition flex items-center gap-1.5">
+                        <span>⬆️</span> Khôi Phục Từ File JSON
+                        <input type="file" accept=".json" onchange="importAllDataJSON(event)" class="hidden">
+                    </label>
+                    <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition">
+                        🔄 Nạp lại dữ liệu mẫu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Add/Edit Family Member Modal -->
+    <div id="member-modal" class="fixed inset-0 z-50 hidden bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closeMemberModal()">
+        <div class="bg-parchment-50 w-full max-w-lg rounded-2xl shadow-2xl border-2 border-gold-500/60 overflow-hidden my-auto">
+            <div class="red-gradient px-5 py-3.5 text-parchment-50 flex items-center justify-between">
+                <h3 id="member-modal-title" class="font-serif text-lg font-bold text-gold-200">Thêm Thành Viên Gia Đình</h3>
+                <button onclick="closeMemberModal()" class="w-8 h-8 rounded-full bg-vermilion-950/60 hover:bg-vermilion-950 text-gold-200 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <form id="member-form" onsubmit="handleMemberSubmit(event)" class="p-5 space-y-3 text-xs sm:text-sm">
+                <input type="hidden" id="mem-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Họ và Tên *</label>
+                        <input type="text" id="mem-name" required placeholder="VD: Trần Minh Khôi" class="w-full rounded-xl border border-parchment-300 bg-white px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Vai vế / Mối quan hệ *</label>
+                        <input type="text" id="mem-relation" required placeholder="VD: Con trai, Bố, Mẹ, Ông nội..." class="w-full rounded-xl border border-parchment-300 bg-white px-3 py-2">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Thế hệ (Đời)</label>
+                        <select id="mem-gen" class="w-full rounded-xl border border-parchment-300 bg-white px-2.5 py-2">
+                            <option value="1">Đời 1 (Ông Bà / Tổ tiên)</option>
+                            <option value="2">Đời 2 (Bố Mẹ / Cô Chú)</option>
+                            <option value="3" selected>Đời 3 (Bản thân / Vợ Chồng)</option>
+                            <option value="4">Đời 4 (Con cái)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Giới tính</label>
+                        <select id="mem-gender" class="w-full rounded-xl border border-parchment-300 bg-white px-2.5 py-2">
+                            <option value="nam">Nam</option>
+                            <option value="nu">Nữ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Tình trạng</label>
+                        <select id="mem-status" onchange="toggleMemDeathFields()" class="w-full rounded-xl border border-parchment-300 bg-white px-2.5 py-2">
+                            <option value="alive">Còn sống (Sinh nhật)</option>
+                            <option value="deceased">Đã mất (Ngày giỗ)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Ngày sinh (DL)</label>
+                        <input type="number" id="mem-bday" min="1" max="31" value="15" required class="w-full rounded-xl border border-parchment-300 bg-white px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Tháng sinh (DL)</label>
+                        <input type="number" id="mem-bmonth" min="1" max="12" value="8" required class="w-full rounded-xl border border-parchment-300 bg-white px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Năm sinh (DL)</label>
+                        <input type="number" id="mem-byear" min="1900" max="2027" value="1992" required class="w-full rounded-xl border border-parchment-300 bg-white px-3 py-2">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Tính ngày kỷ niệm (Sinh nhật / Ngày giỗ) theo:</label>
+                    <select id="mem-cal-type" class="w-full rounded-xl border border-parchment-300 bg-white px-3 py-2">
+                        <option value="solar">Dương lịch hằng năm (theo ngày/tháng sinh ở trên)</option>
+                        <option value="lunar">Âm lịch hằng năm (nhập ngày/tháng Âm lịch bên dưới)</option>
+                    </select>
+                </div>
+
+                <div id="mem-lunar-box" class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-900 mb-1">Ngày Âm lịch (Sinh nhật/Giỗ)</label>
+                        <input type="number" id="mem-lday" min="1" max="30" value="15" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-1.5">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-900 mb-1">Tháng Âm lịch</label>
+                        <input type="number" id="mem-lmonth" min="1" max="12" value="7" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-1.5">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Ghi chú (Nghề nghiệp, nơi ở, sở thích quà tặng...)</label>
+                    <input type="text" id="mem-note" placeholder="VD: Thích sách lịch sử, dị ứng hải sản..." class="w-full rounded-xl border border-parchment-300 bg-white px-3 py-2">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeMemberModal()" class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 font-semibold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl red-gradient text-gold-200 font-semibold shadow">Lưu Thành Viên</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Day Detail Modal -->
+    <div id="day-modal" class="fixed inset-0 z-50 hidden bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closeDayModal()">
+        <div class="bg-parchment-50 w-full max-w-2xl rounded-2xl shadow-2xl border-2 border-gold-500/60 overflow-hidden my-auto animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="red-gradient px-5 py-4 text-parchment-50 flex items-center justify-between border-b border-gold-500/40">
+                <div>
+                    <span id="modal-holiday-badge" class="hidden inline-block px-2.5 py-0.5 rounded-full bg-gold-500 text-vermilion-950 text-xs font-bold mb-1"></span>
+                    <h3 id="modal-solar-title" class="font-serif text-xl sm:text-2xl font-bold text-gold-200">Thứ Bảy, 06/02/2027</h3>
+                    <p id="modal-lunar-subtitle" class="text-xs sm:text-sm text-red-100">Mùng 1 Tháng Giêng Năm Đinh Mùi (Tết Nguyên Đán)</p>
+                </div>
+                <button onclick="closeDayModal()" class="w-9 h-9 rounded-full bg-vermilion-950/60 hover:bg-vermilion-950 text-gold-200 flex items-center justify-center text-lg font-bold transition">✕</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modal-body-content" class="p-5 max-h-[80vh] overflow-y-auto space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-vermilion-900 text-gold-100 border border-gold-500 px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2">
+        <span>✅</span>
+        <span id="toast-msg">Đã lưu hồ sơ!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-vermilion-950 text-parchment-200/80 border-t border-vermilion-800 py-5 px-4 text-center text-xs mt-10">
+        <p class="font-serif text-gold-300 font-semibold mb-1">Lịch Vạn Niên & Tử Vi Đinh Mùi 2027</p>
+        <p>Tính toán Âm Lịch Việt Nam chuẩn xác theo múi giờ GMT+7 (Hồ Ngọc Đức). Nội dung Tử Vi, Phong Thủy mang tính chất tham khảo văn hóa truyền thống.</p>
+    </footer>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. THUẬT TOÁN ÂM LỊCH VIỆT NAM CHUẨN (HỒ NGỌC ĐỨC - GMT+7)
+         * ============================================================================
+         */
+        const PI = Math.PI;
+
+        function jdFromDate(dd, mm, yy) {
+            let a = Math.floor((14 - mm) / 12);
+            let y = yy + 4800 - a;
+            let m = mm + 12 * a - 3;
+            let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+            if (jd < 2299161) {
+                jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+            }
+            return jd;
+        }
+
+        function jdToDate(jd) {
+            let a, b, c, d, e, m, day, month, year;
+            if (jd > 2299160) {
+                a = jd + 32044;
+                b = Math.floor((4 * a + 3) / 146097);
+                c = a - Math.floor((b * 146097) / 4);
+            } else {
+                b = 0;
+                c = jd + 32082;
+            }
+            d = Math.floor((4 * c + 3) / 1461);
+            e = c - Math.floor((1461 * d) / 4);
+            m = Math.floor((5 * e + 2) / 153);
+            day = e - Math.floor((153 * m + 2) / 5) + 1;
+            month = m + 3 - 12 * Math.floor(m / 10);
+            year = b * 100 + d - 4800 + Math.floor(m / 10);
+            return [day, month, year];
+        }
+
+        function getNewMoonDay(k, timeZone) {
+            let T = k / 1236.85;
+            let T2 = T * T;
+            let T3 = T2 * T;
+            let dr = PI / 180;
+            let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+            Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+            let M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+            let Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+            let F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+            let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+            C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+            C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+            C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+            C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+            C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+            C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+            let deltat;
+            if (T < -11) {
+                deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+            } else {
+                deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+            }
+            let JdNew = Jd1 + C1 - deltat;
+            return Math.floor(JdNew + 0.5 + timeZone / 24);
+        }
+
+        function getSunLongitude(jdn, timeZone) {
+            let T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+            let T2 = T * T;
+            let dr = PI / 180;
+            let M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+            let L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+            let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+            DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+            let L = L0 + DL;
+            L = L * dr;
+            L = L - PI * 2 * (Math.floor(L / (PI * 2)));
+            return Math.floor(L / PI * 6);
+        }
+
+        function getSunLongitudeExact(jdn, timeZone) {
+            let T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+            let T2 = T * T;
+            let dr = PI / 180;
+            let M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+            let L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+            let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+            DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+            let L = (L0 + DL) % 360;
+            if (L < 0) L += 360;
+            return L;
+        }
+
+        function getLunarMonth11(yy, timeZone) {
+            let off = jdFromDate(31, 12, yy) - 2415021;
+            let k = Math.floor(off / 29.530588853);
+            let nm = getNewMoonDay(k, timeZone);
+            let sunLong = getSunLongitude(nm, timeZone);
+            if (sunLong >= 9) {
+                nm = getNewMoonDay(k - 1, timeZone);
+            }
+            return nm;
+        }
+
+        function getLeapMonthOffset(a11, timeZone) {
+            let k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+            let last = 0;
+            let i = 1;
+            let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+            do {
+                last = arc;
+                i++;
+                arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+            } while (arc != last && i < 14);
+            return i - 1;
+        }
+
+        function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+            let dayNumber = jdFromDate(dd, mm, yy);
+            let k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+            let monthStart = getNewMoonDay(k + 1, timeZone);
+            if (monthStart > dayNumber) {
+                monthStart = getNewMoonDay(k, timeZone);
+            }
+            let a11 = getLunarMonth11(yy, timeZone);
+            let b11 = a11;
+            let lunarYear;
+            if (a11 >= monthStart) {
+                lunarYear = yy;
+                a11 = getLunarMonth11(yy - 1, timeZone);
+            } else {
+                lunarYear = yy + 1;
+                b11 = getLunarMonth11(yy + 1, timeZone);
+            }
+            let lunarDay = dayNumber - monthStart + 1;
+            let diff = Math.floor((monthStart - a11) / 29);
+            let lunarLeap = 0;
+            let lunarMonth = diff + 11;
+            if (b11 - a11 > 365) {
+                let leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+                if (diff >= leapMonthDiff) {
+                    lunarMonth = diff + 10;
+                    if (diff == leapMonthDiff) {
+                        lunarLeap = 1;
+                    }
+                }
+            }
+            if (lunarMonth > 12) {
+                lunarMonth = lunarMonth - 12;
+            }
+            if (lunarMonth >= 11 && diff < 4) {
+                lunarYear -= 1;
+            }
+            return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap, jd: dayNumber };
+        }
+
+        /**
+         * ============================================================================
+         * 2. DỮ LIỆU CAN CHI, TIẾT KHÍ, NGŨ HÀNH, TRỰC, SAO, HOÀNG ĐẠO
+         * ============================================================================
+         */
+        const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+        const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+        const CON_GIAP = ["Chuột", "Trâu", "Hổ", "Mèo", "Rồng", "Rắn", "Ngựa", "Dê", "Khỉ", "Gà", "Chó", "Lợn"];
+        const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+
+        const TIET_KHI_NAMES = [
+            "Xuân Phân", "Thanh Minh", "Cốc Vũ", "Lập Hạ", "Tiểu Mãn", "Mang Chủng",
+            "Hạ Chí", "Tiểu Thử", "Đại Thử", "Lập Thu", "Xử Thử", "Bạch Lộ",
+            "Thu Phân", "Hàn Lộ", "Sương Giáng", "Lập Đông", "Tiểu Tuyết", "Đại Tuyết",
+            "Đông Chí", "Tiểu Hàn", "Đại Hàn", "Lập Xuân", "Vũ Thủy", "Kinh Trập"
+        ];
+
+        // 60 Hoa Giáp Nạp Âm
+        const NAP_AM_60 = [
+            { name: "Hải Trung Kim", hanh: "Kim" }, { name: "Hải Trung Kim", hanh: "Kim" },
+            { name: "Lư Trung Hỏa", hanh: "Hỏa" }, { name: "Lư Trung Hỏa", hanh: "Hỏa" },
+            { name: "Đại Lâm Mộc", hanh: "Mộc" }, { name: "Đại Lâm Mộc", hanh: "Mộc" },
+            { name: "Lộ Bàng Thổ", hanh: "Thổ" }, { name: "Lộ Bàng Thổ", hanh: "Thổ" },
+            { name: "Kiếm Phong Kim", hanh: "Kim" }, { name: "Kiếm Phong Kim", hanh: "Kim" },
+            { name: "Sơn Đầu Hỏa", hanh: "Hỏa" }, { name: "Sơn Đầu Hỏa", hanh: "Hỏa" },
+            { name: "Giản Hạ Thủy", hanh: "Thủy" }, { name: "Giản Hạ Thủy", hanh: "Thủy" },
+            { name: "Thành Đầu Thổ", hanh: "Thổ" }, { name: "Thành Đầu Thổ", hanh: "Thổ" },
+            { name: "Bạch Lạp Kim", hanh: "Kim" }, { name: "Bạch Lạp Kim", hanh: "Kim" },
+            { name: "Dương Liễu Mộc", hanh: "Mộc" }, { name: "Dương Liễu Mộc", hanh: "Mộc" },
+            { name: "Tuyền Trung Thủy", hanh: "Thủy" }, { name: "Tuyền Trung Thủy", hanh: "Thủy" },
+            { name: "Ốc Thượng Thổ", hanh: "Thổ" }, { name: "Ốc Thượng Thổ", hanh: "Thổ" },
+            { name: "Tích Lịch Hỏa", hanh: "Hỏa" }, { name: "Tích Lịch Hỏa", hanh: "Hỏa" },
+            { name: "Tùng Bách Mộc", hanh: "Mộc" }, { name: "Tùng Bách Mộc", hanh: "Mộc" },
+            { name: "Trường Lưu Thủy", hanh: "Thủy" }, { name: "Trường Lưu Thủy", hanh: "Thủy" },
+            { name: "Sa Trung Kim", hanh: "Kim" }, { name: "Sa Trung Kim", hanh: "Kim" },
+            { name: "Sơn Hạ Hỏa", hanh: "Hỏa" }, { name: "Sơn Hạ Hỏa", hanh: "Hỏa" },
+            { name: "Bình Địa Mộc", hanh: "Mộc" }, { name: "Bình Địa Mộc", hanh: "Mộc" },
+            { name: "Bích Thượng Thổ", hanh: "Thổ" }, { name: "Bích Thượng Thổ", hanh: "Thổ" },
+            { name: "Kim Bạch Kim", hanh: "Kim" }, { name: "Kim Bạch Kim", hanh: "Kim" },
+            { name: "Phúc Đăng Hỏa", hanh: "Hỏa" }, { name: "Phúc Đăng Hỏa", hanh: "Hỏa" },
+            { name: "Thiên Hà Thủy", hanh: "Thủy" }, { name: "Thiên Hà Thủy", hanh: "Thủy" },
+            { name: "Đại Trạch Thổ", hanh: "Thổ" }, { name: "Đại Trạch Thổ", hanh: "Thổ" },
+            { name: "Thoa Xuyến Kim", hanh: "Kim" }, { name: "Thoa Xuyến Kim", hanh: "Kim" },
+            { name: "Tang Đố Mộc", hanh: "Mộc" }, { name: "Tang Đố Mộc", hanh: "Mộc" },
+            { name: "Đại Khê Thủy", hanh: "Thủy" }, { name: "Đại Khê Thủy", hanh: "Thủy" },
+            { name: "Sa Trung Thổ", hanh: "Thổ" }, { name: "Sa Trung Thổ", hanh: "Thổ" },
+            { name: "Thiên Thượng Hỏa", hanh: "Hỏa" }, { name: "Thiên Thượng Hỏa", hanh: "Hỏa" },
+            { name: "Thạch Lựu Mộc", hanh: "Mộc" }, { name: "Thạch Lựu Mộc", hanh: "Mộc" },
+            { name: "Đại Hải Thủy", hanh: "Thủy" }, { name: "Đại Hải Thủy", hanh: "Thủy" }
+        ];
+
+        function getCanChiYear(year) {
+            let canIdx = (year + 6) % 10;
+            let chiIdx = (year + 8) % 12;
+            let sexagenary = (year - 4) % 60;
+            if (sexagenary < 0) sexagenary += 60;
+            return {
+                canIdx, chiIdx,
+                text: `${CAN[canIdx]} ${CHI[chiIdx]}`,
+                napAm: NAP_AM_60[sexagenary],
+                conGiap: CON_GIAP[chiIdx]
+            };
+        }
+
+        function getCanChiMonth(lunarMonth, lunarYear) {
+            let yearCanIdx = (lunarYear + 6) % 10;
+            // Tháng Giêng (1) khởi Can theo Ngũ Hổ Độn
+            let firstMonthCan = ((yearCanIdx % 5) * 2 + 2) % 10;
+            let canIdx = (firstMonthCan + (lunarMonth - 1)) % 10;
+            let chiIdx = (lunarMonth + 1) % 12; // Tháng 1 là Dần (2)
+            return { canIdx, chiIdx, text: `${CAN[canIdx]} ${CHI[chiIdx]}` };
+        }
+
+        function getCanChiDay(jd) {
+            let canIdx = (jd + 9) % 10;
+            let chiIdx = (jd + 1) % 12;
+            // Index trong 60 Hoa Giáp (Giáp Tý = 0)
+            let sexagenary = (jd + 49) % 60;
+            return {
+                canIdx, chiIdx,
+                text: `${CAN[canIdx]} ${CHI[chiIdx]}`,
+                napAm: NAP_AM_60[sexagenary]
+            };
+        }
+
+        // Bảng Hoàng Đạo theo Tháng Âm & Chi Ngày
+        const HOANG_DAO_BY_MONTH = {
+            1: [0, 1, 4, 5, 7, 10],  // Tháng Giêng (Dần): Tý, Sửu, Thìn, Tỵ, Mùi, Tuất
+            2: [2, 3, 6, 7, 9, 0],   // Tháng 2 (Mão): Dần, Mão, Ngọ, Mùi, Dậu, Tý
+            3: [4, 5, 8, 9, 11, 2],  // Tháng 3 (Thìn): Thìn, Tỵ, Thân, Dậu, Hợi, Dần
+            4: [6, 7, 10, 11, 1, 4], // Tháng 4 (Tỵ): Ngọ, Mùi, Tuất, Hợi, Sửu, Thìn
+            5: [8, 9, 0, 1, 3, 6],   // Tháng 5 (Ngọ): Thân, Dậu, Tý, Sửu, Mão, Ngọ
+            6: [10, 11, 2, 3, 5, 8], // Tháng 6 (Mùi): Tuất, Hợi, Dần, Mão, Tỵ, Thân
+            7: [0, 1, 4, 5, 7, 10],
+            8: [2, 3, 6, 7, 9, 0],
+            9: [4, 5, 8, 9, 11, 2],
+            10: [6, 7, 10, 11, 1, 4],
+            11: [8, 9, 0, 1, 3, 6],
+            12: [10, 11, 2, 3, 5, 8]
+        };
+
+        const SAO_HOANG_DAO_NAMES = ["Thanh Long", "Minh Đường", "Kim Quỹ", "Thiên Đức", "Ngọc Đường", "Tư Mệnh"];
+
+        // Giờ Hoàng Đạo theo Chi của Ngày
+        const GIO_HOANG_DAO = {
+            0: [0, 1, 3, 6, 8, 9],   // Tý, Ngọ
+            6: [0, 1, 3, 6, 8, 9],
+            1: [2, 3, 5, 8, 10, 11], // Sửu, Mùi
+            7: [2, 3, 5, 8, 10, 11],
+            2: [0, 1, 4, 5, 7, 10],  // Dần, Thân
+            8: [0, 1, 4, 5, 7, 10],
+            3: [0, 2, 3, 6, 7, 9],   // Mão, Dậu
+            9: [0, 2, 3, 6, 7, 9],
+            4: [2, 4, 5, 8, 9, 11],  // Thìn, Tuất
+            10: [2, 4, 5, 8, 9, 11],
+            5: [1, 4, 6, 7, 10, 11], // Tỵ, Hợi
+            11: [1, 4, 6, 7, 10, 11]
+        };
+
+        const GIO_KHUNG = ["23h-01h", "01h-03h", "03h-05h", "05h-07h", "07h-09h", "09h-11h", "11h-13h", "13h-15h", "15h-17h", "17h-19h", "19h-21h", "21h-23h"];
+
+        // 12 Trực
+        const TRUC_LIST = [
+            { name: "Kiến", type: "binh", desc: "Tốt cho xuất hành, nhậm chức, khai trương nhỏ; kỵ động thổ đào đất." },
+            { name: "Trừ", type: "tot", desc: "Đại cát để tẩy uế, chữa bệnh, cắt tóc, giải trừ vận xấu, sửa chữa." },
+            { name: "Mãn", type: "tot", desc: "Tốt cho cầu tài, khai trương, cưới hỏi, lập kho bãi, giao dịch." },
+            { name: "Bình", type: "tot", desc: "Mọi việc bình ổn, tốt cho tu sửa, đắp đê, giao thiệp, cầu phúc." },
+            { name: "Định", type: "tot", desc: "Rất tốt cho ký kết hợp đồng, cưới hỏi, nhận chức, mua bán tài sản." },
+            { name: "Chấp", type: "binh", desc: "Tốt cho xây dựng nền móng, tuyển dụng, khởi công; kỵ xuất tiền lớn." },
+            { name: "Phá", type: "xau", desc: "Ngày xung phá, chỉ hợp phá dỡ nhà cũ; kỵ cưới hỏi, khai trương, ký kết." },
+            { name: "Nguy", type: "xau", desc: "Nhiều bất trắc, kỵ đi xa sông nước, leo cao, khởi sự việc lớn." },
+            { name: "Thành", type: "tot", desc: "Ngày Đại Cát: Mọi việc thành tựu, rất tốt cho khai trương, cưới hỏi, nhập trạch." },
+            { name: "Thu", type: "tot", desc: "Tốt cho thu hoạch, thu hồi công nợ, nhập kho, mua sắm tài sản." },
+            { name: "Khai", type: "tot", desc: "Ngày Đại Cát: Mở mang khởi đầu mới, khai trương, động thổ, xuất hành đều tốt." },
+            { name: "Bế", type: "xau", desc: "Khí bế tắc, chỉ hợp đắp vá, kết thúc công việc; kỵ khai trương, chữa bệnh." }
+        ];
+
+        // Nhị Thập Bát Tú (28 Sao chu kỳ 28 ngày)
+        const NHI_THAP_BAT_TU = [
+            { name: "Giác Mộc Giao", good: true, desc: "Tốt cho cưới hỏi, thi cử, xây dựng." },
+            { name: "Cang Kim Long", good: false, desc: "Kỵ cưới hỏi, động thổ." },
+            { name: "Đê Thổ Lạc", good: false, desc: "Sao xấu, kỵ khởi công, xuất hành xa." },
+            { name: "Phòng Nhật Thố", good: true, desc: "Đại cát, vượng tài lộc, cưới hỏi, xây nhà." },
+            { name: "Tâm Nguyệt Hồ", good: false, desc: "Kỵ kiện tụng, cưới gả." },
+            { name: "Vĩ Hỏa Hổ", good: true, desc: "Tốt cho khởi tạo, xuất hành, khai trương." },
+            { name: "Cơ Thủy Báo", good: true, desc: "Tốt cho tu sửa, cầu tài, giao dịch." },
+            { name: "Đẩu Mộc Giải", good: true, desc: "Tốt cho tạo tác, khai trương, cưới hỏi." },
+            { name: "Ngưu Kim Ngưu", good: false, desc: "Kỵ cưới gả, làm nhà mới." },
+            { name: "Nữ Thổ Bức", good: false, desc: "Kỵ khởi sự lớn, tranh chấp." },
+            { name: "Hư Nhật Thử", good: false, desc: "Bất lợi cho xây dựng, khai trương." },
+            { name: "Nguy Nguyệt Yến", good: false, desc: "Kỵ đi xa, khởi công." },
+            { name: "Thất Hỏa Trư", good: true, desc: "Đại cát cho xây dựng, cưới hỏi, cầu tự." },
+            { name: "Bích Thủy Dư", good: true, desc: "Rất tốt cho khai trương, nhập trạch, học hành." },
+            { name: "Khuê Mộc Lang", good: false, desc: "Kỵ khai trương, động thổ." },
+            { name: "Lâu Kim Cẩu", good: true, desc: "Tốt cho cưới hỏi, lập kế hoạch, tu tạo." },
+            { name: "Vị Thổ Trĩ", good: true, desc: "Tốt cho khởi công, giao dịch, cầu phúc." },
+            { name: "Mão Nhật Kê", good: false, desc: "Kỵ xây dựng, mở cửa hàng." },
+            { name: "Tất Nguyệt Ô", good: true, desc: "Đại cát, trăm việc đều hanh thông." },
+            { name: "Chủy Hỏa Hầu", good: false, desc: "Kỵ khởi tạo, mai táng." },
+            { name: "Sâm Thủy Viên", good: true, desc: "Tốt cho kinh doanh, cầu danh, thi cử." },
+            { name: "Tỉnh Mộc Hãn", good: true, desc: "Tốt cho xây dựng, thủy lợi, nhậm chức." },
+            { name: "Quỷ Kim Dương", good: false, desc: "Kỵ cưới hỏi, xuất hành." },
+            { name: "Liễu Thổ Chương", good: false, desc: "Kỵ động thổ, mở hàng." },
+            { name: "Tinh Nhật Mã", good: false, desc: "Chỉ hợp tu sửa nhỏ, kỵ việc lớn." },
+            { name: "Trương Nguyệt Lộc", good: true, desc: "Đại cát, tốt cho cưới gả, khai trương, nhập trạch." },
+            { name: "Dực Hỏa Xà", good: false, desc: "Bất lợi cho cưới hỏi, đi xa." },
+            { name: "Chẩn Thủy Dẫn", good: true, desc: "Tốt cho xuất hành, kinh doanh, ký kết." }
+        ];
+
+        // Hướng xuất hành theo Can ngày
+        const HUONG_XUAT_HANH = {
+            0: { hy: "Đông Bắc", tai: "Đông Nam", hac: "Tây Nam" }, // Giáp
+            1: { hy: "Tây Bắc", tai: "Đông Nam", hac: "Tây Nam" },  // Ất
+            2: { hy: "Tây Nam", tai: "Chính Đông", hac: "Chính Bắc" }, // Bính
+            3: { hy: "Chính Nam", tai: "Chính Đông", hac: "Chính Bắc" }, // Đinh
+            4: { hy: "Đông Nam", tai: "Chính Bắc", hac: "Đông Nam" }, // Mậu
+            5: { hy: "Đông Bắc", tai: "Chính Nam", hac: "Đông Nam" }, // Kỷ
+            6: { hy: "Tây Bắc", tai: "Tây Nam", hac: "Chính Đông" },  // Canh
+            7: { hy: "Tây Nam", tai: "Tây Nam", hac: "Chính Đông" },  // Tân
+            8: { hy: "Chính Nam", tai: "Chính Tây", hac: "Tây Bắc" }, // Nhâm
+            9: { hy: "Đông Nam", tai: "Tây Bắc", hac: "Tây Bắc" }   // Quý
+        };
+
+        /**
+         * ============================================================================
+         * 3. NGÀY LỄ, TẾT VIỆT NAM & QUỐC TẾ NĂM 2027
+         * ============================================================================
+         */
+        const SOLAR_HOLIDAYS = {
+            "1-1": { name: "Tết Dương Lịch", type: "major", desc: "Ngày đầu tiên của năm mới 2027 theo Dương lịch. Người lao động được nghỉ lễ theo quy định, dịp sum họp và khởi đầu kế hoạch năm mới." },
+            "14-2": { name: "Lễ Tình Nhân (Valentine)", type: "culture", desc: "Ngày tôn vinh tình yêu đôi lứa trên toàn thế giới." },
+            "27-2": { name: "Ngày Thầy Thuốc Việt Nam", type: "culture", desc: "Ngày tri ân các y bác sĩ, cán bộ ngành y tế Việt Nam." },
+            "8-3": { name: "Quốc Tế Phụ Nữ", type: "culture", desc: "Ngày tôn vinh phái đẹp, mẹ, vợ và những người phụ nữ." },
+            "26-3": { name: "Ngày Thành Lập Đoàn TNCS HCM", type: "culture", desc: "Ngày truyền thống của thanh niên Việt Nam." },
+            "30-4": { name: "Giải Phóng Miền Nam", type: "major", desc: "Kỷ niệm 52 năm Ngày Giải phóng miền Nam, thống nhất đất nước (30/4/1975 - 30/4/2027)." },
+            "1-5": { name: "Quốc Tế Lao Động", type: "major", desc: "Ngày lễ của giai cấp công nhân và người lao động toàn thế giới." },
+            "19-5": { name: "Ngày Sinh Chủ Tịch Hồ Chí Minh", type: "culture", desc: "Kỷ niệm 137 năm ngày sinh Chủ tịch Hồ Chí Minh (19/5/1890 - 19/5/2027)." },
+            "1-6": { name: "Quốc Tế Thiếu Nhi", type: "culture", desc: "Ngày Tết dành cho trẻ em." },
+            "28-6": { name: "Ngày Gia Đình Việt Nam", type: "culture", desc: "Ngày tôn vinh giá trị mái ấm gia đình Việt." },
+            "27-7": { name: "Ngày Thương Binh Liệt Sĩ", type: "culture", desc: "Ngày cả nước tưởng nhớ, tri ân các anh hùng liệt sĩ, thương bệnh binh." },
+            "19-8": { name: "Cách Mạng Tháng Tám", type: "culture", desc: "Kỷ niệm Cách mạng Tháng Tám thành công (19/8/1945)." },
+            "2-9": { name: "Quốc Khánh Việt Nam", type: "major", desc: "Kỷ niệm 82 năm Ngày Quốc khánh nước CHXHCN Việt Nam (2/9/1945 - 2/9/2027)." },
+            "10-10": { name: "Ngày Giải Phóng Thủ Đô", type: "culture", desc: "Kỷ niệm Ngày Giải phóng Thủ đô Hà Nội (10/10/1954)." },
+            "13-10": { name: "Ngày Doanh Nhân Việt Nam", type: "culture", desc: "Ngày tôn vinh cộng đồng doanh nhân Việt Nam." },
+            "20-10": { name: "Ngày Phụ Nữ Việt Nam", type: "culture", desc: "Ngày kỷ niệm thành lập Hội Liên hiệp Phụ nữ Việt Nam." },
+            "20-11": { name: "Ngày Nhà Giáo Việt Nam", type: "culture", desc: "Ngày tôn sư trọng đạo, tri ân các thầy cô giáo." },
+            "24-11": { name: "Ngày Văn Hóa Việt Nam", type: "major", desc: "Ngày tôn vinh bản sắc, di sản văn hóa dân tộc Việt Nam." },
+            "22-12": { name: "Ngày Thành Lập QĐND Việt Nam", type: "culture", desc: "Ngày Hội Quốc phòng toàn dân." },
+            "25-12": { name: "Lễ Giáng Sinh (Noel)", type: "culture", desc: "Lễ kỷ niệm Chúa Giê-su giáng sinh, mùa lễ hội an lành cuối năm." }
+        };
+
+        const LUNAR_HOLIDAYS = {
+            "23-12": { name: "Ông Công Ông Táo", type: "major", desc: "Lễ tiễn Táo Quân chầu trời báo cáo việc bếp núc, gia đạo trong năm qua. Gia đình dọn dẹp ban thờ và cúng cá chép." },
+            "29-12": { name: "Tất Niên (29 Tết)", type: "major", desc: "Ngày cuối cùng của năm Âm lịch (tháng Chạp năm Bính Ngọ 2026 thiếu 29 ngày). Cúng Tất Niên mời gia tiên về ăn Tết." },
+            "1-1": { name: "Mùng 1 Tết Đinh Mùi", type: "major", desc: "Ngày đầu năm mới Tết Nguyên Đán Đinh Mùi 2027! Phong tục chúc Tết, mừng tuổi, xông đất và xuất hành đầu xuân." },
+            "2-1": { name: "Mùng 2 Tết Nguyên Đán", type: "major", desc: "Ngày chúc Tết bên ngoại, thăm hỏi họ hàng, bạn bè đầu năm." },
+            "3-1": { name: "Mùng 3 Tết Nguyên Đán", type: "major", desc: "Tết Thầy, lễ hóa vàng tiễn gia tiên sau 3 ngày Tết cổ truyền." },
+            "15-1": { name: "Rằm Tháng Giêng (Tết Nguyên Tiêu)", type: "major", desc: "Lễ Thượng Nguyên - 'Cúng cả năm không bằng Rằm tháng Giêng', đi chùa cầu bình an đầu năm." },
+            "3-3": { name: "Tết Hàn Thực", type: "culture", desc: "Ngày dâng bánh trôi, bánh chay tưởng nhớ cội nguồn." },
+            "10-3": { name: "Giỗ Tổ Hùng Vương", type: "major", desc: "Quốc lễ tưởng nhớ công lao dựng nước của các Vua Hùng ('Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng Mười tháng Ba')." },
+            "15-4": { name: "Lễ Phật Đản", type: "culture", desc: "Ngày kỷ niệm Đức Phật Thích Ca Mâu Ni đản sinh." },
+            "5-5": { name: "Tết Đoan Ngọ", type: "culture", desc: "Tết 'diệt sâu bọ' giữa năm, thưởng thức cơm rượu nếp, trái cây đầu mùa." },
+            "15-7": { name: "Lễ Vu Lan & Rằm Tháng 7", type: "major", desc: "Mùa hiếu hạnh báo hiếu cha mẹ và lễ xá tội vong nhân." },
+            "15-8": { name: "Tết Trung Thu", type: "major", desc: "Tết trông trăng, Tết đoàn viên của gia đình và thiếu nhi với bánh nướng, bánh dẻo, múa lân." },
+            "9-9": { name: "Tết Trùng Cửu", type: "culture", desc: "Ngày cao thu, cầu trường thọ và sức khỏe." },
+            "10-10": { name: "Tết Thường Tân (Cơm Mới)", type: "culture", desc: "Lễ mừng lúa mới, tạ ơn trời đất cho mùa màng bội thu." },
+            "15-10": { name: "Tết Hạ Nguyên", type: "culture", desc: "Rằm tháng Mười, lễ tạ ơn cuối vụ thu." }
+        };
+
+        /**
+         * ============================================================================
+         * 4. TÍNH TOÁN CHI TIẾT MỘT NGÀY & CHẤM ĐIỂM TỐT XẤU
+         * ============================================================================
+         */
+        let year2027Cache = {}; // Cache toàn bộ 365 ngày năm 2027
+
+        function getDayFullInfo(dd, mm, yy) {
+            const key = `${yy}-${mm}-${dd}`;
+            if (year2027Cache[key]) return year2027Cache[key];
+
+            const lunar = convertSolar2Lunar(dd, mm, yy, 7);
+            const jd = lunar.jd;
+            const dateObj = new Date(yy, mm - 1, dd);
+            const weekdayIdx = dateObj.getDay();
+
+            const ccYear = getCanChiYear(lunar.year);
+            const ccMonth = getCanChiMonth(lunar.month, lunar.year);
+            const ccDay = getCanChiDay(jd);
+
+            // Tiết khí
+            const sunLongToday = getSunLongitudeExact(jd, 7);
+            const sunLongYesterday = getSunLongitudeExact(jd - 1, 7);
+            const tkIdxToday = Math.floor(sunLongToday / 15);
+            const tkIdxYesterday = Math.floor(sunLongYesterday / 15);
+            const currentTietKhi = TIET_KHI_NAMES[tkIdxToday];
+            const isTietKhiStart = tkIdxToday !== tkIdxYesterday;
+
+            // Hoàng Đạo / Hắc Đạo
+            const hdChiList = HOANG_DAO_BY_MONTH[lunar.month] || [];
+            const hdPos = hdChiList.indexOf(ccDay.chiIdx);
+            const isHoangDao = hdPos !== -1;
+            const saoHoangDao = isHoangDao ? SAO_HOANG_DAO_NAMES[hdPos] : "Hắc Đạo";
+
+            // Trực (tính theo Chi tháng Dần = 2 và Chi ngày)
+            const monthChiIdx = (lunar.month + 1) % 12;
+            let trucIdx = (ccDay.chiIdx - monthChiIdx + 12) % 12;
+            const truc = TRUC_LIST[trucIdx];
+
+            // Nhị thập bát tú
+            const starIdx = (jd + 11) % 28;
+            const star = NHI_THAP_BAT_TU[starIdx];
+
+            // Giờ Hoàng Đạo
+            const gioHDIndices = GIO_HOANG_DAO[ccDay.chiIdx];
+            const gioHDList = gioHDIndices.map(idx => `${CHI[idx]} (${GIO_KHUNG[idx]})`);
+
+            // Hướng xuất hành
+            const huong = HUONG_XUAT_HANH[ccDay.canIdx];
+
+            // Ngày lễ
+            const solarHoliday = SOLAR_HOLIDAYS[`${dd}-${mm}`] || null;
+            const lunarHoliday = (!lunar.leap && LUNAR_HOLIDAYS[`${lunar.day}-${lunar.month}`]) ? LUNAR_HOLIDAYS[`${lunar.day}-${lunar.month}`] : null;
+
+            // Ngày Tam Nương (3, 7, 13, 18, 22, 27 ÂL) & Nguyệt Kỵ (5, 14, 23 ÂL)
+            const isTamNuong = [3, 7, 13, 18, 22, 27].includes(lunar.day);
+            const isNguyetKy = [5, 14, 23].includes(lunar.day);
+
+            // Chấm điểm từng hạng mục công việc (Thang 100)
+            let baseScore = 50;
+            if (isHoangDao) baseScore += 22; else baseScore -= 12;
+            if (truc.type === "tot") baseScore += 15;
+            if (truc.type === "xau") baseScore -= 20;
+            if (star.good) baseScore += 10; else baseScore -= 8;
+            if (isTamNuong) baseScore -= 18;
+            if (isNguyetKy) baseScore -= 15;
+
+            const clamp = (v) => Math.max(15, Math.min(98, v));
+
+            const scores = {
+                chung: clamp(baseScore),
+                khaitruong: clamp(baseScore + (["Mãn", "Thành", "Khai", "Định"].includes(truc.name) ? 14 : 0) - (truc.name === "Phá" ? 15 : 0)),
+                xaynha: clamp(baseScore + (["Thành", "Khai", "Định", "Chấp", "Trừ"].includes(truc.name) ? 14 : 0) - (truc.name === "Kiến" ? 12 : 0)),
+                cuoihoi: clamp(baseScore + (["Mãn", "Định", "Thành"].includes(truc.name) ? 15 : 0) - (isTamNuong ? 15 : 0)),
+                xuathanh: clamp(baseScore + (["Kiến", "Khai", "Thành", "Trừ"].includes(truc.name) ? 12 : 0) - (truc.name === "Nguy" ? 18 : 0)),
+                muaxe: clamp(baseScore + (["Định", "Thu", "Thành", "Mãn"].includes(truc.name) ? 14 : 0))
+            };
+
+            const info = {
+                dd, mm, yy,
+                weekdayIdx,
+                weekdayName: WEEKDAYS[weekdayIdx],
+                lunar,
+                ccYear, ccMonth, ccDay,
+                currentTietKhi, isTietKhiStart,
+                isHoangDao, saoHoangDao,
+                truc, star,
+                gioHDList, huong,
+                solarHoliday, lunarHoliday,
+                isTamNuong, isNguyetKy,
+                scores
+            };
+
+            if (yy === 2027) year2027Cache[key] = info;
+            return info;
+        }
+
+        /**
+         * ============================================================================
+         * 5. HỆ THỐNG TỬ VI, BÁT TRẠCH, SAO HẠN NĂM 2027 (ĐINH MÙI)
+         * ============================================================================
+         */
+        let currentUserProfile = null; // Lưu thông tin người dùng hiện tại
+
+        const CUNG_PHI_DATA = [
+            { name: "Khảm", hanh: "Thủy", nhom: "Đông Tứ Mệnh", sinhKhi: "Đông Nam", thienY: "Chính Đông", dienNien: "Chính Nam", phucVi: "Chính Bắc", tuyetMenh: "Tây Nam" },
+            { name: "Ly", hanh: "Hỏa", nhom: "Đông Tứ Mệnh", sinhKhi: "Chính Đông", thienY: "Đông Nam", dienNien: "Chính Bắc", phucVi: "Chính Nam", tuyetMenh: "Tây Bắc" },
+            { name: "Cấn", hanh: "Thổ", nhom: "Tây Tứ Mệnh", sinhKhi: "Tây Nam", thienY: "Tây Bắc", dienNien: "Chính Tây", phucVi: "Đông Bắc", tuyetMenh: "Đông Nam" },
+            { name: "Đoài", hanh: "Kim", nhom: "Tây Tứ Mệnh", sinhKhi: "Tây Bắc", thienY: "Tây Nam", dienNien: "Đông Bắc", phucVi: "Chính Tây", tuyetMenh: "Chính Đông" },
+            { name: "Càn", hanh: "Kim", nhom: "Tây Tứ Mệnh", sinhKhi: "Chính Tây", thienY: "Đông Bắc", dienNien: "Tây Nam", phucVi: "Tây Bắc", tuyetMenh: "Chính Nam" },
+            { name: "Khôn", hanh: "Thổ", nhom: "Tây Tứ Mệnh", sinhKhi: "Đông Bắc", thienY: "Chính Tây", dienNien: "Tây Bắc", phucVi: "Tây Nam", tuyetMenh: "Chính Bắc" },
+            { name: "Tốn", hanh: "Mộc", nhom: "Đông Tứ Mệnh", sinhKhi: "Chính Bắc", thienY: "Chính Nam", dienNien: "Chính Đông", phucVi: "Đông Nam", tuyetMenh: "Đông Bắc" },
+            { name: "Chấn", hanh: "Mộc", nhom: "Đông Tứ Mệnh", sinhKhi: "Chính Nam", thienY: "Chính Bắc", dienNien: "Đông Nam", phucVi: "Chính Đông", tuyetMenh: "Chính Tây" }
+        ];
+
+        function getCungPhi(lunarYear, gender) {
+            let sum = 0;
+            String(lunarYear).split('').forEach(d => sum += parseInt(d, 10));
+            let rem = sum % 9;
+            if (rem === 0) rem = 9;
+            let num;
+            if (gender === "nam") {
+                num = (11 - rem) % 9;
+                if (num === 0) num = 9;
+                if (num === 5) num = 2; // Khôn
+            } else {
+                num = (4 + rem) % 9;
+                if (num === 0) num = 9;
+                if (num === 5) num = 8; // Cấn
+            }
+            const mapNum = { 1: 0, 9: 1, 8: 2, 7: 3, 6: 4, 2: 5, 4: 6, 3: 7 };
+            return CUNG_PHI_DATA[mapNum[num]];
+        }
+
+        // Bảng Cửu Diệu Sao Chiếu Mệnh (theo tuổi Mụ = 2027 - năm sinh + 1)
+        const SAO_CHIEU_MENH_INFO = {
+            "La Hầu": { tinh: "Hung tinh", color: "rose", desc: "Chủ về thị phi, tranh chấp pháp lý, hao tài và bệnh về mắt/máu huyết (nặng tháng Giêng, tháng 7 ÂL).", giaiHan: "Cúng sao giải hạn vào ngày mùng 8 Âm lịch hàng tháng (đặc biệt 8/1 ÂL), dùng 9 ngọn đèn/nến hướng Chính Bắc, giữ tâm bình tĩnh, tránh tranh cãi." },
+            "Thổ Tú": { tinh: "Trung bình", color: "amber", desc: "Dễ gặp tiểu nhân quấy phá, gia đạo có chút bất hòa, xuất hành đi xa nên cẩn trọng (kỵ tháng 4, tháng 8 ÂL).", giaiHan: "Cúng sao vào ngày 19 Âm lịch hàng tháng, dùng 5 ngọn nến hướng Chính Tây, làm nhiều việc thiện tích đức." },
+            "Thủy Diệu": { tinh: "Cát tinh (Trung)", color: "sky", desc: "Chủ về tài lộc, hỷ sự khi đi xa; tuy nhiên cần đề phòng sông nước và lời ăn tiếng nói vào tháng 4 và tháng 8 ÂL.", giaiHan: "Cúng nghênh sao vào ngày 21 Âm lịch hàng tháng, dùng 7 ngọn nến hướng Chính Bắc." },
+            "Thái Bạch": { tinh: "Hung tinh", color: "rose", desc: "Sao hao tài tốn của mạnh ('Thái Bạch quét sạch cửa nhà'), đề phòng tiểu nhân hãm hại, tránh đầu tư mạo hiểm (kỵ tháng 5 ÂL).", giaiHan: "Cúng giải hạn vào ngày 15 Âm lịch hàng tháng, dùng 8 ngọn nến hướng Chính Tây, nên tích cực làm từ thiện để hóa giải hao tài." },
+            "Thái Dương": { tinh: "Đại Cát Tinh", color: "emerald", desc: "Mặt trời chiếu rọi, công danh thăng tiến rực rỡ, kinh doanh phát đạt, nam giới gặp nhiều quý nhân (vượng tháng 6, tháng 10 ÂL).", giaiHan: "Nghênh sao đón lộc vào ngày 27 Âm lịch hàng tháng, dùng 12 ngọn nến hướng Chính Đông." },
+            "Vân Hớn": { tinh: "Trung bình", color: "amber", desc: "Công việc ở mức bình ổn, cần kiềm chế nóng nảy để tránh khẩu thiệt, kiện tụng (kỵ tháng 2 và tháng 8 ÂL).", giaiHan: "Cúng sao vào ngày 29 Âm lịch hàng tháng, dùng 15 ngọn nến hướng Chính Nam." },
+            "Kế Đô": { tinh: "Hung tinh", color: "rose", desc: "Chủ về buồn phiền, lo âu nội tâm, dễ hao tốn tiền bạc hoặc thị phi (nặng tháng 3 và tháng 9 ÂL, nữ giới cần lưu ý hơn).", giaiHan: "Cúng giải hạn vào ngày 18 Âm lịch hàng tháng, dùng 21 ngọn nến hướng Chính Tây, giữ tinh thần lạc quan." },
+            "Thái Âm": { tinh: "Đại Cát Tinh", color: "emerald", desc: "Chủ về hỷ sự, tài lộc bất động sản, danh lợi song toàn, đặc biệt rất tốt cho nữ giới và cầu tự (vượng tháng 9 ÂL).", giaiHan: "Nghênh sao vào ngày 26 Âm lịch hàng tháng, dùng 7 ngọn nến hướng Chính Tây." },
+            "Mộc Đức": { tinh: "Đại Cát Tinh", color: "emerald", desc: "Sao phúc đức an lành, gia đạo hòa thuận, hôn nhân hỷ tín, công việc gặp nhiều may mắn (vượng tháng 10, tháng 12 ÂL).", giaiHan: "Nghênh sao vào ngày 25 Âm lịch hàng tháng, dùng 20 ngọn nến hướng Chính Đông." }
+        };
+
+        const SAO_NAM = ["La Hầu", "Thổ Tú", "Thủy Diệu", "Thái Bạch", "Thái Dương", "Vân Hớn", "Kế Đô", "Thái Âm", "Mộc Đức"];
+        const SAO_NU  = ["Kế Đô", "Vân Hớn", "Mộc Đức", "Thái Âm", "Thổ Tú", "La Hầu", "Thái Dương", "Thái Bạch", "Thủy Diệu"];
+
+        function getSaoChieuMenh(tuoiMu, gender) {
+            let idx = (tuoiMu - 1) % 9;
+            if (idx < 0) idx += 9;
+            const saoName = gender === "nam" ? SAO_NAM[idx] : SAO_NU[idx];
+            return { name: saoName, ...SAO_CHIEU_MENH_INFO[saoName] };
+        }
+
+        // Kiểm tra Tam Tai, Kim Lâu, Hoang Ốc năm 2027 (Đinh Mùi - Chi Mùi = 7)
+        function getHanTuoi2027(birthChiIdx, tuoiMu) {
+            // 1. Tam Tai: Tỵ-Dậu-Sửu gặp Hợi-Tý-Sửu (2027 là Mùi -> KHÔNG phạm)
+            // Thân-Tý-Thìn gặp Dần-Mão-Thìn (KHÔNG phạm)
+            // Dần-Ngọ-Tuất gặp Thân-Dậu-Tuất (KHÔNG phạm)
+            // Hợi (11) - Mão (3) - Mùi (7) gặp Tam Tai vào năm Tỵ, Ngọ, Mùi -> 2027 là năm Mùi (năm thứ 3 của Tam Tai)!
+            const isTamTai = [11, 3, 7].includes(birthChiIdx);
+
+            // 2. Kim Lâu: Tuổi mụ chia 9 dư 1 (Kim Lâu Thân), 3 (Thê), 6 (Tử), 8 (Lục Súc)
+            const klRem = tuoiMu % 9;
+            const klMap = { 1: "Kim Lâu Thân (Hại bản thân)", 3: "Kim Lâu Thê (Hại vợ/chồng)", 6: "Kim Lâu Tử (Hại con cái)", 8: "Kim Lâu Lục Súc (Hại kinh tế/vật nuôi)" };
+            const kimLau = klMap[klRem] || null;
+
+            // 3. Hoang Ốc: 6 cung khởi 10 tuổi Nhất Cát, 20 Nhị Nghi, 30 Tam Địa Sát, 40 Tứ Tấn Tài, 50 Ngũ Thọ Tử, 60 Lục Hoang Ốc
+            const hoangOcNames = ["Nhất Cát (Tốt)", "Nhị Nghi (Tốt)", "Tam Địa Sát (Xấu)", "Tứ Tấn Tài (Tốt)", "Ngũ Thọ Tử (Xấu)", "Lục Hoang Ốc (Xấu)"];
+            const dec = Math.floor(tuoiMu / 10);
+            const unit = tuoiMu % 10;
+            let hoIdx = (dec - 1 + unit) % 6;
+            if (hoIdx < 0) hoIdx = (tuoiMu - 1) % 6;
+            const hoangOcName = hoangOcNames[hoIdx];
+            const isHoangOcBad = [2, 4, 5].includes(hoIdx);
+
+            return { isTamTai, kimLau, hoangOcName, isHoangOcBad };
+        }
+
+        // Tương quan Ngũ Hành giữa Bản mệnh và Năm 2027 (Thiên Hà Thủy - hành Thủy)
+        function evaluateNguHanh2027(userHanh) {
+            // Năm 2027 là Thủy
+            if (userHanh === "Kim") return { status: "Tương Sinh (Bản mệnh sinh năm)", score: 85, desc: "Kim sinh Thủy: Bạn có nhiều ý tưởng, nhiệt huyết cống hiến và tạo ra giá trị mới trong năm 2027, tuy nhiên cần giữ sức khỏe tránh làm việc quá sức." };
+            if (userHanh === "Mộc") return { status: "Đại Cát (Năm sinh Bản mệnh)", score: 95, desc: "Thủy sinh Mộc: Thiên Hà Thủy như cơn mưa rào tưới mát cho cây cối. Năm 2027 mang lại nhiều cơ hội quý nhân phù trợ, phát triển thuận lợi." };
+            if (userHanh === "Thủy") return { status: "Bình Hòa (Tương trợ)", score: 82, desc: "Thủy gặp Thủy: Lưỡng Thủy thành giang, dễ gặp bạn đồng hành, mở rộng mối quan hệ hợp tác làm ăn suôn sẻ." };
+            if (userHanh === "Thổ") return { status: "Tương Khắc Nhẹ (Bản mệnh khắc năm)", score: 72, desc: "Thổ khắc Thủy: Bạn giữ thế chủ động kiểm soát tình hình, vượt qua thử thách để gặt hái thành quả nếu kiên trì." };
+            if (userHanh === "Hỏa") return { status: "Tương Xung (Năm khắc Bản mệnh)", score: 62, desc: "Thủy khắc Hỏa: Năm 2027 có nhiều biến động thử thách đòi hỏi bạn phải linh hoạt, thận trọng trong quyết định tài chính và giữ hòa khí." };
+            return { status: "Bình Hòa", score: 75, desc: "" };
+        }
+
+        // Kiểm tra ngày trong năm 2027 có Hợp hay Xung với tuổi người dùng không
+        function checkDayUserCompatibility(dayInfo, userProfile) {
+            if (!userProfile) return null;
+            const uChi = userProfile.ccBirth.chiIdx;
+            const dChi = dayInfo.ccDay.chiIdx;
+
+            // Lục xung: cách nhau 6 vị trí
+            const isLucXung = (uChi + 6) % 12 === dChi;
+            // Tam hợp: cách nhau 4 hoặc 8 vị trí
+            const isTamHop = (uChi + 4) % 12 === dChi || (uChi + 8) % 12 === dChi;
+            // Lục hợp: tổng chi bằng 1 hoặc 13 (Tý-Sửu=1, Dần-Hợi=13, Mão-Tuất=13, Thìn-Dậu=13, Tỵ-Thân=13, Ngọ-Mùi=13)
+            const isLucHop = ((uChi + dChi) === 1 || (uChi + dChi) === 13);
+
+            if (isLucXung) return { type: "xung", label: "Xung tuổi", reason: `Ngày ${CHI[dChi]} lục xung với tuổi ${CHI[uChi]} của bạn` };
+            if (isTamHop) return { type: "hop", label: "Tam Hợp", reason: `Ngày ${CHI[dChi]} nằm trong bộ Tam Hợp với tuổi ${CHI[uChi]}` };
+            if (isLucHop) return { type: "hop", label: "Lục Hợp", reason: `Ngày ${CHI[dChi]} Lục Hợp quý nhân với tuổi ${CHI[uChi]}` };
+            return null;
+        }
+
+        function calculateFullHoroscope(profile) {
+            const lunarBirth = convertSolar2Lunar(profile.day, profile.month, profile.year, 7);
+            const ccBirth = getCanChiYear(lunarBirth.year);
+            const tuoiMu = 2027 - lunarBirth.year + 1;
+            const cungPhi = getCungPhi(lunarBirth.year, profile.gender);
+            const sao = getSaoChieuMenh(tuoiMu, profile.gender);
+            const han = getHanTuoi2027(ccBirth.chiIdx, tuoiMu);
+            const nguHanhEval = evaluateNguHanh2027(ccBirth.napAm.hanh);
+
+            // Tương quan Địa Chi tuổi với năm Đinh Mùi (Chi Mùi = 7)
+            let chiRelation = "Bình hòa với Địa chi Mùi năm 2027.";
+            if ([11, 3].includes(ccBirth.chiIdx)) chiRelation = "Tam Hợp (Hợi - Mão - Mùi): Dễ gặp quý nhân, thuận lợi liên kết hợp tác, tuy nhiên cần lưu ý hạn Tam Tai năm thứ 3.";
+            else if (ccBirth.chiIdx === 7) chiRelation = "Trực Thái Tuế (Tuổi Mùi gặp năm Mùi): Năm bản mệnh có nhiều thay đổi bước ngoặt, nên cẩn trọng lời ăn tiếng nói và sức khỏe.";
+            else if (ccBirth.chiIdx === 6) chiRelation = "Nhị Hợp (Ngọ - Mùi): Quan hệ hài hòa, tình cảm và công việc có nhiều điểm sáng nâng đỡ.";
+            else if (ccBirth.chiIdx === 1) chiRelation = "Xung Thái Tuế (Sửu - Mùi Tứ Hành Xung): Năm có nhiều dịch chuyển, thay đổi công việc hoặc nơi ở, cần bình tĩnh ứng biến.";
+            else if (ccBirth.chiIdx === 0) chiRelation = "Hại Thái Tuế (Tý - Mùi Tương Hại): Đề phòng hiểu lầm trong giao tiếp, chọn bạn mà chơi.";
+
+            return {
+                ...profile,
+                lunarBirth,
+                ccBirth,
+                tuoiMu,
+                cungPhi,
+                sao,
+                han,
+                nguHanhEval,
+                chiRelation
+            };
+        }
+
+        /**
+         * ============================================================================
+         * 6. RENDER GIAO DIỆN LỊCH 2027 & MODAL CHI TIẾT
+         * ============================================================================
+         */
+        let currentCalendarMode = "month"; // 'month' | 'year'
+
+        function setCalendarMode(mode) {
+            currentCalendarMode = mode;
+            const btnM = document.getElementById("btn-mode-month");
+            const btnY = document.getElementById("btn-mode-year");
+            const navGroup = document.getElementById("month-nav-group");
+            const monthContainer = document.getElementById("month-view-container");
+            const yearContainer = document.getElementById("year-view-container");
+
+            if (mode === "month") {
+                btnM.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-vermilion-700 text-white shadow-sm transition";
+                btnY.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:text-vermilion-800 transition";
+                navGroup.classList.remove("hidden");
+                monthContainer.classList.remove("hidden");
+                yearContainer.classList.add("hidden");
+            } else {
+                btnY.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-vermilion-700 text-white shadow-sm transition";
+                btnM.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:text-vermilion-800 transition";
+                navGroup.classList.add("hidden");
+                monthContainer.classList.add("hidden");
+                yearContainer.classList.remove("hidden");
+            }
+            renderCalendar();
+        }
+
+        function changeMonth(delta) {
+            const sel = document.getElementById("select-month");
+            let val = parseInt(sel.value, 10) + delta;
+            if (val < 1) val = 12;
+            if (val > 12) val = 1;
+            sel.value = val;
+            renderCalendar();
+        }
+
+        function doesDayMatchFilter(dayInfo, filterVal) {
+            if (filterVal === "all") return false;
+            if (filterVal === "hoangdao") return dayInfo.isHoangDao;
+            const score = dayInfo.scores[filterVal] || 0;
+            // Đạt chuẩn tốt >= 75 điểm và không phạm Tam Nương / Nguyệt Kỵ
+            return score >= 75 && !dayInfo.isTamNuong && !dayInfo.isNguyetKy;
+        }
+
+        function renderCalendar() {
+            const filterVal = document.getElementById("filter-purpose").value;
+            const banner = document.getElementById("filter-summary-banner");
+
+            if (filterVal !== "all") {
+                banner.classList.remove("hidden");
+                const filterNames = {
+                    hoangdao: "Ngày Hoàng Đạo",
+                    khaitruong: "Ngày Đại Cát Khai Trương / Kinh Doanh",
+                    xaynha: "Ngày Đại Cát Động Thổ / Xây Nhà",
+                    cuoihoi: "Ngày Đại Cát Cưới Hỏi / Hỷ Sự",
+                    xuathanh: "Ngày Đại Cát Xuất Hành / Đi Xa",
+                    muaxe: "Ngày Đại Cát Mua Xe / Giao Dịch Tài Sản"
+                };
+                document.getElementById("filter-banner-title").textContent = `Đang tô sáng: ${filterNames[filterVal]} trong năm 2027`;
+                document.getElementById("filter-banner-desc").textContent = "Các ô viền xanh ngọc là ngày đạt điểm cát lợi cao (≥ 75/100), tránh ngày Tam Nương, Nguyệt Kỵ.";
+            } else {
+                banner.classList.add("hidden");
+            }
+
+            if (currentCalendarMode === "month") {
+                renderMonthGrid(parseInt(document.getElementById("select-month").value, 10), filterVal);
+            } else {
+                renderYearGrid(filterVal);
+            }
+        }
+
+        function renderMonthGrid(month, filterVal) {
+            const daysInMonth = new Date(2027, month, 0).getDate();
+            const firstWeekday = new Date(2027, month - 1, 1).getDay(); // 0=CN, 1=T2...
+            // Chuyển sang chuẩn Thứ 2 = 0 ... Chủ Nhật = 6
+            const startOffset = (firstWeekday + 6) % 7;
+
+            const firstDayInfo = getDayFullInfo(1, month, 2027);
+            const lastDayInfo = getDayFullInfo(daysInMonth, month, 2027);
+
+            document.getElementById("month-title-display").textContent = `Tháng ${month} Năm 2027`;
+            const subText = firstDayInfo.lunar.month === lastDayInfo.lunar.month
+                ? `Tháng ${firstDayInfo.lunar.month} Âm lịch (${firstDayInfo.ccMonth.text}) — Năm ${lastDayInfo.ccYear.text}`
+                : `Tháng ${firstDayInfo.lunar.month} (${firstDayInfo.ccMonth.text}) sang Tháng ${lastDayInfo.lunar.month} (${lastDayInfo.ccMonth.text}) Âm lịch`;
+            document.getElementById("month-subtitle-display").textContent = subText;
+
+            // Collect holidays in this month
+            const holidaysInMonth = [];
+            const grid = document.getElementById("calendar-days-grid");
+            grid.innerHTML = "";
+
+            // Empty cells before 1st
+            for (let i = 0; i < startOffset; i++) {
+                const empty = document.createElement("div");
+                empty.className = "bg-parchment-50/60 min-h-[88px] sm:min-h-[112px]";
+                grid.appendChild(empty);
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const info = getDayFullInfo(d, month, 2027);
+                const holiday = info.lunarHoliday || info.solarHoliday;
+                if (holiday) {
+                    holidaysInMonth.push({ day: d, name: holiday.name, isMajor: holiday.type === "major" });
+                }
+
+                const isMatchedFilter = doesDayMatchFilter(info, filterVal);
+                const userCompat = checkDayUserCompatibility(info, currentUserProfile);
+                const personalEvents = getPersonalEventsForSolarDate(d, month, 2027);
+                const isSunday = info.weekdayIdx === 0;
+                const isSaturday = info.weekdayIdx === 6;
+
+                let cellBg = "bg-white";
+                let ringClass = "";
+                if (holiday && holiday.type === "major") {
+                    cellBg = "bg-gradient-to-br from-vermilion-50 to-gold-50";
+                }
+                if (isMatchedFilter) {
+                    cellBg = "bg-emerald-50/90";
+                    ringClass = "ring-2 ring-inset ring-emerald-500";
+                } else if (filterVal !== "all") {
+                    cellBg = "bg-white/60 opacity-75";
+                }
+
+                const lunarDayText = info.lunar.day === 1
+                    ? `${info.lunar.day}/${info.lunar.month} ÂL`
+                    : `${info.lunar.day}`;
+
+                const cell = document.createElement("div");
+                cell.className = `calendar-cell ${cellBg} ${ringClass} min-h-[96px] sm:min-h-[122px] p-1.5 sm:p-2 flex flex-col justify-between cursor-pointer relative select-none`;
+                cell.onclick = () => openDayModal(d, month, 2027);
+
+                // Badges for personal events (Birthday, Vaccine, Journal)
+                let personalBadgesHtml = "";
+                if (personalEvents.birthdays.length > 0) {
+                    personalBadgesHtml += `<div class="text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded bg-pink-100 text-pink-900 truncate">${personalEvents.birthdays[0].icon} ${personalEvents.birthdays[0].shortLabel}${personalEvents.birthdays.length > 1 ? ` +${personalEvents.birthdays.length - 1}` : ''}</div>`;
+                }
+                if (personalEvents.vaccines.length > 0) {
+                    personalBadgesHtml += `<div class="text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 truncate">💉 Tiêm: ${personalEvents.vaccines[0].memberName}</div>`;
+                }
+                if (personalEvents.journals.length > 0) {
+                    personalBadgesHtml += `<div class="text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 truncate">📔 ${personalEvents.journals[0].title}</div>`;
+                }
+
+                cell.innerHTML = `
+                    <div class="flex items-start justify-between gap-1">
+                        <span class="text-base sm:text-xl font-bold leading-none ${isSunday || (holiday && holiday.type==='major') ? 'text-vermilion-700' : isSaturday ? 'text-amber-700' : 'text-stone-800'}">
+                            ${d}
+                        </span>
+                        <div class="flex items-center gap-1">
+                            ${userCompat ? `<span class="w-2 h-2 rounded-full ${userCompat.type === 'hop' ? 'bg-emerald-600' : 'bg-rose-600'}" title="${userCompat.reason}"></span>` : ''}
+                            <span class="w-2 h-2 rounded-full ${info.isHoangDao ? 'bg-amber-400 ring-2 ring-amber-200' : 'bg-stone-300'}" title="${info.isHoangDao ? 'Ngày Hoàng Đạo ('+info.saoHoangDao+')' : 'Ngày Hắc Đạo'}"></span>
+                        </div>
+                    </div>
+
+                    <div class="my-1 space-y-0.5 overflow-hidden">
+                        ${holiday ? `<div class="text-[10px] sm:text-[11px] font-bold leading-tight px-1.5 py-0.5 rounded ${holiday.type === 'major' ? 'bg-vermilion-700 text-gold-100' : 'bg-gold-200/80 text-vermilion-900'} truncate">${holiday.name}</div>` : ''}
+                        ${info.isTietKhiStart ? `<div class="text-[9px] sm:text-[10px] font-semibold text-teal-700 bg-teal-50 px-1 rounded inline-block">🌿 ${info.currentTietKhi}</div>` : ''}
+                        ${personalBadgesHtml}
+                        ${isMatchedFilter ? `<div class="text-[10px] font-bold text-emerald-700">★ Tốt (${info.scores[filterVal === 'hoangdao' ? 'chung' : filterVal]}đ)</div>` : ''}
+                    </div>
+
+                    <div class="flex items-end justify-between gap-1 text-[10px] sm:text-xs pt-1 border-t border-stone-100">
+                        <span class="text-stone-500 truncate hidden sm:inline">${info.ccDay.text}</span>
+                        <span class="font-semibold ml-auto ${info.lunar.day === 1 || info.lunar.day === 15 ? 'text-vermilion-700 font-bold' : 'text-stone-600'}">
+                            ${lunarDayText}
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(cell);
+            }
+
+            // Fill remaining cells to complete row
+            const totalCells = startOffset + daysInMonth;
+            const remainder = totalCells % 7;
+            if (remainder !== 0) {
+                for (let i = 0; i < 7 - remainder; i++) {
+                    const empty = document.createElement("div");
+                    empty.className = "bg-parchment-50/60 min-h-[88px] sm:min-h-[112px]";
+                    grid.appendChild(empty);
+                }
+            }
+
+            // Render holiday chips in header
+            const chipsContainer = document.getElementById("month-holidays-chips");
+            chipsContainer.innerHTML = holidaysInMonth.map(h => `
+                <button onclick="openDayModal(${h.day}, ${month}, 2027)" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${h.isMajor ? 'bg-vermilion-700 text-gold-100 hover:bg-vermilion-800' : 'bg-white border border-parchment-300 text-vermilion-900 hover:bg-gold-100'}">
+                    ${h.day}/${month}: ${h.name}
+                </button>
+            `).join("");
+        }
+
+        function renderYearGrid(filterVal) {
+            const container = document.getElementById("year-view-container");
+            container.innerHTML = "";
+
+            for (let m = 1; m <= 12; m++) {
+                const daysInMonth = new Date(2027, m, 0).getDate();
+                const firstWeekday = (new Date(2027, m - 1, 1).getDay() + 6) % 7;
+
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-2xl oriental-border overflow-hidden flex flex-col";
+
+                let cellsHtml = "";
+                for (let i = 0; i < firstWeekday; i++) {
+                    cellsHtml += `<div class="p-1"></div>`;
+                }
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const info = getDayFullInfo(d, m, 2027);
+                    const holiday = info.lunarHoliday || info.solarHoliday;
+                    const isMatched = doesDayMatchFilter(info, filterVal);
+                    const isSunday = info.weekdayIdx === 0;
+
+                    let cls = "text-stone-700 hover:bg-parchment-200";
+                    if (holiday && holiday.type === "major") cls = "bg-vermilion-700 text-gold-100 font-bold";
+                    else if (isMatched) cls = "bg-emerald-500 text-white font-bold";
+                    else if (info.isHoangDao && filterVal === "all") cls = "bg-amber-100/80 text-vermilion-950 font-medium";
+                    else if (isSunday) cls = "text-vermilion-600 font-semibold";
+
+                    cellsHtml += `
+                        <button onclick="openDayModal(${d}, ${m}, 2027)" class="aspect-square rounded-lg flex flex-col items-center justify-center text-xs transition ${cls}" title="${d}/${m}/2027 (${info.lunar.day}/${info.lunar.month} ÂL)${holiday ? ' - ' + holiday.name : ''}">
+                            <span>${d}</span>
+                            <span class="text-[8px] opacity-75 leading-none">${info.lunar.day === 1 ? '1/' + info.lunar.month : info.lunar.day}</span>
+                        </button>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="bg-parchment-100 px-4 py-2.5 border-b border-parchment-300 flex items-center justify-between">
+                        <span class="font-serif font-bold text-vermilion-900">Tháng ${m} / 2027</span>
+                        <button onclick="document.getElementById('select-month').value=${m}; setCalendarMode('month');" class="text-xs font-semibold text-vermilion-700 hover:underline">Phóng to →</button>
+                    </div>
+                    <div class="p-3">
+                        <div class="grid grid-cols-7 text-center text-[10px] font-bold text-stone-400 mb-1">
+                            <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div class="text-rose-500">CN</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1">
+                            ${cellsHtml}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        function renderMajorHolidaysList() {
+            const majorDates = [
+                [1, 1], [30, 1], [5, 2], [6, 2], [7, 2], [8, 2], [20, 2], [8, 3],
+                [16, 4], [30, 4], [1, 5], [17, 6], [27, 8], [2, 9], [24, 9], [24, 11]
+            ];
+            const container = document.getElementById("holidays-list-grid");
+            container.innerHTML = majorDates.map(([d, m]) => {
+                const info = getDayFullInfo(d, m, 2027);
+                const h = info.lunarHoliday || info.solarHoliday;
+                if (!h) return "";
+                return `
+                    <div onclick="openDayModal(${d}, ${m}, 2027)" class="p-3 rounded-xl border border-parchment-300 bg-parchment-50 hover:bg-gold-50 hover:border-gold-400 cursor-pointer transition flex items-start gap-2.5">
+                        <div class="w-11 h-11 rounded-lg bg-vermilion-800 text-gold-200 flex flex-col items-center justify-center shrink-0 font-bold">
+                            <span class="text-sm leading-none">${d}</span>
+                            <span class="text-[10px] opacity-85">Th.${m}</span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs sm:text-sm text-vermilion-950 truncate">${h.name}</div>
+                            <div class="text-[11px] text-stone-600">${info.weekdayName} • ${info.lunar.day}/${info.lunar.month} ÂL</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openDayModal(dd, mm, yy) {
+            const info = getDayFullInfo(dd, mm, yy);
+            const holiday = info.lunarHoliday || info.solarHoliday;
+            const userCompat = checkDayUserCompatibility(info, currentUserProfile);
+            const pEvents = getPersonalEventsForSolarDate(dd, mm, yy, true);
+            const isoDateStr = `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+
+            const badge = document.getElementById("modal-holiday-badge");
+            if (holiday) {
+                badge.textContent = `🏮 ${holiday.name}`;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+
+            document.getElementById("modal-solar-title").textContent = `${info.weekdayName}, Ngày ${String(dd).padStart(2, '0')}/${String(mm).padStart(2, '0')}/${yy}`;
+            document.getElementById("modal-lunar-subtitle").textContent = `Âm lịch: Ngày ${info.lunar.day} tháng ${info.lunar.month}${info.lunar.leap ? ' (Nhuận)' : ''} năm ${info.ccYear.text} (${info.ccYear.napAm.name})`;
+
+            const scoreBar = (label, score) => {
+                let barColor = score >= 75 ? "bg-emerald-600" : score >= 55 ? "bg-amber-500" : "bg-rose-600";
+                let statusText = score >= 75 ? "Đại Cát" : score >= 55 ? "Bình Thường" : "Nên Tránh";
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-medium text-stone-700">${label}</span>
+                            <span class="font-bold ${score >= 75 ? 'text-emerald-700' : score >= 55 ? 'text-amber-700' : 'text-rose-700'}">${score}/100 (${statusText})</span>
+                        </div>
+                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full" style="width: ${score}%"></div>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const hasAnyPersonal = pEvents.birthdays.length > 0 || pEvents.vaccines.length > 0 || pEvents.journals.length > 0;
+
+            document.getElementById("modal-body-content").innerHTML = `
+                <!-- Personal & Family Events on this Day -->
+                <div class="bg-gradient-to-r from-amber-50/90 to-pink-50/70 border border-gold-400/70 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-serif font-bold text-vermilion-900 text-sm flex items-center gap-1.5">
+                            <span>🏡</span> Sự Kiện Gia Đình & Nhật Ký Ngày Này
+                        </h4>
+                        <button onclick="quickAddJournalFromModal('${isoDateStr}')" class="px-2.5 py-1 rounded-lg bg-vermilion-700 hover:bg-vermilion-800 text-gold-100 text-xs font-semibold transition">
+                            + Viết nhật ký / Ghi chú ngày này
+                        </button>
+                    </div>
+
+                    ${hasAnyPersonal ? `
+                        <div class="space-y-1.5 text-xs">
+                            ${pEvents.birthdays.map(b => `
+                                <div class="p-2 rounded-lg bg-white/90 border border-pink-200 text-pink-950 flex items-center justify-between">
+                                    <span>${b.icon} <strong>${b.fullLabel}</strong></span>
+                                    <span class="text-[11px] text-pink-700 font-medium">${b.calNote}</span>
+                                </div>
+                            `).join("")}
+                            ${pEvents.vaccines.map(v => `
+                                <div class="p-2 rounded-lg bg-white/90 border border-sky-200 text-sky-950 flex items-center justify-between">
+                                    <span>💉 Lịch tiêm chủng: <strong>${v.memberName}</strong> — ${v.vaccineName} (${v.dose})</span>
+                                    <span class="text-[11px] font-semibold text-sky-700">${v.location || 'Theo lịch hẹn'}</span>
+                                </div>
+                            `).join("")}
+                            ${pEvents.journals.map(j => `
+                                <div class="p-2 rounded-lg bg-white/90 border border-purple-200 text-purple-950">
+                                    <div class="font-bold">📔 ${j.title} <span class="font-normal text-[11px] text-stone-500">(${j.mood})</span></div>
+                                    ${j.content ? `<p class="text-stone-600 mt-0.5">${j.content}</p>` : ''}
+                                </div>
+                            `).join("")}
+                        </div>
+                    ` : `<p class="text-xs text-stone-500 italic">Chưa có sinh nhật, lịch tiêm hay ghi chú cá nhân nào trong ngày này.</p>`}
+                </div>
+
+                ${holiday ? `
+                    <div class="bg-gradient-to-r from-vermilion-50 to-gold-50 border border-gold-300 rounded-xl p-3.5">
+                        <h4 class="font-serif font-bold text-vermilion-900 text-sm mb-1">📖 Ý nghĩa & Phong tục: ${holiday.name}</h4>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${holiday.desc}</p>
+                    </div>
+                ` : ''}
+
+                ${userCompat ? `
+                    <div class="rounded-xl p-3 border ${userCompat.type === 'hop' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'} flex items-center gap-2.5 text-xs sm:text-sm">
+                        <span class="text-lg">${userCompat.type === 'hop' ? '🤝' : '⚠️'}</span>
+                        <div>
+                            <span class="font-bold">Luận theo tuổi ${currentUserProfile.ccBirth.text} của bạn:</span> ${userCompat.reason}.
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- Bát tự & Ngũ hành ngày -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                    <div class="bg-white p-2.5 rounded-xl border border-parchment-300">
+                        <div class="text-[11px] text-stone-500">Can Chi Ngày</div>
+                        <div class="font-serif font-bold text-vermilion-900 text-sm mt-0.5">${info.ccDay.text}</div>
+                        <div class="text-[10px] text-amber-700">${info.ccDay.napAm.name}</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-parchment-300">
+                        <div class="text-[11px] text-stone-500">Can Chi Tháng / Năm</div>
+                        <div class="font-bold text-stone-800 text-xs mt-0.5">T.${info.ccMonth.text}</div>
+                        <div class="text-[11px] text-stone-600">N.${info.ccYear.text}</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-parchment-300">
+                        <div class="text-[11px] text-stone-500">Đánh giá chung</div>
+                        <div class="font-bold text-sm mt-0.5 ${info.isHoangDao ? 'text-amber-600' : 'text-stone-600'}">
+                            ${info.isHoangDao ? '★ Hoàng Đạo' : '● Hắc Đạo'}
+                        </div>
+                        <div class="text-[10px] text-stone-500">${info.saoHoangDao}</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-parchment-300">
+                        <div class="text-[11px] text-stone-500">Tiết Khí</div>
+                        <div class="font-bold text-teal-800 text-sm mt-0.5">${info.currentTietKhi}</div>
+                        <div class="text-[10px] text-stone-500">${info.isTietKhiStart ? 'Ngày khởi tiết' : 'Đang trong tiết'}</div>
+                    </div>
+                </div>
+
+                <!-- Trực & Nhị thập bát tú -->
+                <div class="bg-white rounded-xl p-3.5 border border-parchment-300 space-y-2 text-xs sm:text-sm">
+                    <div>
+                        <span class="font-bold text-vermilion-900">• Trực ${info.truc.name}:</span>
+                        <span class="text-stone-700">${info.truc.desc}</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-vermilion-900">• Sao ${info.star.name} (${info.star.good ? 'Cát tinh' : 'Hung tinh'}):</span>
+                        <span class="text-stone-700">${info.star.desc}</span>
+                    </div>
+                    ${(info.isTamNuong || info.isNguyetKy) ? `
+                        <div class="text-rose-700 font-medium bg-rose-50 px-2.5 py-1 rounded-lg">
+                            ⚠️ Lưu ý dân gian: Hôm nay rơi vào ngày ${info.isTamNuong ? 'Tam Nương' : ''} ${info.isNguyetKy ? 'Nguyệt Kỵ' : ''}, thường kiêng khởi sự các việc trọng đại.
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Chấm điểm việc nên làm -->
+                <div class="bg-white rounded-xl p-4 border border-parchment-300">
+                    <h4 class="font-serif font-bold text-vermilion-900 text-sm mb-3">📊 Đánh Giá Mức Độ Cát Lợi Theo Công Việc</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        ${scoreBar("🏪 Khai trương, Làm ăn, Ký kết", info.scores.khaitruong)}
+                        ${scoreBar("🏗️ Động thổ, Xây nhà, Sửa chữa", info.scores.xaynha)}
+                        ${scoreBar("💍 Cưới hỏi, Đính hôn, Hỷ sự", info.scores.cuoihoi)}
+                        ${scoreBar("🧭 Xuất hành, Đi xa, Cầu tài", info.scores.xuathanh)}
+                        ${scoreBar("🚗 Mua xe, Giao dịch tài sản", info.scores.muaxe)}
+                        ${scoreBar("✨ Tổng hòa cát khí cả ngày", info.scores.chung)}
+                    </div>
+                </div>
+
+                <!-- Giờ Hoàng Đạo & Hướng Xuất Hành -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200">
+                        <h4 class="font-bold text-amber-900 text-xs uppercase tracking-wider mb-2">⏰ Giờ Hoàng Đạo Trong Ngày</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${info.gioHDList.map(g => `<span class="px-2 py-1 rounded-lg bg-white border border-amber-300 text-xs font-semibold text-amber-950">${g}</span>`).join("")}
+                        </div>
+                    </div>
+                    <div class="bg-sky-50/70 rounded-xl p-3.5 border border-sky-200 text-xs space-y-1.5">
+                        <h4 class="font-bold text-sky-900 uppercase tracking-wider mb-1">🧭 Hướng Xuất Hành Tốt</h4>
+                        <div><span class="font-semibold text-emerald-700">• Hỷ Thần (Cầu tình duyên, hỷ sự):</span> ${info.huong.hy}</div>
+                        <div><span class="font-semibold text-amber-700">• Tài Thần (Cầu tài lộc, làm ăn):</span> ${info.huong.tai}</div>
+                        <div><span class="font-semibold text-rose-700">• Hắc Thần (Hướng xấu nên tránh):</span> ${info.huong.hac}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("day-modal").classList.remove("hidden");
+        }
+
+        function closeDayModal() {
+            document.getElementById("day-modal").classList.add("hidden");
+        }
+
+        /**
+         * ============================================================================
+         * 9. HỆ THỐNG DỮ LIỆU CÁ NHÂN: GIA PHẢ, SINH NHẬT, TIÊM CHỦNG, NHẬT KÝ
+         * ============================================================================
+         */
+        let familyMembers = [];
+        let vaccineRecords = [];
+        let journalEntries = [];
+
+        const DEFAULT_FAMILY_DATA = [
+            { id: "m1", name: "Nguyễn Văn Thành", relation: "Ông Nội", gen: 1, gender: "nam", status: "deceased", bday: 10, bmonth: 4, byear: 1945, calType: "lunar", lday: 18, lmonth: 8, note: "Giỗ Ông Nội hằng năm vào 18/8 Âm lịch" },
+            { id: "m2", name: "Nguyễn Văn Hùng", relation: "Bố", gen: 2, gender: "nam", status: "alive", bday: 20, bmonth: 5, byear: 1966, calType: "solar", lday: 1, lmonth: 4, note: "Thích trà đạo, cây cảnh" },
+            { id: "m3", name: "Lê Thị Mai", relation: "Mẹ", gen: 2, gender: "nu", status: "alive", bday: 12, bmonth: 10, byear: 1969, calType: "lunar", lday: 15, lmonth: 8, note: "Sinh nhật đúng Rằm Trung Thu Âm lịch" },
+            { id: "m4", name: "Nguyễn Minh Tuấn", relation: "Bản thân (Gia chủ)", gen: 3, gender: "nam", status: "alive", bday: 15, bmonth: 6, byear: 1992, calType: "solar", lday: 15, lmonth: 5, note: "Kỹ sư công nghệ" },
+            { id: "m5", name: "Trần Thu Hà", relation: "Vợ", gen: 3, gender: "nu", status: "alive", bday: 24, bmonth: 9, byear: 1994, calType: "solar", lday: 19, lmonth: 8, note: "Kế toán trưởng" },
+            { id: "m6", name: "Nguyễn Minh Khôi", relation: "Con trai lớn", gen: 4, gender: "nam", status: "alive", bday: 18, bmonth: 3, byear: 2021, calType: "solar", lday: 6, lmonth: 2, note: "Học lớp 1 năm 2027" },
+            { id: "m7", name: "Nguyễn Bảo Ngọc", relation: "Con gái út", gen: 4, gender: "nu", status: "alive", bday: 8, bmonth: 11, byear: 2025, calType: "solar", lday: 19, lmonth: 9, note: "Cần theo dõi lịch tiêm chủng nhắc lại" }
+        ];
+
+        const DEFAULT_VACCINE_DATA = [
+            { id: "v1", memberId: "m7", vaccineName: "Vắc-xin 6 trong 1 (Hexaxim)", dose: "Mũi 4 (Nhắc lại)", dateDone: "", dateNext: "2027-03-10", status: "upcoming", location: "VNVC Hoàng Văn Thụ", note: "Tiêm nhắc mũi 4 sau 18 tháng tuổi" },
+            { id: "v2", memberId: "m6", vaccineName: "Sởi - Quai bị - Rubella (MMR II)", dose: "Mũi 2", dateDone: "2026-11-15", dateNext: "2027-05-15", status: "done", location: "Trạm Y tế Phường", note: "Bé khỏe mạnh, không sốt sau tiêm" },
+            { id: "v3", memberId: "m2", vaccineName: "Cúm mùa tứ giá (Vaxigrip Tetra)", dose: "Nhắc hằng năm", dateDone: "", dateNext: "2027-04-20", status: "upcoming", location: "Bệnh viện Đại học Y", note: "Tiêm phòng cúm cho Ông Bà trước mùa mưa" },
+            { id: "v4", memberId: "m5", vaccineName: "Vắc-xin HPV (Gardasil 9)", dose: "Mũi 3", dateDone: "", dateNext: "2027-02-25", status: "upcoming", location: "VNVC", note: "Hoàn thành phác đồ 3 mũi" }
+        ];
+
+        const DEFAULT_JOURNAL_DATA = [
+            { id: "j1", date: "2027-02-06", category: "family", title: "Mùng 1 Tết Đinh Mùi - Sum họp & Chúc Tết", content: "Cả gia đình làm lễ cúng gia tiên sáng Mùng 1, chúc thọ Bố Mẹ và mừng tuổi các con. Khởi đầu năm mới thật ấm áp và bình an.", mood: "😄 Hào hứng, thuận lợi", status: "done" },
+            { id: "j2", date: "2027-02-15", category: "work", title: "Khai xuân & Lập kế hoạch mục tiêu Quý 1/2027", content: "Họp team đầu năm, chốt lộ trình phát triển sản phẩm mới và phân công KPI cho từng thành viên.", mood: "😌 Bình an, tập trung", status: "todo" },
+            { id: "j3", date: "2027-03-20", category: "finance", title: "Tổng kết tiết kiệm & Đầu tư tích sản định kỳ", content: "Trích 20% thu nhập tháng vào quỹ giáo dục cho Khôi và Ngọc.", mood: "😌 Bình an, tập trung", status: "todo" }
+        ];
+
+        function loadAllPersonalStorage() {
+            try {
+                const f = localStorage.getItem("lich2027_family");
+                const v = localStorage.getItem("lich2027_vaccines");
+                const j = localStorage.getItem("lich2027_journals");
+                familyMembers = f ? JSON.parse(f) : [...DEFAULT_FAMILY_DATA];
+                vaccineRecords = v ? JSON.parse(v) : [...DEFAULT_VACCINE_DATA];
+                journalEntries = j ? JSON.parse(j) : [...DEFAULT_JOURNAL_DATA];
+            } catch (e) {
+                familyMembers = [...DEFAULT_FAMILY_DATA];
+                vaccineRecords = [...DEFAULT_VACCINE_DATA];
+                journalEntries = [...DEFAULT_JOURNAL_DATA];
+            }
+        }
+
+        function saveAllPersonalStorage() {
+            localStorage.setItem("lich2027_family", JSON.stringify(familyMembers));
+            localStorage.setItem("lich2027_vaccines", JSON.stringify(vaccineRecords));
+            localStorage.setItem("lich2027_journals", JSON.stringify(journalEntries));
+        }
+
+        // Quy đổi ngày kỷ niệm (Dương lịch hoặc Âm lịch) của thành viên sang ngày Dương lịch trong năm 2027
+        function getMember2027SolarDate(member) {
+            if (member.calType === "solar") {
+                return { dd: member.bday, mm: member.bmonth, yy: 2027 };
+            }
+            // Tìm ngày Dương lịch trong năm 2027 trùng với (lday, lmonth) Âm lịch
+            for (let m = 1; m <= 12; m++) {
+                const daysInM = new Date(2027, m, 0).getDate();
+                for (let d = 1; d <= daysInM; d++) {
+                    const info = getDayFullInfo(d, m, 2027);
+                    if (!info.lunar.leap && info.lunar.day === member.lday && info.lunar.month === member.lmonth) {
+                        return { dd: d, mm: m, yy: 2027 };
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Lấy tất cả sự kiện cá nhân trong 1 ngày Dương lịch cụ thể
+        function getPersonalEventsForSolarDate(dd, mm, yy, ignoreLayerToggle = false) {
+            const showBday = ignoreLayerToggle || document.getElementById("layer-birthday")?.checked;
+            const showVac = ignoreLayerToggle || document.getElementById("layer-vaccine")?.checked;
+            const showJrn = ignoreLayerToggle || document.getElementById("layer-journal")?.checked;
+
+            const birthdays = [];
+            if (showBday && yy === 2027) {
+                familyMembers.forEach(m => {
+                    const evDate = getMember2027SolarDate(m);
+                    if (evDate && evDate.dd === dd && evDate.mm === mm) {
+                        const isDeceased = m.status === "deceased";
+                        const age2027 = 2027 - m.byear;
+                        birthdays.push({
+                            icon: isDeceased ? "🕯️" : "🎂",
+                            shortLabel: isDeceased ? `Giỗ ${m.relation}` : `SN ${m.name.split(" ").pop()}`,
+                            fullLabel: isDeceased ? `Ngày Giỗ: ${m.name} (${m.relation})` : `Sinh nhật: ${m.name} (${m.relation} - tròn ${age2027} tuổi)`,
+                            calNote: m.calType === "lunar" ? `${m.lday}/${m.lmonth} Âm lịch` : `${m.bday}/${m.bmonth} Dương lịch`
+                        });
+                    }
+                });
+            }
+
+            const isoTarget = `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+            const vaccines = [];
+            if (showVac) {
+                vaccineRecords.forEach(v => {
+                    if (v.dateNext === isoTarget) {
+                        const mem = familyMembers.find(m => m.id === v.memberId);
+                        vaccines.push({
+                            ...v,
+                            memberName: mem ? mem.name : "Thành viên"
+                        });
+                    }
+                });
+            }
+
+            const journals = [];
+            if (showJrn) {
+                journalEntries.forEach(j => {
+                    if (j.date === isoTarget) journals.push(j);
+                });
+            }
+
+            return { birthdays, vaccines, journals };
+        }
+
+        function quickAddJournalFromModal(isoDate) {
+            closeDayModal();
+            switchTab("journal");
+            document.getElementById("jrn-date").value = isoDate;
+            document.getElementById("jrn-title").focus();
+            showToast(`Đã chọn ngày ${isoDate} để viết nhật ký!`);
+        }
+
+        /**
+         * ============================================================================
+         * 10. QUẢN LÝ CÂY GIA PHẢ & SINH NHẬT GIA ĐÌNH
+         * ============================================================================
+         */
+        function checkHanhCompatibility(hanhA, hanhB) {
+            const sinh = { "Kim": "Thủy", "Thủy": "Mộc", "Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim" };
+            const khac = { "Kim": "Mộc", "Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim" };
+            if (hanhA === hanhB) return { label: "Bình Hòa", color: "text-sky-700 bg-sky-50 border-sky-200" };
+            if (sinh[hanhA] === hanhB || sinh[hanhB] === hanhA) return { label: "Tương Sinh ✨", color: "text-emerald-700 bg-emerald-50 border-emerald-200" };
+            if (khac[hanhA] === hanhB || khac[hanhB] === hanhA) return { label: "Tương Khắc", color: "text-amber-700 bg-amber-50 border-amber-200" };
+            return { label: "Bình Hòa", color: "text-stone-600 bg-stone-50 border-stone-200" };
+        }
+
+        function renderFamilySection() {
+            // Populate dropdowns that depend on familyMembers
+            const compareSel = document.getElementById("family-compare-base");
+            const prevCompare = compareSel.value;
+            compareSel.innerHTML = familyMembers.map(m => `<option value="${m.id}">${m.name} (${m.relation})</option>`).join("");
+            if (prevCompare && familyMembers.some(m => m.id === prevCompare)) {
+                compareSel.value = prevCompare;
+            } else {
+                const selfMem = familyMembers.find(m => m.gen === 3) || familyMembers[0];
+                if (selfMem) compareSel.value = selfMem.id;
+            }
+
+            const baseMember = familyMembers.find(m => m.id === compareSel.value) || familyMembers[0];
+            const baseCC = baseMember ? getCanChiYear(baseMember.byear) : null;
+
+            // 1. Render Upcoming Birthdays & Anniversaries in 2027
+            const events2027 = familyMembers.map(m => {
+                const d2027 = getMember2027SolarDate(m);
+                const cc = getCanChiYear(m.byear);
+                return { member: m, d2027, cc, sortKey: d2027 ? d2027.mm * 100 + d2027.dd : 9999 };
+            }).sort((a, b) => a.sortKey - b.sortKey);
+
+            document.getElementById("family-events-grid").innerHTML = events2027.map(item => {
+                const { member: m, d2027 } = item;
+                const isDeceased = m.status === "deceased";
+                const dateStr = d2027 ? `${String(d2027.dd).padStart(2, '0')}/${String(d2027.mm).padStart(2, '0')}/2027` : "Chưa rõ";
+                return `
+                    <div onclick="${d2027 ? `openDayModal(${d2027.dd}, ${d2027.mm}, 2027)` : ''}" class="p-3 rounded-xl border ${isDeceased ? 'bg-amber-50/70 border-amber-300' : 'bg-pink-50/50 border-pink-200'} hover:shadow-md cursor-pointer transition flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold ${isDeceased ? 'text-amber-900' : 'text-pink-900'} truncate">
+                                ${isDeceased ? '🕯️ Giỗ:' : '🎂 SN:'} ${m.name}
+                            </div>
+                            <div class="text-[11px] text-stone-600">${m.relation} • ${m.calType === 'lunar' ? `${m.lday}/${m.lmonth} ÂL` : `${m.bday}/${m.bmonth} DL`}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="px-2 py-1 rounded-lg bg-white border border-parchment-300 text-xs font-bold text-vermilion-800 block">${dateStr}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // 2. Render Family Tree by Generations (Đời 1 -> Đời 4)
+            const genTitles = {
+                1: "Đời Thứ Nhất — Ông Bà / Tổ Tiên",
+                2: "Đời Thứ Hai — Bố Mẹ / Cô Chú",
+                3: "Đời Thứ Ba — Bản Thân / Vợ Chồng / Anh Chị Em",
+                4: "Đời Thứ Tư — Con Cái / Cháu"
+            };
+
+            const treeContainer = document.getElementById("family-tree-container");
+            treeContainer.innerHTML = [1, 2, 3, 4].map(genNum => {
+                const membersInGen = familyMembers.filter(m => Number(m.gen) === genNum);
+                if (membersInGen.length === 0) return "";
+
+                return `
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-vermilion-800 text-gold-200 text-xs font-bold">${genTitles[genNum]}</span>
+                            <div class="h-px bg-parchment-300 flex-1"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                            ${membersInGen.map(m => {
+                                const cc = getCanChiYear(m.byear);
+                                const tuoiMu = 2027 - m.byear + 1;
+                                const compat = (baseCC && m.id !== baseMember.id) ? checkHanhCompatibility(baseCC.napAm.hanh, cc.napAm.hanh) : null;
+                                return `
+                                    <div class="rounded-2xl p-4 border ${m.status === 'deceased' ? 'bg-stone-100/90 border-stone-300' : 'bg-parchment-50 border-parchment-300'} flex flex-col justify-between gap-3">
+                                        <div>
+                                            <div class="flex items-start justify-between gap-2">
+                                                <div>
+                                                    <span class="text-[11px] font-bold uppercase tracking-wider text-vermilion-700">${m.relation}</span>
+                                                    <h4 class="font-serif font-bold text-base text-stone-900">${m.name}</h4>
+                                                </div>
+                                                ${compat ? `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${compat.color}">${compat.label}</span>` : `<span class="px-2 py-0.5 rounded-full bg-gold-200 text-vermilion-950 text-[10px] font-bold">Gốc so sánh</span>`}
+                                            </div>
+
+                                            <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs bg-white p-2.5 rounded-xl border border-parchment-200">
+                                                <div><span class="text-stone-500">Năm sinh:</span> <strong>${m.byear} (${cc.text})</strong></div>
+                                                <div><span class="text-stone-500">Tuổi 2027:</span> <strong>${m.status === 'deceased' ? 'Đã khuất' : tuoiMu + ' tuổi mụ'}</strong></div>
+                                                <div class="col-span-2"><span class="text-stone-500">Bản mệnh:</span> <strong class="text-amber-800">${cc.napAm.name} (${cc.napAm.hanh})</strong></div>
+                                            </div>
+                                            ${m.note ? `<p class="text-[11px] text-stone-600 mt-2 italic">📝 ${m.note}</p>` : ''}
+                                        </div>
+
+                                        <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-parchment-200">
+                                            ${m.status === 'alive' ? `
+                                                <button onclick="viewMemberHoroscope('${m.id}')" class="px-2.5 py-1 rounded-lg bg-vermilion-700 hover:bg-vermilion-800 text-gold-100 text-[11px] font-semibold transition">
+                                                    🔮 Tử Vi 2027
+                                                </button>
+                                            ` : `<span class="text-[11px] text-stone-500">🕯️ Giỗ ${m.lday}/${m.lmonth} ÂL</span>`}
+                                            <div class="flex items-center gap-1 ml-auto">
+                                                <button onclick="openMemberModal('${m.id}')" class="px-2 py-1 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 text-stone-700 text-[11px] font-medium">Sửa</button>
+                                                <button onclick="deleteMember('${m.id}')" class="px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[11px] font-medium">Xóa</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Update member dropdowns in Vaccine tab
+            syncFamilyMemberDropdowns();
+        }
+
+        function syncFamilyMemberDropdowns() {
+            const vacMem = document.getElementById("vac-member");
+            const vacFilter = document.getElementById("vac-filter-member");
+            if (!vacMem || !vacFilter) return;
+
+            const optionsHtml = familyMembers.map(m => `<option value="${m.id}">${m.name} (${m.relation} - ${m.byear})</option>`).join("");
+            vacMem.innerHTML = optionsHtml;
+
+            const currentFilter = vacFilter.value;
+            vacFilter.innerHTML = `<option value="all">Tất cả thành viên (${familyMembers.length})</option>` + optionsHtml;
+            if (currentFilter) vacFilter.value = currentFilter;
+        }
+
+        function openMemberModal(memberId = null) {
+            const modal = document.getElementById("member-modal");
+            const form = document.getElementById("member-form");
+            form.reset();
+
+            if (memberId) {
+                const m = familyMembers.find(item => item.id === memberId);
+                if (!m) return;
+                document.getElementById("member-modal-title").textContent = "Chỉnh Sửa Thông Tin Thành Viên";
+                document.getElementById("mem-id").value = m.id;
+                document.getElementById("mem-name").value = m.name;
+                document.getElementById("mem-relation").value = m.relation;
+                document.getElementById("mem-gen").value = m.gen;
+                document.getElementById("mem-gender").value = m.gender;
+                document.getElementById("mem-status").value = m.status;
+                document.getElementById("mem-bday").value = m.bday;
+                document.getElementById("mem-bmonth").value = m.bmonth;
+                document.getElementById("mem-byear").value = m.byear;
+                document.getElementById("mem-cal-type").value = m.calType;
+                document.getElementById("mem-lday").value = m.lday || 15;
+                document.getElementById("mem-lmonth").value = m.lmonth || 7;
+                document.getElementById("mem-note").value = m.note || "";
+            } else {
+                document.getElementById("member-modal-title").textContent = "Thêm Thành Viên Vào Gia Phả";
+                document.getElementById("mem-id").value = "";
+            }
+            modal.classList.remove("hidden");
+        }
+
+        function closeMemberModal() {
+            document.getElementById("member-modal").classList.add("hidden");
+        }
+
+        function toggleMemDeathFields() {
+            const status = document.getElementById("mem-status").value;
+            if (status === "deceased") {
+                document.getElementById("mem-cal-type").value = "lunar";
+            }
+        }
+
+        function handleMemberSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById("mem-id").value;
+            const memberObj = {
+                id: id || ("m_" + Date.now()),
+                name: document.getElementById("mem-name").value.trim(),
+                relation: document.getElementById("mem-relation").value.trim(),
+                gen: parseInt(document.getElementById("mem-gen").value, 10),
+                gender: document.getElementById("mem-gender").value,
+                status: document.getElementById("mem-status").value,
+                bday: parseInt(document.getElementById("mem-bday").value, 10),
+                bmonth: parseInt(document.getElementById("mem-bmonth").value, 10),
+                byear: parseInt(document.getElementById("mem-byear").value, 10),
+                calType: document.getElementById("mem-cal-type").value,
+                lday: parseInt(document.getElementById("mem-lday").value, 10) || 1,
+                lmonth: parseInt(document.getElementById("mem-lmonth").value, 10) || 1,
+                note: document.getElementById("mem-note").value.trim()
+            };
+
+            if (id) {
+                const idx = familyMembers.findIndex(m => m.id === id);
+                if (idx !== -1) familyMembers[idx] = memberObj;
+                showToast(`Đã cập nhật thông tin ${memberObj.name}!`);
+            } else {
+                familyMembers.push(memberObj);
+                showToast(`Đã thêm ${memberObj.name} vào Gia Phả!`);
+            }
+
+            saveAllPersonalStorage();
+            closeMemberModal();
+            renderFamilySection();
+            renderCalendar();
+        }
+
+        function deleteMember(id) {
+            familyMembers = familyMembers.filter(m => m.id !== id);
+            saveAllPersonalStorage();
+            renderFamilySection();
+            renderCalendar();
+            showToast("Đã xóa thành viên khỏi danh sách.");
+        }
+
+        function viewMemberHoroscope(memberId) {
+            const m = familyMembers.find(item => item.id === memberId);
+            if (!m) return;
+            document.getElementById("input-name").value = m.name;
+            document.getElementById("input-day").value = m.bday;
+            document.getElementById("input-month").value = m.bmonth;
+            document.getElementById("input-year").value = m.byear;
+            document.getElementById("input-gender").value = m.gender;
+
+            const profileInput = {
+                name: m.name,
+                day: m.bday,
+                month: m.bmonth,
+                year: m.byear,
+                gender: m.gender,
+                hour: parseInt(document.getElementById("input-hour").value, 10) || 8,
+                birthplace: document.getElementById("input-birthplace").value
+            };
+
+            currentUserProfile = calculateFullHoroscope(profileInput);
+            localStorage.setItem("lich2027_user_profile", JSON.stringify(profileInput));
+            renderTuViResult(currentUserProfile);
+            updateActiveProfileUI();
+            renderCalendar();
+            switchTab("tuvi");
+            showToast(`Đang xem Tử Vi 2027 cho ${m.name}!`);
+        }
+
+        /**
+         * ============================================================================
+         * 11. QUẢN LÝ SỔ TIÊM CHỦNG GIA ĐÌNH
+         * ============================================================================
+         */
+        function applyVaccinePreset() {
+            const val = document.getElementById("vac-preset").value;
+            if (!val) return;
+            const [name, dose] = val.split("|");
+            document.getElementById("vac-name").value = name;
+            document.getElementById("vac-dose").value = dose;
+        }
+
+        function handleVaccineSubmit(e) {
+            e.preventDefault();
+            const newRecord = {
+                id: "v_" + Date.now(),
+                memberId: document.getElementById("vac-member").value,
+                vaccineName: document.getElementById("vac-name").value.trim(),
+                dose: document.getElementById("vac-dose").value.trim() || "Mũi 1",
+                dateDone: document.getElementById("vac-date-done").value,
+                dateNext: document.getElementById("vac-date-next").value,
+                status: document.getElementById("vac-status").value,
+                location: document.getElementById("vac-location").value.trim(),
+                note: document.getElementById("vac-note").value.trim()
+            };
+
+            vaccineRecords.unshift(newRecord);
+            saveAllPersonalStorage();
+            document.getElementById("vaccine-form").reset();
+            renderVaccineList();
+            renderCalendar();
+            showToast("Đã lưu mũi tiêm & đồng bộ lên Lịch 2027!");
+        }
+
+        function toggleVaccineStatus(id) {
+            const rec = vaccineRecords.find(v => v.id === id);
+            if (!rec) return;
+            rec.status = rec.status === "done" ? "upcoming" : "done";
+            if (rec.status === "done" && !rec.dateDone) {
+                rec.dateDone = rec.dateNext || "2027-02-06";
+            }
+            saveAllPersonalStorage();
+            renderVaccineList();
+            renderCalendar();
+            showToast("Đã cập nhật trạng thái tiêm chủng!");
+        }
+
+        function deleteVaccineRecord(id) {
+            vaccineRecords = vaccineRecords.filter(v => v.id !== id);
+            saveAllPersonalStorage();
+            renderVaccineList();
+            renderCalendar();
+            showToast("Đã xóa bản ghi tiêm chủng.");
+        }
+
+        function renderVaccineList() {
+            const filterMem = document.getElementById("vac-filter-member").value;
+            const filterStatus = document.getElementById("vac-filter-status").value;
+
+            const filtered = vaccineRecords.filter(v => {
+                if (filterMem !== "all" && v.memberId !== filterMem) return false;
+                if (filterStatus !== "all" && v.status !== filterStatus) return false;
+                return true;
+            });
+
+            const doneCount = vaccineRecords.filter(v => v.status === "done").length;
+            const upCount = vaccineRecords.filter(v => v.status === "upcoming").length;
+            document.getElementById("vac-stats-badges").innerHTML = `
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">✅ Đã tiêm: ${doneCount}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">⏳ Sắp hẹn: ${upCount}</span>
+            `;
+
+            const container = document.getElementById("vaccine-list-container");
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-8 oriental-border text-center text-sm text-stone-500">Chưa có lịch sử tiêm chủng nào phù hợp bộ lọc.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(v => {
+                const mem = familyMembers.find(m => m.id === v.memberId);
+                const statusBadge = v.status === "done"
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✅ Đã tiêm</span>`
+                    : v.status === "overdue"
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">⚠️ Quá hạn</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">⏳ Sắp đến hẹn</span>`;
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 oriental-border flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-vermilion-50 text-vermilion-900 border border-vermilion-200 text-xs font-bold">
+                                    👤 ${mem ? `${mem.name} (${mem.relation})` : 'Thành viên'}
+                                </span>
+                                ${statusBadge}
+                            </div>
+                            <h4 class="font-serif font-bold text-base text-stone-900">${v.vaccineName} — <span class="text-vermilion-700">${v.dose}</span></h4>
+                            <div class="text-xs text-stone-600 flex flex-wrap gap-x-4 gap-y-1">
+                                ${v.dateDone ? `<span>🗓️ Ngày đã tiêm: <strong>${v.dateDone}</strong></span>` : ''}
+                                ${v.dateNext ? `<span>🔔 Ngày hẹn tiêm: <strong class="text-sky-800">${v.dateNext}</strong></span>` : ''}
+                                ${v.location ? `<span>🏥 Cơ sở: ${v.location}</span>` : ''}
+                            </div>
+                            ${v.note ? `<p class="text-xs text-stone-500 italic">Ghi chú: ${v.note}</p>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-2 ml-auto">
+                            <button onclick="toggleVaccineStatus('${v.id}')" class="px-3 py-1.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-xs font-semibold text-stone-800">
+                                ${v.status === 'done' ? 'Đánh dấu chưa tiêm' : '✓ Xác nhận đã tiêm'}
+                            </button>
+                            <button onclick="deleteVaccineRecord('${v.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Xóa</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /**
+         * ============================================================================
+         * 12. QUẢN LÝ NHẬT KÝ CÔNG VIỆC & SỰ KIỆN CÁ NHÂN
+         * ============================================================================
+         */
+        const JRN_CAT_META = {
+            work: { label: "💼 Công việc", cls: "bg-indigo-100 text-indigo-800" },
+            family: { label: "🏡 Gia đình", cls: "bg-pink-100 text-pink-800" },
+            finance: { label: "💰 Tài chính", cls: "bg-amber-100 text-amber-800" },
+            health: { label: "🌿 Sức khỏe", cls: "bg-emerald-100 text-emerald-800" },
+            personal: { label: "✨ Cá nhân", cls: "bg-purple-100 text-purple-800" }
+        };
+
+        function handleJournalSubmit(e) {
+            e.preventDefault();
+            const entry = {
+                id: "j_" + Date.now(),
+                date: document.getElementById("jrn-date").value,
+                category: document.getElementById("jrn-category").value,
+                title: document.getElementById("jrn-title").value.trim(),
+                content: document.getElementById("jrn-content").value.trim(),
+                mood: document.getElementById("jrn-mood").value,
+                status: document.getElementById("jrn-done").value
+            };
+
+            journalEntries.unshift(entry);
+            saveAllPersonalStorage();
+            document.getElementById("jrn-title").value = "";
+            document.getElementById("jrn-content").value = "";
+            renderJournalList();
+            renderCalendar();
+            showToast("Đã lưu trang nhật ký & đánh dấu lên Lịch!");
+        }
+
+        function toggleJournalDone(id) {
+            const item = journalEntries.find(j => j.id === id);
+            if (!item) return;
+            item.status = item.status === "done" ? "todo" : "done";
+            saveAllPersonalStorage();
+            renderJournalList();
+        }
+
+        function deleteJournalEntry(id) {
+            journalEntries = journalEntries.filter(j => j.id !== id);
+            saveAllPersonalStorage();
+            renderJournalList();
+            renderCalendar();
+            showToast("Đã xóa mục nhật ký.");
+        }
+
+        function renderJournalList() {
+            const q = (document.getElementById("jrn-search")?.value || "").toLowerCase().trim();
+            const catFilter = document.getElementById("jrn-filter-cat")?.value || "all";
+
+            const filtered = journalEntries
+                .filter(j => {
+                    if (catFilter !== "all" && j.category !== catFilter) return false;
+                    if (q && !j.title.toLowerCase().includes(q) && !j.content.toLowerCase().includes(q)) return false;
+                    return true;
+                })
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            document.getElementById("jrn-count-badge").textContent = `Tổng số: ${filtered.length} ghi chép`;
+
+            const container = document.getElementById("journal-list-container");
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-8 oriental-border text-center text-sm text-stone-500">Chưa có trang nhật ký nào phù hợp. Hãy bắt đầu ghi lại hành trình năm 2027 của bạn!</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(j => {
+                const cat = JRN_CAT_META[j.category] || JRN_CAT_META.personal;
+                const [yy, mm, dd] = j.date.split("-").map(Number);
+                const dayInfo = (yy && mm && dd) ? getDayFullInfo(dd, mm, yy) : null;
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 oriental-border space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-vermilion-800 text-gold-200 text-xs font-bold">
+                                    📅 ${j.date} ${dayInfo ? `(${dayInfo.lunar.day}/${dayInfo.lunar.month} ÂL)` : ''}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${cat.cls}">${cat.label}</span>
+                                <span class="text-xs text-stone-500">${j.mood}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="toggleJournalDone('${j.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${j.status === 'done' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-800'}">
+                                    ${j.status === 'done' ? '✅ Hoàn thành' : '📌 Kế hoạch'}
+                                </button>
+                                <button onclick="deleteJournalEntry('${j.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Xóa</button>
+                            </div>
+                        </div>
+                        <h4 class="font-serif font-bold text-base text-stone-900 ${j.status === 'done' ? 'line-through decoration-stone-400 text-stone-600' : ''}">${j.title}</h4>
+                        ${j.content ? `<p class="text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line">${j.content}</p>` : ''}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /**
+         * ============================================================================
+         * 13. SAO LƯU & KHÔI PHỤC JSON
+         * ============================================================================
+         */
+        function exportAllDataJSON() {
+            const backup = {
+                version: "2027.1",
+                exportedAt: new Date().toISOString(),
+                userProfile: currentUserProfile,
+                familyMembers,
+                vaccineRecords,
+                journalEntries
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `LichVanNien_GiaPha_2027_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Đã tải xuống tệp sao lưu JSON!");
+        }
+
+        function importAllDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.familyMembers)) familyMembers = data.familyMembers;
+                    if (Array.isArray(data.vaccineRecords)) vaccineRecords = data.vaccineRecords;
+                    if (Array.isArray(data.journalEntries)) journalEntries = data.journalEntries;
+                    saveAllPersonalStorage();
+                    renderFamilySection();
+                    renderVaccineList();
+                    renderJournalList();
+                    renderCalendar();
+                    showToast("Khôi phục dữ liệu từ file JSON thành công!");
+                } catch (err) {
+                    showToast("File JSON không hợp lệ, vui lòng kiểm tra lại!");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetDemoData() {
+            familyMembers = [...DEFAULT_FAMILY_DATA];
+            vaccineRecords = [...DEFAULT_VACCINE_DATA];
+            journalEntries = [...DEFAULT_JOURNAL_DATA];
+            saveAllPersonalStorage();
+            renderFamilySection();
+            renderVaccineList();
+            renderJournalList();
+            renderCalendar();
+            showToast("Đã nạp lại bộ dữ liệu mẫu ban đầu!");
+        }
+
+        /**
+         * ============================================================================
+         * 14. NAVIGATION & KHỞI TẠO ỨNG DỤNG
+         * ============================================================================
+         */
+        function switchTab(tabName) {
+            ["calendar", "tuvi", "family", "vaccine", "journal", "tools"].forEach(t => {
+                const el = document.getElementById(`view-${t}`);
+                if (el) el.classList.add("hidden");
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) btn.className = "nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-parchment-100 hover:bg-vermilion-800/70 shrink-0";
+            });
+            document.getElementById(`view-${tabName}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-gold-500 text-vermilion-950 shadow shrink-0";
+        }
+
+        function clearSavedProfile() {
+            localStorage.removeItem("lich2027_user_profile");
+            currentUserProfile = null;
+            document.getElementById("active-profile-bar").classList.add("hidden");
+            document.getElementById("tuvi-placeholder").classList.remove("hidden");
+            document.getElementById("tuvi-result-container").classList.add("hidden");
+            document.getElementById("btn-profile-cta").textContent = "Xem Tuổi & Tử Vi";
+            renderCalendar();
+            showToast("Đã xóa thông tin hồ sơ.");
+        }
+
+        function updateActiveProfileUI() {
+            if (!currentUserProfile) return;
+            const bar = document.getElementById("active-profile-bar");
+            bar.classList.remove("hidden");
+            document.getElementById("bar-user-name").textContent = currentUserProfile.name;
+            document.getElementById("bar-user-summary").textContent = `• Tuổi ${currentUserProfile.ccBirth.text} (${currentUserProfile.tuoiMu} tuổi mụ) • Mệnh ${currentUserProfile.ccBirth.napAm.name} (${currentUserProfile.ccBirth.napAm.hanh})`;
+            document.getElementById("btn-profile-cta").textContent = `Tuổi ${currentUserProfile.ccBirth.text}`;
+            document.getElementById("xongdat-host-year").value = currentUserProfile.year;
+            renderXongDat();
+        }
+
+        function renderTuViResult(p) {
+            document.getElementById("tuvi-placeholder").classList.add("hidden");
+            const container = document.getElementById("tuvi-result-container");
+            container.classList.remove("hidden");
+
+            const saoBadgeColor = p.sao.color === "emerald" ? "bg-emerald-100 text-emerald-800 border-emerald-300" :
+                                  p.sao.color === "rose" ? "bg-rose-100 text-rose-800 border-rose-300" : "bg-amber-100 text-amber-800 border-amber-300";
+
+            container.innerHTML = `
+                <!-- Header Card -->
+                <div class="red-gradient rounded-2xl p-5 text-parchment-50 border border-gold-500/60 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Lá Số Tử Vi Năm Đinh Mùi 2027</span>
+                            <h3 class="font-serif text-2xl font-bold text-white mt-0.5">${p.name} (${p.gender === 'nam' ? 'Nam mạng' : 'Nữ mạng'})</h3>
+                            <p class="text-xs sm:text-sm text-red-100 mt-1">
+                                Dương lịch: ${String(p.day).padStart(2,'0')}/${String(p.month).padStart(2,'0')}/${p.year} • Âm lịch: ${p.lunarBirth.day}/${p.lunarBirth.month}/${p.ccBirth.text} • Nơi sinh: ${p.birthplace}
+                            </p>
+                        </div>
+                        <div class="bg-vermilion-950/70 px-4 py-2.5 rounded-xl border border-gold-400/40 text-center">
+                            <div class="text-xs text-gold-300">Tuổi Âm Lịch 2027</div>
+                            <div class="font-serif text-2xl font-bold text-white">${p.tuoiMu} Tuổi</div>
+                            <div class="text-[11px] text-red-200">Cầm tinh con ${p.ccBirth.conGiap}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bản Mệnh & Cung Phi Bát Trạch -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 oriental-border space-y-2.5">
+                        <h4 class="font-serif font-bold text-vermilion-900 text-base flex items-center gap-2"><span>🔥</span> Bản Mệnh & Ngũ Hành 2027</h4>
+                        <div class="p-3 rounded-xl bg-parchment-100 border border-parchment-300">
+                            <div class="text-xs text-stone-500">Nạp âm bản mệnh:</div>
+                            <div class="font-bold text-vermilion-900 text-base">${p.ccBirth.napAm.name} (Hành ${p.ccBirth.napAm.hanh})</div>
+                        </div>
+                        <div class="text-xs sm:text-sm space-y-1.5 text-stone-700">
+                            <div><span class="font-semibold text-vermilion-800">• Tương quan năm Đinh Mùi (Thủy):</span> ${p.nguHanhEval.status}</div>
+                            <p class="text-xs text-stone-600 leading-relaxed">${p.nguHanhEval.desc}</p>
+                            <div><span class="font-semibold text-vermilion-800">• Địa chi tuổi ${CHI[p.ccBirth.chiIdx]}:</span> ${p.chiRelation}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 oriental-border space-y-2.5">
+                        <h4 class="font-serif font-bold text-vermilion-900 text-base flex items-center gap-2"><span>🧭</span> Cung Phi Bát Trạch & Hướng Nhà</h4>
+                        <div class="p-3 rounded-xl bg-parchment-100 border border-parchment-300 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-stone-500">Cung Phi:</div>
+                                <div class="font-bold text-vermilion-900 text-base">Cung ${p.cungPhi.name} (Hành ${p.cungPhi.hanh})</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-gold-200 text-vermilion-950 text-xs font-bold">${p.cungPhi.nhom}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                            <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200"><span class="font-bold text-emerald-800">Sinh Khí (Tài lộc):</span> ${p.cungPhi.sinhKhi}</div>
+                            <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200"><span class="font-bold text-emerald-800">Thiên Y (Sức khỏe):</span> ${p.cungPhi.thienY}</div>
+                            <div class="p-2 rounded-lg bg-sky-50 border border-sky-200"><span class="font-bold text-sky-800">Diên Niên (Hòa thuận):</span> ${p.cungPhi.dienNien}</div>
+                            <div class="p-2 rounded-lg bg-sky-50 border border-sky-200"><span class="font-bold text-sky-800">Phục Vị (Bình yên):</span> ${p.cungPhi.phucVi}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sao Chiếu Mệnh & Hạn Tuổi 2027 -->
+                <div class="bg-white rounded-2xl p-5 oriental-border space-y-4">
+                    <h4 class="font-serif font-bold text-vermilion-900 text-base flex items-center gap-2"><span>⭐</span> Sao Chiếu Mệnh & Hạn Đại Sự Năm 2027</h4>
+                    
+                    <div class="p-4 rounded-xl border ${saoBadgeColor} space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-serif font-bold text-base">Sao ${p.sao.name} chiếu mệnh</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-xs font-bold">${p.sao.tinh}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed">${p.sao.desc}</p>
+                        <p class="text-xs pt-1 font-medium">🕯️ Cách nghênh / giải hạn: ${p.sao.giaiHan}</p>
+                    </div>
+
+                    <!-- 3 Hạn lớn: Tam Tai, Kim Lâu, Hoang Ốc -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl border ${p.han.isTamTai ? 'bg-rose-50 border-rose-300' : 'bg-emerald-50 border-emerald-300'}">
+                            <div class="font-bold text-sm mb-1 ${p.han.isTamTai ? 'text-rose-800' : 'text-emerald-800'}">
+                                ${p.han.isTamTai ? '⚠️ Phạm Tam Tai' : '✅ Không Phạm Tam Tai'}
+                            </div>
+                            <p class="text-stone-600">${p.han.isTamTai ? 'Tuổi Hợi-Mão-Mùi gặp năm Mùi là năm cuối Tam Tai, nên thận trọng khi khởi sự lớn.' : 'Năm 2027 bạn thoát khỏi hạn Tam Tai, thuận lợi mưu cầu công việc.'}</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border ${p.han.kimLau ? 'bg-rose-50 border-rose-300' : 'bg-emerald-50 border-emerald-300'}">
+                            <div class="font-bold text-sm mb-1 ${p.han.kimLau ? 'text-rose-800' : 'text-emerald-800'}">
+                                ${p.han.kimLau ? '⚠️ Phạm Kim Lâu' : '✅ Không Phạm Kim Lâu'}
+                            </div>
+                            <p class="text-stone-600">${p.han.kimLau ? `Phạm ${p.han.kimLau}. Nếu xây nhà/cưới hỏi nên mượn tuổi hoặc chọn ngày đại cát.` : 'Tuổi đẹp không phạm Kim Lâu, thuận lợi cho cưới hỏi và dựng cửa.'}</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border ${p.han.isHoangOcBad ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50 border-emerald-300'}">
+                            <div class="font-bold text-sm mb-1 ${p.han.isHoangOcBad ? 'text-amber-800' : 'text-emerald-800'}">
+                                ${p.han.isHoangOcBad ? '⚠️ ' : '✅ '}${p.han.hoangOcName}
+                            </div>
+                            <p class="text-stone-600">${p.han.isHoangOcBad ? 'Cung Hoang Ốc bất lợi cho động thổ xây mới, nếu làm nhà nên mượn tuổi hợp.' : 'Rơi vào cung tốt của Hoang Ốc, cát lợi cho việc xây dựng, tu tạo nhà cửa.'}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Luận giải 4 phương diện năm 2027 -->
+                <div class="bg-white rounded-2xl p-5 oriental-border">
+                    <h4 class="font-serif font-bold text-vermilion-900 text-base mb-3 flex items-center gap-2"><span>🔮</span> Tổng Quan 4 Phương Diện Cuộc Sống Năm Đinh Mùi 2027</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+                            <div class="font-bold text-vermilion-800 mb-1">💼 Công Danh & Sự Nghiệp</div>
+                            <p class="text-stone-700 leading-relaxed">Năm Thiên Hà Thủy mang lại luồng sinh khí mới. Nếu biết tận dụng các ngày Hoàng Đạo và hợp tuổi để ký kết, mở rộng hợp tác, sự nghiệp của tuổi ${p.ccBirth.text} sẽ có bước tiến vững chắc.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+                            <div class="font-bold text-amber-800 mb-1">💰 Tài Lộc & Kinh Doanh</div>
+                            <p class="text-stone-700 leading-relaxed">${p.sao.name === 'Thái Bạch' ? 'Do gặp sao Thái Bạch nên cần quản lý chặt dòng tiền, tránh đầu tư dàn trải rủi ro cao.' : 'Tài vận có cơ hội gia tăng từ nghề chính lẫn nguồn thu phụ, đặc biệt vượng vào nửa cuối năm.'}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+                            <div class="font-bold text-rose-800 mb-1">❤️ Tình Cảm & Gia Đạo</div>
+                            <p class="text-stone-700 leading-relaxed">Đề cao sự lắng nghe và chia sẻ trong gia đình. Người độc thân dễ gặp nhân duyên tốt qua giới thiệu của bạn bè, người thân vào mùa xuân và mùa thu.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+                            <div class="font-bold text-emerald-800 mb-1">🌿 Sức Khỏe & Bình An</div>
+                            <p class="text-stone-700 leading-relaxed">Chú ý cân bằng giữa công việc và nghỉ ngơi, lưu tâm hệ tiêu hóa và giấc ngủ vào các thời điểm giao mùa.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * 8. TIỆN ÍCH: ĐỔI NGÀY, XÔNG ĐẤT 2027, GIEO QUẺ KINH DỊCH
+         * ============================================================================
+         */
+        function convertSolarToLunarUI() {
+            const val = document.getElementById("conv-solar-date").value;
+            if (!val) return;
+            const [yy, mm, dd] = val.split("-").map(Number);
+            const info = getDayFullInfo(dd, mm, yy);
+            const h = info.lunarHoliday || info.solarHoliday;
+
+            document.getElementById("conv-result-box").innerHTML = `
+                <div class="font-bold text-vermilion-900 text-base">${info.weekdayName}, ${String(dd).padStart(2,'0')}/${String(mm).padStart(2,'0')}/${yy}</div>
+                <div class="text-stone-800 font-semibold">🌙 Âm lịch: Ngày ${info.lunar.day}/${info.lunar.month}${info.lunar.leap ? ' (Nhuận)' : ''} năm ${info.ccYear.text}</div>
+                <div class="text-xs text-stone-600">• Ngày ${info.ccDay.text} (${info.ccDay.napAm.name}) • Tháng ${info.ccMonth.text}</div>
+                <div class="text-xs text-stone-600">• Tiết khí: <span class="font-semibold text-teal-800">${info.currentTietKhi}</span> • ${info.isHoangDao ? '<span class="text-amber-700 font-bold">Ngày Hoàng Đạo</span>' : 'Ngày Hắc Đạo'}</div>
+                ${h ? `<div class="mt-1 inline-block px-2 py-0.5 rounded bg-vermilion-700 text-gold-100 text-xs font-bold">🏮 ${h.name}</div>` : ''}
+            `;
+        }
+
+        function jumpToConvertedDate() {
+            const val = document.getElementById("conv-solar-date").value;
+            if (!val) return;
+            const [yy, mm, dd] = val.split("-").map(Number);
+            if (yy !== 2027) {
+                showToast("Lịch lưới hiển thị năm 2027. Bạn có thể xem ngay kết quả quy đổi ở khung trên!");
+                return;
+            }
+            switchTab("calendar");
+            document.getElementById("select-month").value = mm;
+            setCalendarMode("month");
+            openDayModal(dd, mm, 2027);
+        }
+
+        function renderXongDat() {
+            const hostYear = parseInt(document.getElementById("xongdat-host-year").value, 10);
+            const hostCC = getCanChiYear(hostYear);
+
+            // Năm 2027 là Đinh Mùi (Chi Mùi = 7, Mệnh Thủy). Mùng 1 Tết 06/02/2027 là ngày Quý Mão (Chi Mão = 3).
+            // Tìm các tuổi ứng viên từ 1965 -> 2008 hợp với năm Mùi (Hợi=11, Mão=3, Ngọ=6) và hợp/sinh với gia chủ
+            const candidates = [];
+            for (let y = 1968; y <= 2007; y++) {
+                if (y === hostYear) continue;
+                const candCC = getCanChiYear(y);
+                let score = 50;
+                let reasons = [];
+
+                // Hợp năm Đinh Mùi (Chi Mùi = 7)
+                if ([11, 3].includes(candCC.chiIdx)) { score += 22; reasons.push("Tam Hợp năm Mùi"); }
+                else if (candCC.chiIdx === 6) { score += 20; reasons.push("Nhị Hợp năm Mùi"); }
+
+                // Tránh Tứ hành xung với Mùi (Sửu=1, Thìn=4, Tuất=10)
+                if ([1, 4, 10].includes(candCC.chiIdx)) score -= 25;
+
+                // Hợp với gia chủ
+                if ((candCC.chiIdx + 4) % 12 === hostCC.chiIdx || (candCC.chiIdx + 8) % 12 === hostCC.chiIdx) {
+                    score += 18; reasons.push(`Tam Hợp gia chủ ${hostCC.text}`);
+                } else if ((candCC.chiIdx + hostCC.chiIdx) === 1 || (candCC.chiIdx + hostCC.chiIdx) === 13) {
+                    score += 16; reasons.push(`Lục Hợp gia chủ ${hostCC.text}`);
+                }
+                if ((candCC.chiIdx + 6) % 12 === hostCC.chiIdx) score -= 30; // Lục xung gia chủ
+
+                if (score >= 72) {
+                    candidates.push({ year: y, cc: candCC, score: Math.min(98, score), reasons: reasons.join(", ") || "Ngũ hành tương sinh" });
+                }
+            }
+
+            candidates.sort((a, b) => b.score - a.score);
+            const top5 = candidates.slice(0, 5);
+
+            document.getElementById("xongdat-results").innerHTML = top5.map((c, idx) => `
+                <div class="p-2.5 rounded-xl border border-parchment-300 bg-parchment-50 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-xs sm:text-sm text-vermilion-900">
+                            #${idx + 1}. Tuổi ${c.cc.text} (${c.year})
+                        </div>
+                        <div class="text-[11px] text-stone-600">${c.cc.napAm.name} • ${c.reasons}</div>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs shrink-0">${c.score}đ</span>
+                </div>
+            `).join("");
+        }
+
+        const HEXAGRAMS_2027 = [
+            { num: 1, name: "Thuần Càn", rating: "Đại Cát", lines: [1,1,1,1,1,1], msg: "Rồng bay trên trời, khí thế hanh thông mạnh mẽ. Năm 2027 rất thuận lợi để khởi xướng dự án lớn, khẳng định vị thế và bản lĩnh tiên phong." },
+            { num: 11, name: "Địa Thiên Thái", rating: "Đại Cát", lines: [1,1,1,0,0,0], msg: "Trời đất giao hòa, vạn vật sinh sôi. Gia đạo êm ấm, công việc hanh thông, tiểu nhân lùi xa, quý nhân nâng đỡ." },
+            { num: 14, name: "Hỏa Thiên Đại Hữu", rating: "Đại Cát", lines: [1,1,1,1,0,1], msg: "Mặt trời chiếu sáng giữa trời cao, tài lộc dồi dào, kinh doanh đắc lợi, danh tiếng vang xa." },
+            { num: 55, name: "Lôi Hỏa Phong", rating: "Thượng Cát", lines: [1,0,1,1,0,0], msg: "Sấm chớp rạng rỡ, thời vận đạt độ sung mãn. Nên nắm bắt thời cơ hành động dứt khoát và giữ tâm khiêm nhường." },
+            { num: 42, name: "Phong Lôi Ích", rating: "Thượng Cát", lines: [1,0,0,0,1,1], msg: "Gió sấm tương trợ, thêm lợi ích cho bản thân và cộng đồng. Thuận lợi cho việc di chuyển, mở rộng thị trường và học hỏi kỹ năng mới." },
+            { num: 63, name: "Thủy Hỏa Ký Tế", rating: "Trung Cát", lines: [1,0,1,0,1,0], msg: "Mọi việc đã vào guồng ổn định, thành công bước đầu đã hiện hữu. Cần giữ sự cẩn trọng để duy trì thành quả bền vững." },
+            { num: 15, name: "Địa Sơn Khiêm", rating: "Thượng Cát", lines: [0,0,1,0,0,0], msg: "Núi ẩn trong lòng đất: Lấy sự khiêm tốn, nhẫn nại làm gốc sẽ vượt qua mọi trở ngại và được mọi người kính trọng." },
+            { num: 35, name: "Hỏa Địa Tấn", rating: "Đại Cát", lines: [0,0,0,1,0,1], msg: "Mặt trời mọc trên mặt đất, công danh thăng tiến từng bước vững chắc, được cấp trên và đối tác tin cậy." }
+        ];
+
+        function castIChing() {
+            const visual = document.getElementById("iching-visual");
+            const btn = document.getElementById("btn-cast-iching");
+            btn.disabled = true;
+            btn.textContent = "Đang lắc ống xăm...";
+            visual.classList.add("shaking");
+
+            setTimeout(() => {
+                visual.classList.remove("shaking");
+                const q = HEXAGRAMS_2027[Math.floor(Math.random() * HEXAGRAMS_2027.length)];
+                visual.textContent = "📜";
+                document.getElementById("iching-title").textContent = `Quẻ Số ${q.num}: ${q.name} (${q.rating})`;
+                document.getElementById("iching-desc").textContent = q.msg;
+
+                const linesBox = document.getElementById("iching-lines");
+                linesBox.classList.remove("hidden");
+                linesBox.innerHTML = [...q.lines].reverse().map(bit => bit === 1
+                    ? `<div class="h-1.5 bg-gold-400 rounded-full w-full"></div>`
+                    : `<div class="flex justify-between gap-2"><div class="h-1.5 bg-gold-400 rounded-full w-1/2"></div><div class="h-1.5 bg-gold-400 rounded-full w-1/2"></div></div>`
+                ).join("");
+
+                btn.disabled = false;
+                btn.textContent = "🔄 Gieo Quẻ Lần Nữa";
+            }, 900);
+        }
+
+        /**
+         * ============================================================================
+         * 9. NAVIGATION & KHỞI TẠO ỨNG DỤNG
+         * ============================================================================
+         */
+        function switchTab(tabName) {
+            ["calendar", "tuvi", "tools"].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add("hidden");
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = "nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-parchment-100 hover:bg-vermilion-800/70";
+            });
+            document.getElementById(`view-${tabName}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-gold-500 text-vermilion-950 shadow";
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toast-box");
+            document.getElementById("toast-msg").textContent = msg;
+            box.classList.remove("hidden");
+            setTimeout(() => box.classList.add("hidden"), 3200);
+        }
+
+        function populateSelectOptions() {
+            const daySel = document.getElementById("input-day");
+            const monthSel = document.getElementById("input-month");
+            const yearSel = document.getElementById("input-year");
+            const hostYearSel = document.getElementById("xongdat-host-year");
+
+            for (let d = 1; d <= 31; d++) daySel.add(new Option(`Ngày ${d}`, d, d === 15, d === 15));
+            for (let m = 1; m <= 12; m++) monthSel.add(new Option(`Tháng ${m}`, m, m === 6, m === 6));
+            for (let y = 2025; y >= 1945; y--) {
+                const cc = getCanChiYear(y);
+                yearSel.add(new Option(`${y} (${cc.text})`, y, y === 1992, y === 1992));
+                hostYearSel.add(new Option(`Gia chủ ${y} (${cc.text})`, y, y === 1990, y === 1990));
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            populateSelectOptions();
+            loadAllPersonalStorage();
+
+            // Load saved profile if exists
+            try {
+                const saved = localStorage.getItem("lich2027_user_profile");
+                if (saved) {
+                    const p = JSON.parse(saved);
+                    document.getElementById("input-name").value = p.name === "Quý Gia Chủ" ? "" : p.name;
+                    document.getElementById("input-day").value = p.day;
+                    document.getElementById("input-month").value = p.month;
+                    document.getElementById("input-year").value = p.year;
+                    document.getElementById("input-gender").value = p.gender;
+                    document.getElementById("input-hour").value = p.hour;
+                    document.getElementById("input-birthplace").value = p.birthplace;
+
+                    currentUserProfile = calculateFullHoroscope(p);
+                    renderTuViResult(currentUserProfile);
+                    updateActiveProfileUI();
+                }
+            } catch (e) { /* Ignore storage errors */ }
+
+            renderFamilySection();
+            renderVaccineList();
+            renderJournalList();
+            renderCalendar();
+            renderMajorHolidaysList();
+            convertSolarToLunarUI();
+            renderXongDat();
+        });
+    </script>
+</body>
+</html>
