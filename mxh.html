@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media & Social Intelligence - Trường Tiểu học Tràng An</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+body { font-family: 'Inter', sans-serif; }
+.card-hover:hover { transform: translateY(-2px); transition: all 0.2s ease; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+<!-- Top Navigation Bar -->
+<nav class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white sticky top-0 z-50 shadow-lg border-b border-blue-800/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row justify-between items-center gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl shadow-inner">
+<i class="fa-solid fa-satellite-dish"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-lg sm:text-xl font-extrabold tracking-tight">TRÀNG AN SOCIAL LISTENING</h1>
+<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Live Monitor</span>
+</div>
+<p class="text-xs text-slate-300">Trường Tiểu học Tràng An • 29 Nhà Chung, Hoàn Kiếm, Hà Nội</p>
+</div>
+</div>
+
+<div class="flex flex-wrap items-center gap-2.5">
+<button onclick="exportToCSV()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+<i class="fa-solid fa-file-excel text-emerald-400"></i> Xuất Excel (CSV)
+</button>
+<button onclick="togglePanel('keywordsPanel')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+<i class="fa-solid fa-tags text-sky-400"></i> Bộ từ khóa
+</button>
+<button onclick="togglePanel('configPanel')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+<i class="fa-solid fa-key text-amber-400"></i> Kết nối API
+</button>
+<button id="scanBtn" onclick="startListening()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2 rounded-lg text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center gap-2 transition cursor-pointer">
+<i class="fa-solid fa-radar"></i> QUÉT DỮ LIỆU MỚI
+</button>
+</div>
+</div>
+</nav>
+
+<!-- Panel Cấu hình API -->
+<div id="configPanel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+<div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200">
+<div class="flex justify-between items-center mb-3">
+<h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-plug text-blue-600"></i> Cấu hình CSDL Google Sheets & Serper API</h3>
+<button onclick="togglePanel('configPanel')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Google Apps Script Web App URL</label>
+<input id="gasUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Serper.dev API Key (Dùng hết 2.500 credit thì đổi key mới tại đây)</label>
+<input id="serperKey" type="password" placeholder="Nhập API Key từ serper.dev" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+</div>
+</div>
+<div class="mt-4 flex justify-end gap-2">
+<button onclick="saveConfig()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-2.5 rounded-lg shadow transition">Lưu & Đồng bộ ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Panel Quản lý Từ khóa Quét -->
+<div id="keywordsPanel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+<div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-filter text-sky-600"></i> Cấu hình Truy vấn Quét Sâu (Mỗi dòng tốn 1 credit/lần bấm)</h3>
+<button onclick="togglePanel('keywordsPanel')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<p class="text-xs text-slate-500 mb-3">Hệ thống tự động gắn bộ lọc thời gian sau lần quét cuối cùng cho toàn bộ các truy vấn bên dưới:</p>
+<textarea id="customQueries" rows="6" class="w-full border border-slate-300 rounded-xl p-3 text-xs font-mono bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+<div class="mt-3 flex justify-between items-center">
+<button onclick="resetDefaultQueries()" class="text-xs text-slate-500 hover:text-blue-600 underline">Khôi phục mặc định (8 kênh)</button>
+<button onclick="saveQueries()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Lưu danh sách từ khóa</button>
+</div>
+</div>
+</div>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+<!-- Status Progress Bar -->
+<div id="statusAlert" class="hidden p-4 rounded-2xl bg-blue-900 text-white shadow-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<i id="statusIcon" class="fa-solid fa-circle-notch fa-spin text-amber-400 text-xl"></i>
+<div>
+<div id="statusText" class="text-sm font-semibold">Đang khởi tạo...</div>
+<div id="statusSubText" class="text-xs text-blue-200">Vui lòng không đóng trình duyệt trong lúc thu thập dữ liệu</div>
+</div>
+</div>
+<span id="scanProgressBadge" class="bg-blue-800 px-3 py-1 rounded-full text-xs font-mono font-bold">0%</span>
+</div>
+
+<!-- KPI Cards Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mốc quét cuối</span>
+<span class="p-2 bg-blue-50 text-blue-600 rounded-lg text-xs"><i class="fa-regular fa-clock"></i></span>
+</div>
+<div id="lastScanDisplay" class="text-sm font-extrabold text-slate-800 mt-2">Đang tải...</div>
+<div id="timeFilterBadge" class="text-[11px] text-blue-600 font-medium mt-1">Chế độ: Incremental Sync</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tổng đề cập (Mentions)</span>
+<span class="p-2 bg-slate-100 text-slate-700 rounded-lg text-xs"><i class="fa-solid fa-layer-group"></i></span>
+</div>
+<div id="totalCount" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+<div class="text-[11px] text-slate-500 mt-1">Toàn bộ nguồn lưu trên Sheet</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mạng xã hội</span>
+<span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg text-xs"><i class="fa-solid fa-share-nodes"></i></span>
+</div>
+<div class="flex items-baseline gap-2 mt-1.5">
+<span id="socialCount" class="text-2xl font-extrabold text-indigo-600">0</span>
+<span id="socialPercent" class="text-xs font-semibold text-indigo-400">(0%)</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1">FB, TikTok, YouTube, Threads</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Báo chí & Web</span>
+<span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-xs"><i class="fa-regular fa-newspaper"></i></span>
+</div>
+<div class="flex items-baseline gap-2 mt-1.5">
+<span id="newsCount" class="text-2xl font-extrabold text-emerald-600">0</span>
+<span id="newsPercent" class="text-xs font-semibold text-emerald-500">(0%)</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1">Báo điện tử, Cổng TTĐT</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-red-200/80 card-hover bg-gradient-to-br from-white to-red-50/40">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-red-500 uppercase tracking-wider">Tin cần lưu ý</span>
+<span class="p-2 bg-red-100 text-red-600 rounded-lg text-xs"><i class="fa-solid fa-triangle-exclamation"></i></span>
+</div>
+<div class="flex items-baseline gap-2 mt-1.5">
+<span id="alertCount" class="text-2xl font-extrabold text-red-600">0</span>
+<span class="text-[11px] font-semibold text-red-400">bài viết</span>
+</div>
+<div class="text-[11px] text-red-500/80 mt-1">Chứa từ khóa nhạy cảm</div>
+</div>
+</div>
+
+<!-- Charts Analytics Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Trend Chart (6 cols) -->
+<div class="lg:col-span-6 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h2 class="text-sm font-bold text-slate-800">Xu hướng thảo luận theo đợt quét / ngày</h2>
+<p class="text-xs text-slate-400">So sánh lượng tin Báo chí và Mạng xã hội</p>
+</div>
+<span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md font-medium">Timeline</span>
+</div>
+<div class="h-60">
+<canvas id="trendChart"></canvas>
+</div>
+</div>
+
+<!-- Source Distribution (3 cols) -->
+<div class="lg:col-span-3 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-4">
+<h2 class="text-sm font-bold text-slate-800">Phân bổ kênh nguồn</h2>
+<p class="text-xs text-slate-400">Tỷ trọng từng nền tảng</p>
+</div>
+<div class="h-60 flex items-center justify-center">
+<canvas id="sourceChart"></canvas>
+</div>
+</div>
+
+<!-- Sentiment Distribution (3 cols) -->
+<div class="lg:col-span-3 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-4">
+<h2 class="text-sm font-bold text-slate-800">Sắc thái dư luận</h2>
+<p class="text-xs text-slate-400">Đánh giá tự động theo ngữ cảnh</p>
+</div>
+<div class="h-60">
+<canvas id="sentimentChart"></canvas>
+</div>
+</div>
+</div>
+
+<!-- Filter & Search Toolbar -->
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col lg:flex-row gap-3 justify-between items-center">
+<div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+<button onclick="setFilter('ALL', this)" class="filter-btn active-filter bg-slate-900 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Tất cả</button>
+<button onclick="setFilter('SOCIAL', this)" class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition"><i class="fa-solid fa-hashtag mr-1"></i>Mạng xã hội</button>
+<button onclick="setFilter('NEWS', this)" class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition"><i class="fa-regular fa-newspaper mr-1"></i>Báo chí</button>
+<button onclick="setFilter('POSITIVE', this)" class="filter-btn bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition"><i class="fa-solid fa-thumbs-up mr-1"></i>Tích cực</button>
+<button onclick="setFilter('NEGATIVE', this)" class="filter-btn bg-red-50 text-red-700 hover:bg-red-100 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Cần lưu ý</button>
+</div>
+
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
+<select id="platformFilter" onchange="renderFeed()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-medium bg-white text-slate-700 outline-none">
+<option value="ALL">Mọi nền tảng cụ thể</option>
+<option value="Facebook">Facebook</option>
+<option value="TikTok">TikTok</option>
+<option value="YouTube">YouTube</option>
+<option value="Threads">Threads / Instagram</option>
+<option value="PRESS">Chỉ báo chí & Web</option>
+</select>
+
+<div class="relative w-full sm:w-64">
+<i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+<input id="searchLocal" onkeyup="renderFeed()" type="text" placeholder="Tìm tiêu đề, nội dung, tên báo..." class="w-full border border-slate-300 rounded-xl pl-8 pr-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none">
+</div>
+</div>
+</div>
+
+<!-- Feed List Header -->
+<div class="flex justify-between items-center px-1">
+<h3 class="text-sm font-bold text-slate-700">Danh sách tin bài thu thập được (<span id="filteredCount">0</span>)</h3>
+<span class="text-xs text-slate-400">Dữ liệu đồng bộ trực tiếp từ Google Sheets</span>
+</div>
+
+<!-- Results Feed -->
+<div id="resultsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Cards rendered here -->
+</div>
+
+</main>
+
+<script>
+let allRecords = [];
+let lastScanISO = null;
+let currentCategoryFilter = 'ALL';
+let charts = {};
+
+// Bộ 8 truy vấn quét sâu toàn diện báo chí & MXH Việt Nam
+const DEFAULT_QUERIES = [
+`"Trường Tiểu học Tràng An" "Hoàn Kiếm"`,
+`"Tiểu học Tràng An" "29 Nhà Chung"`,
+`site:facebook.com "Tiểu học Tràng An" "Hoàn Kiếm"`,
+`site:facebook.com "Trường Tiểu học Tràng An" Hà Nội`,
+`site:tiktok.com "Tiểu học Tràng An"`,
+`site:youtube.com "Tiểu học Tràng An" Hoàn Kiếm`,
+`site:threads.net OR site:instagram.com "Tiểu học Tràng An"`,
+`site:vnexpress.net OR site:dantri.com.vn OR site:hanoimoi.vn OR site:giaoducthoidai.vn OR site:kinhtedothi.vn "Tiểu học Tràng An"`
+];
+
+const negativeKeywords = ['phốt', 'bức xúc', 'lạm thu', 'ngộ độc', 'bạo lực', 'đánh', 'khiếu nại', 'tố cáo', 'sai phạm', 'kỷ luật', 'ép buộc', 'tẩy chay', 'kém', 'ồn ào', 'tranh cãi', 'tắc đường'];
+const positiveKeywords = ['thành tích', 'giải nhất', 'huy chương', 'tuyên dương', 'xuất sắc', 'sáng tạo', 'vinh danh', 'tự hào', 'khen thưởng', 'hiện đại', 'tiêu biểu', 'chất lượng cao', 'hạnh phúc'];
+const socialPlatforms = ['Facebook', 'TikTok', 'YouTube', 'Threads', 'Instagram'];
+
+window.onload = () => {
+document.getElementById('gasUrl').value = localStorage.getItem('gasUrl') || '';
+document.getElementById('serperKey').value = localStorage.getItem('serperKey') || '';
+
+const savedQueries = localStorage.getItem('customQueries');
+document.getElementById('customQueries').value = savedQueries ? JSON.parse(savedQueries).join('\n') : DEFAULT_QUERIES.join('\n');
+
+if (!localStorage.getItem('gasUrl') || !localStorage.getItem('serperKey')) {
+document.getElementById('configPanel').classList.remove('hidden');
+} else {
+loadFromSheet();
+}
+};
+
+function togglePanel(id) {
+document.getElementById(id).classList.toggle('hidden');
+}
+
+function saveConfig() {
+localStorage.setItem('gasUrl', document.getElementById('gasUrl').value.trim());
+localStorage.setItem('serperKey', document.getElementById('serperKey').value.trim());
+document.getElementById('configPanel').classList.add('hidden');
+loadFromSheet();
+}
+
+function saveQueries() {
+const lines = document.getElementById('customQueries').value.split('\n').map(l => l.trim()).filter(Boolean);
+localStorage.setItem('customQueries', JSON.stringify(lines));
+document.getElementById('keywordsPanel').classList.add('hidden');
+alert(`Đã lưu ${lines.length} truy vấn quét!`);
+}
+
+function resetDefaultQueries() {
+document.getElementById('customQueries').value = DEFAULT_QUERIES.join('\n');
+localStorage.setItem('customQueries', JSON.stringify(DEFAULT_QUERIES));
+}
+
+function updateStatus(text, subText = "", progress = null, isDone = false) {
+const box = document.getElementById('statusAlert');
+box.classList.remove('hidden');
+document.getElementById('statusText').innerText = text;
+document.getElementById('statusSubText').innerText = subText;
+if (progress !== null) document.getElementById('scanProgressBadge').innerText = `${progress}%`;
+
+const icon = document.getElementById('statusIcon');
+if (isDone) {
+icon.className = "fa-solid fa-circle-check text-emerald-400 text-xl";
+setTimeout(() => box.classList.add('hidden'), 6000);
+} else {
+icon.className = "fa-solid fa-circle-notch fa-spin text-amber-400 text-xl";
+}
+}
+
+async function loadFromSheet() {
+const gasUrl = localStorage.getItem('gasUrl');
+if (!gasUrl) return;
+
+updateStatus("Đang đồng bộ cơ sở dữ liệu từ Google Sheets...", "Đọc dữ liệu lịch sử & mốc thời gian quét gần nhất", 50);
+try {
+const res = await fetch(`${gasUrl}?action=get`);
+const data = await res.json();
+allRecords = data.records || [];
+lastScanISO = data.lastScan;
+
+document.getElementById('lastScanDisplay').innerText = lastScanISO
+? new Date(lastScanISO).toLocaleString('vi-VN')
+: "Chưa quét lần nào";
+
+const tbs = getTimeFilterParam();
+const tbsLabel = { "qdr:d": "24 giờ qua", "qdr:w": "7 ngày qua", "qdr:m": "30 ngày qua", "qdr:y": "1 năm qua" };
+document.getElementById('timeFilterBadge').innerText = `Lần tới sẽ quét: ${tbsLabel[tbs]}`;
+
+updateKPIs();
+renderCharts();
+renderFeed();
+updateStatus("Đồng bộ hoàn tất!", `Đã tải ${allRecords.length} bản ghi từ Google Sheets`, 100, true);
+} catch (err) {
+updateStatus("Lỗi kết nối Google Sheets!", "Vui lòng kiểm tra lại Web App URL hoặc quyền truy cập Anyone", 0, true);
+}
+}
+
+function getTimeFilterParam() {
+if (!lastScanISO) return "qdr:m";
+const diffHours = (new Date() - new Date(lastScanISO)) / (1000 * 60 * 60);
+if (diffHours <= 24) return "qdr:d";
+if (diffHours <= 168) return "qdr:w";
+if (diffHours <= 720) return "qdr:m";
+return "qdr:y";
+}
+
+async function startListening() {
+const gasUrl = localStorage.getItem('gasUrl');
+const serperKey = localStorage.getItem('serperKey');
+if (!gasUrl || !serperKey) {
+alert("Vui lòng cấu hình Google Apps Script URL và Serper API Key trước!");
+togglePanel('configPanel');
+return;
+}
+
+const btn = document.getElementById('scanBtn');
+btn.disabled = true;
+btn.classList.add('opacity-50');
+
+const queries = document.getElementById('customQueries').value.split('\n').map(l => l.trim()).filter(Boolean);
+const tbs = getTimeFilterParam();
+let collectedItems = [];
+
+try {
+for (let i = 0; i < queries.length; i++) {
+const pct = Math.round(((i + 1) / queries.length) * 85);
+updateStatus(`Đang quét kênh ${i + 1}/${queries.length}...`, `Truy vấn: ${queries[i]}`, pct);
+
+const response = await fetch("https://google.serper.dev/search", {
+method: "POST",
+headers: {
+"X-API-KEY": serperKey,
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+q: queries[i],
+gl: "vn",
+hl: "vi",
+num: 30, // Lấy tối đa 30 kết quả mỗi kênh để không sót tin
+tbs: tbs
+})
+});
+
+const result = await response.json();
+if (result.organic) {
+result.organic.forEach(item => {
+collectedItems.push({
+title: item.title,
+link: item.link,
+snippet: item.snippet || "",
+date: item.date || "Mới cập nhật",
+source: detectSource(item.link),
+sentiment: analyzeSentiment(`${item.title} ${item.snippet || ""}`)
+});
+});
+}
+}
+
+const uniqueItems = Array.from(new Map(collectedItems.map(item => [item.link, item])).values());
+updateStatus(`Đang lưu ${uniqueItems.length} kết quả vào Google Sheets...`, "Hệ thống tự động loại bỏ bài trùng lặp & cập nhật mốc thời gian mới", 95);
+
+const saveRes = await fetch(gasUrl, {
+method: "POST",
+body: JSON.stringify({ items: uniqueItems })
+});
+const saveData = await saveRes.json();
+
+await loadFromSheet();
+updateStatus(`Quét hoàn tất! Thêm mới ${saveData.added} tin bài.`, `Tổng cộng quét được ${uniqueItems.length} tin trong khung thời gian lọc.`, 100, true);
+
+} catch (error) {
+console.error(error);
+updateStatus("Lỗi trong quá trình quét!", "Kiểm tra lại hạn mức credit trên Serper.dev hoặc kết nối mạng.", 0, true);
+} finally {
+btn.disabled = false;
+btn.classList.remove('opacity-50');
+}
+}
+
+function detectSource(url) {
+const u = url.toLowerCase();
+if (u.includes('facebook.com')) return 'Facebook';
+if (u.includes('tiktok.com')) return 'TikTok';
+if (u.includes('youtube.com')) return 'YouTube';
+if (u.includes('threads.net')) return 'Threads';
+if (u.includes('instagram.com')) return 'Instagram';
+try {
+return new URL(url).hostname.replace('www.', '');
+} catch {
+return 'Báo chí / Web';
+}
+}
+
+function analyzeSentiment(text) {
+const lower = text.toLowerCase();
+if (negativeKeywords.some(k => lower.includes(k))) return 'Cần lưu ý';
+if (positiveKeywords.some(k => lower.includes(k))) return 'Tích cực';
+return 'Trung tính';
+}
+
+function updateKPIs() {
+const total = allRecords.length;
+const social = allRecords.filter(r => socialPlatforms.includes(r.source)).length;
+const news = total - social;
+const alerts = allRecords.filter(r => r.sentiment === 'Cần lưu ý').length;
+
+document.getElementById('totalCount').innerText = total;
+document.getElementById('socialCount').innerText = social;
+document.getElementById('newsCount').innerText = news;
+document.getElementById('alertCount').innerText = alerts;
+
+document.getElementById('socialPercent').innerText = total ? `(${Math.round((social / total) * 100)}%)` : '(0%)';
+document.getElementById('newsPercent').innerText = total ? `(${Math.round((news / total) * 100)}%)` : '(0%)';
+}
+
+function renderCharts() {
+// 1. Trend Chart (Nhóm theo ngày quét)
+const dateGroups = {};
+[...allRecords].reverse().forEach(r => {
+const day = (r.scannedAt || '').split(' ')[0] || 'Khác';
+if (!dateGroups[day]) dateGroups[day] = { social: 0, news: 0 };
+if (socialPlatforms.includes(r.source)) dateGroups[day].social++;
+else dateGroups[day].news++;
+});
+
+const labels = Object.keys(dateGroups).slice(-10);
+const socialSeries = labels.map(d => dateGroups[d].social);
+const newsSeries = labels.map(d => dateGroups[d].news);
+
+if (charts.trend) charts.trend.destroy();
+charts.trend = new Chart(document.getElementById('trendChart'), {
+type: 'line',
+data: {
+labels: labels.length ? labels : ['Chưa có dữ liệu'],
+datasets: [
+{
+label: 'Báo chí & Web',
+data: newsSeries,
+borderColor: '#10b981',
+backgroundColor: 'rgba(16, 185, 129, 0.12)',
+fill: true,
+tension: 0.35
+},
+{
+label: 'Mạng xã hội',
+data: socialSeries,
+borderColor: '#6366f1',
+backgroundColor: 'rgba(99, 102, 241, 0.12)',
+fill: true,
+tension: 0.35
+}
+]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+}
+});
+
+// 2. Source Doughnut Chart
+const sourceCounts = { Facebook: 0, TikTok: 0, YouTube: 0, 'Threads/IG': 0, 'Báo chí & Web': 0 };
+allRecords.forEach(r => {
+if (r.source === 'Facebook') sourceCounts.Facebook++;
+else if (r.source === 'TikTok') sourceCounts.TikTok++;
+else if (r.source === 'YouTube') sourceCounts.YouTube++;
+else if (r.source === 'Threads' || r.source === 'Instagram') sourceCounts['Threads/IG']++;
+else sourceCounts['Báo chí & Web']++;
+});
+
+if (charts.source) charts.source.destroy();
+charts.source = new Chart(document.getElementById('sourceChart'), {
+type: 'doughnut',
+data: {
+labels: Object.keys(sourceCounts),
+datasets: [{
+data: Object.values(sourceCounts),
+backgroundColor: ['#2563eb', '#0f172a', '#ef4444', '#8b5cf6', '#10b981'],
+borderWidth: 2
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+cutout: '62%',
+plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+}
+});
+
+// 3. Sentiment Bar Chart
+const sentCounts = { 'Tích cực': 0, 'Trung tính': 0, 'Cần lưu ý': 0 };
+allRecords.forEach(r => {
+if (sentCounts[r.sentiment] !== undefined) sentCounts[r.sentiment]++;
+else sentCounts['Trung tính']++;
+});
+
+if (charts.sentiment) charts.sentiment.destroy();
+charts.sentiment = new Chart(document.getElementById('sentimentChart'), {
+type: 'bar',
+data: {
+labels: ['Tích cực', 'Trung tính', 'Cần lưu ý'],
+datasets: [{
+label: 'Số bài viết',
+data: Object.values(sentCounts),
+backgroundColor: ['#10b981', '#94a3b8', '#ef4444'],
+borderRadius: 6
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: { legend: { display: false } },
+scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+}
+});
+}
+
+function setFilter(type, btnEl) {
+currentCategoryFilter = type;
+document.querySelectorAll('.filter-btn').forEach(b => {
+b.classList.remove('bg-slate-900', 'text-white');
+b.classList.add('bg-slate-100', 'text-slate-600');
+});
+btnEl.classList.remove('bg-slate-100', 'text-slate-600');
+btnEl.classList.add('bg-slate-900', 'text-white');
+renderFeed();
+}
+
+function renderFeed() {
+const container = document.getElementById('resultsContainer');
+const keyword = document.getElementById('searchLocal').value.toLowerCase();
+const platform = document.getElementById('platformFilter').value;
+
+const filtered = allRecords.filter(item => {
+const isSocial = socialPlatforms.includes(item.source);
+if (currentCategoryFilter === 'SOCIAL' && !isSocial) return false;
+if (currentCategoryFilter === 'NEWS' && isSocial) return false;
+if (currentCategoryFilter === 'POSITIVE' && item.sentiment !== 'Tích cực') return false;
+if (currentCategoryFilter === 'NEGATIVE' && item.sentiment !== 'Cần lưu ý') return false;
+
+if (platform !== 'ALL') {
+if (platform === 'PRESS' && isSocial) return false;
+if (platform === 'Threads' && !['Threads', 'Instagram'].includes(item.source)) return false;
+if (!['PRESS', 'Threads'].includes(platform) && item.source !== platform) return false;
+}
+
+if (keyword && !`${item.title} ${item.snippet} ${item.source}`.toLowerCase().includes(keyword)) return false;
+return true;
+});
+
+document.getElementById('filteredCount').innerText = filtered.length;
+
+if (filtered.length === 0) {
+container.innerHTML = `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-slate-400 border border-slate-200">Không tìm thấy bài viết nào khớp với bộ lọc hiện tại.</div>`;
+return;
+}
+
+container.innerHTML = filtered.map(item => {
+let sentimentBadge = `<span class="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full text-[11px] font-medium">Trung tính</span>`;
+let borderHighlight = 'border-slate-200/90';
+if (item.sentiment === 'Cần lưu ý') {
+sentimentBadge = `<span class="bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full text-[11px] font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i>Cần lưu ý</span>`;
+borderHighlight = 'border-red-300 bg-red-50/10';
+} else if (item.sentiment === 'Tích cực') {
+sentimentBadge = `<span class="bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"><i class="fa-solid fa-check mr-1"></i>Tích cực</span>`;
+}
+
+const isSocial = socialPlatforms.includes(item.source);
+const sourceIcon = {
+'Facebook': '<i class="fa-brands fa-facebook text-blue-600"></i>',
+'TikTok': '<i class="fa-brands fa-tiktok text-slate-900"></i>',
+'YouTube': '<i class="fa-brands fa-youtube text-red-600"></i>',
+'Threads': '<i class="fa-brands fa-threads text-slate-800"></i>',
+'Instagram': '<i class="fa-brands fa-instagram text-pink-600"></i>'
+}[item.source] || '<i class="fa-regular fa-newspaper text-emerald-600"></i>';
+
+return `
+<div class="bg-white p-4 rounded-2xl shadow-sm border ${borderHighlight} hover:border-blue-400 transition flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+${sourceIcon} ${item.source}
+</span>
+${sentimentBadge}
+</div>
+<a href="${item.link}" target="_blank" class="text-sm font-bold text-slate-900 hover:text-blue-700 leading-snug line-clamp-2 mb-1.5 block">
+${item.title}
+</a>
+<p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${item.snippet}</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+<span><i class="fa-regular fa-calendar mr-1"></i>Đăng: ${item.publishedDate}</span>
+<span>Quét: ${item.scannedAt}</span>
+</div>
+</div>
+`;
+}).join('');
+}
+
+function exportToCSV() {
+if (!allRecords.length) return alert("Chưa có dữ liệu để xuất!");
+const headers = ["Thời gian quét", "Ngày đăng", "Nguồn", "Đánh giá", "Tiêu đề", "Tóm tắt", "Link"];
+const rows = allRecords.map(r => [
+`"${r.scannedAt}"`, `"${r.publishedDate}"`, `"${r.source}"`, `"${r.sentiment}"`,
+`"${(r.title || '').replace(/"/g, '""')}"`, `"${(r.snippet || '').replace(/"/g, '""')}"`, `"${r.link}"`
+]);
+const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = `Bao_Cao_Social_Listening_Trang_An_${new Date().toISOString().slice(0,10)}.csv`;
+a.click();
+}
+</script>
+</body>
+</html>
