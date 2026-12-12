@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media & Social Intelligence - Trường Tiểu học Tràng An</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+body { font-family: 'Inter', sans-serif; }
+.card-hover:hover { transform: translateY(-2px); transition: all 0.2s ease; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tab-btn { padding:12px 18px; font-size:13px; font-weight:700; border-bottom:3px solid transparent; cursor:pointer; transition:all .15s; white-space:nowrap; }
+.tab-active { color:#1d4ed8; border-bottom-color:#1d4ed8; }
+.tab-idle { color:#64748b; } .tab-idle:hover { color:#0f172a; background:#f8fafc; }
+summary { list-style:none; } summary::-webkit-details-marker { display:none; }
+details[open] > summary .chev { transform:rotate(90deg); }
+.chev { transition:transform .15s; display:inline-block; }
+.chip { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:9999px; font-size:11px; font-weight:600; cursor:pointer; transition:all .15s; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+<!-- Top Navigation Bar -->
+<nav class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white sticky top-0 z-50 shadow-lg border-b border-blue-800/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row justify-between items-center gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl shadow-inner">
+<i class="fa-solid fa-satellite-dish"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-lg sm:text-xl font-extrabold tracking-tight">TRÀNG AN SOCIAL LISTENING</h1>
+<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Live Monitor</span>
+</div>
+<p class="text-xs text-slate-300">Trường Tiểu học Tràng An • 29 Nhà Chung, Hoàn Kiếm, Hà Nội</p>
+</div>
+</div>
+
+<div class="flex flex-wrap items-center justify-center gap-2.5">
+<button onclick="exportToCSV()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+<i class="fa-solid fa-file-excel text-emerald-400"></i> Xuất Excel (CSV)
+</button>
+<button onclick="togglePanel('keywordsPanel')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+<i class="fa-solid fa-tags text-sky-400"></i> Bộ từ khóa & Tùy chọn quét
+</button>
+<button onclick="togglePanel('configPanel')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+<i class="fa-solid fa-key text-amber-400"></i> Kết nối API
+</button>
+<button id="scanBtn" onclick="startListening()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2 rounded-lg text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center gap-2 transition cursor-pointer">
+<i class="fa-solid fa-satellite-dish"></i> QUÉT DỮ LIỆU MỚI
+</button>
+</div>
+</div>
+</nav>
+
+<!-- Panel Cấu hình API -->
+<div id="configPanel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+<div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200">
+<div class="flex justify-between items-center mb-3">
+<h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-plug text-blue-600"></i> Cấu hình CSDL Google Sheets & Serper API (hỗ trợ nhiều key)</h3>
+<button onclick="togglePanel('configPanel')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Google Apps Script Web App URL</label>
+<input id="gasUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Serper.dev API Keys (mỗi dòng 1 key, hết credit sẽ tự chuyển key tiếp theo)</label>
+<textarea id="serperKeys" rows="3" placeholder="Dán API key, mỗi dòng một key" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+</div>
+</div>
+<div id="keyStatusList" class="mt-3 flex flex-wrap gap-2"></div>
+<div class="mt-4 flex flex-wrap justify-between gap-2">
+<button onclick="resetDeadKeys()" class="text-xs text-slate-500 hover:text-blue-600 underline">Đặt lại trạng thái các key (nếu key bị đánh dấu hết nhầm)</button>
+<button onclick="saveConfig()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-2.5 rounded-lg shadow transition">Lưu & Đồng bộ ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Panel Từ khóa & Tùy chọn quét -->
+<div id="keywordsPanel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+<div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200">
+<div class="flex justify-between items-center mb-3">
+<h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-filter text-sky-600"></i> Cấu hình Quét Sâu</h3>
+<button onclick="togglePanel('keywordsPanel')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+<div>
+<label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Khoảng thời gian quét</label>
+<select id="optTime" onchange="saveOptions()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
+<option value="all">Toàn bộ thời gian (nên dùng cho lần quét sâu đầu tiên)</option>
+<option value="auto">Tự động: từ lần quét cuối (quét định kỳ)</option>
+<option value="qdr:d">24 giờ qua</option>
+<option value="qdr:w">7 ngày qua</option>
+<option value="qdr:m">30 ngày qua</option>
+<option value="qdr:y">1 năm qua</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Số trang kết quả mỗi truy vấn (10 kết quả/trang)</label>
+<select id="optPages" onchange="saveOptions()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
+<option value="1">1 trang (nhanh, tiết kiệm credit)</option>
+<option value="2">2 trang</option>
+<option value="3">3 trang</option>
+<option value="5">5 trang (rất sâu)</option>
+</select>
+</div>
+<div class="flex items-end">
+<label class="flex items-start gap-2 text-xs text-slate-600 cursor-pointer">
+<input id="optRelevance" type="checkbox" onchange="saveOptions()" class="mt-0.5">
+<span><b>Lọc kết quả không liên quan</b> (ví dụ khu du lịch Tràng An - Ninh Bình, trường khác). Chỉ lưu bài có nhắc "Tràng An" kèm tiểu học / Hoàn Kiếm / Nhà Chung / Hà Nội.</span>
+</label>
+</div>
+</div>
+
+<p class="text-xs text-slate-500 mb-2">
+Mỗi dòng: <code class="bg-slate-100 px-1 rounded">loại | nhóm | truy vấn</code>. Loại gồm <b>search</b> (Google), <b>news</b> (Google News), <b>videos</b>, <b>places</b> (Google Maps), <b>autocomplete</b> (gợi ý tìm kiếm). Dòng bắt đầu bằng <code class="bg-slate-100 px-1 rounded">#</code> sẽ bị bỏ qua, thêm <code class="bg-slate-100 px-1 rounded">#</code> đầu dòng để tắt một truy vấn.
+</p>
+<textarea id="customQueries" rows="16" oninput="updateEstimate()" class="w-full border border-slate-300 rounded-xl p-3 text-xs font-mono bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+<div class="mt-3 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+<div id="estimateBox" class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2"></div>
+<div class="flex gap-3 items-center">
+<button onclick="resetDefaultQueries()" class="text-xs text-slate-500 hover:text-blue-600 underline">Khôi phục bộ từ khóa mặc định</button>
+<button onclick="saveQueries()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Lưu danh sách từ khóa</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+<!-- Status Progress Bar -->
+<div id="statusAlert" class="hidden p-4 rounded-2xl bg-blue-900 text-white shadow-lg flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<i id="statusIcon" class="fa-solid fa-circle-notch fa-spin text-amber-400 text-xl"></i>
+<div class="min-w-0">
+<div id="statusText" class="text-sm font-semibold">Đang khởi tạo...</div>
+<div id="statusSubText" class="text-xs text-blue-200 break-words">Vui lòng không đóng trình duyệt trong lúc thu thập dữ liệu</div>
+</div>
+</div>
+<span id="scanProgressBadge" class="bg-blue-800 px-3 py-1 rounded-full text-xs font-mono font-bold">0%</span>
+</div>
+
+<!-- KPI Row 1 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mốc quét cuối</span>
+<span class="p-2 bg-blue-50 text-blue-600 rounded-lg text-xs"><i class="fa-regular fa-clock"></i></span>
+</div>
+<div id="lastScanDisplay" class="text-sm font-extrabold text-slate-800 mt-2">Đang tải...</div>
+<div id="timeFilterBadge" class="text-[11px] text-blue-600 font-medium mt-1">Chế độ: Incremental Sync</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tổng đề cập (Mentions)</span>
+<span class="p-2 bg-slate-100 text-slate-700 rounded-lg text-xs"><i class="fa-solid fa-layer-group"></i></span>
+</div>
+<div id="totalCount" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+<div class="text-[11px] text-slate-500 mt-1">Toàn bộ nguồn lưu trên Sheet</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mạng xã hội</span>
+<span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg text-xs"><i class="fa-solid fa-share-nodes"></i></span>
+</div>
+<div class="flex items-baseline gap-2 mt-1.5">
+<span id="socialCount" class="text-2xl font-extrabold text-indigo-600">0</span>
+<span id="socialPercent" class="text-xs font-semibold text-indigo-400">(0%)</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1">FB, TikTok, YouTube, Threads, X...</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Báo chí & Web</span>
+<span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-xs"><i class="fa-regular fa-newspaper"></i></span>
+</div>
+<div class="flex items-baseline gap-2 mt-1.5">
+<span id="newsCount" class="text-2xl font-extrabold text-emerald-600">0</span>
+<span id="newsPercent" class="text-xs font-semibold text-emerald-500">(0%)</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1">Báo điện tử, diễn đàn, cổng TTĐT</div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-red-200/80 card-hover bg-gradient-to-br from-white to-red-50/40">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-red-500 uppercase tracking-wider">Tin cần lưu ý</span>
+<span class="p-2 bg-red-100 text-red-600 rounded-lg text-xs"><i class="fa-solid fa-triangle-exclamation"></i></span>
+</div>
+<div class="flex items-baseline gap-2 mt-1.5">
+<span id="alertCount" class="text-2xl font-extrabold text-red-600">0</span>
+<span class="text-[11px] font-semibold text-red-400">bài viết</span>
+</div>
+<div class="text-[11px] text-red-500/80 mt-1">Chứa từ khóa nhạy cảm</div>
+</div>
+</div>
+
+<!-- KPI Row 2 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mới trong 24 giờ</span>
+<div id="new24h" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+<div class="text-[11px] text-slate-500 mt-1">Theo thời điểm quét về</div>
+</div>
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mới trong 7 ngày</span>
+<div id="new7d" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+<div class="text-[11px] text-slate-500 mt-1">Theo thời điểm quét về</div>
+</div>
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Chỉ số sắc thái</span>
+<div class="flex items-baseline gap-2 mt-1.5">
+<span id="sentimentIndex" class="text-2xl font-extrabold text-slate-900">0</span>
+<span id="positiveRate" class="text-xs font-semibold text-emerald-500">(0% tích cực)</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1">(Tích cực - Cần lưu ý) / Tổng, thang -100 đến +100</div>
+</div>
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 card-hover">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Số nguồn khác nhau</span>
+<div id="distinctSources" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+<div id="topSourceNote" class="text-[11px] text-slate-500 mt-1">-</div>
+</div>
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200/80 card-hover bg-gradient-to-br from-white to-amber-50/40">
+<span class="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Credit Serper (phiên này)</span>
+<div id="creditsUsed" class="text-2xl font-extrabold text-amber-600 mt-1.5">0</div>
+<div id="keysStatus" class="text-[11px] text-slate-500 mt-1">-</div>
+</div>
+</div>
+
+<!-- Tabs -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 px-2 flex flex-wrap">
+<button id="tabBtn-overview" onclick="switchTab('overview')" class="tab-btn tab-active"><i class="fa-solid fa-chart-pie mr-1.5"></i>Tổng quan</button>
+<button id="tabBtn-feed" onclick="switchTab('feed')" class="tab-btn tab-idle"><i class="fa-regular fa-newspaper mr-1.5"></i>Tin bài <span id="tabCountFeed" class="ml-1 bg-slate-100 text-slate-600 rounded-full px-2 text-[11px]">0</span></button>
+<button id="tabBtn-timeline" onclick="switchTab('timeline')" class="tab-btn tab-idle"><i class="fa-regular fa-clock mr-1.5"></i>Dòng thời gian <span id="tabCountTimeline" class="ml-1 bg-slate-100 text-slate-600 rounded-full px-2 text-[11px]">0</span></button>
+<button id="tabBtn-trends" onclick="switchTab('trends')" class="tab-btn tab-idle"><i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>Xu hướng tìm kiếm</button>
+</div>
+
+<!-- TAB 1: Tổng quan -->
+<div id="tab-overview" class="space-y-6">
+<!-- Alert Panel -->
+<div class="bg-white rounded-2xl shadow-sm border border-red-200/80 overflow-hidden">
+<div class="flex justify-between items-center px-5 py-3 bg-red-50/60 border-b border-red-100">
+<h2 class="text-sm font-bold text-red-700 flex items-center gap-2"><i class="fa-solid fa-bell"></i> Tin cần lưu ý gần đây</h2>
+<button onclick="showAlerts()" class="text-xs font-semibold text-red-600 hover:underline">Xem tất cả tin cần lưu ý →</button>
+</div>
+<div id="alertList" class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4"></div>
+</div>
+
+<!-- Charts Row A -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-6 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h2 class="text-sm font-bold text-slate-800">Xu hướng thảo luận theo ngày quét</h2>
+<p class="text-xs text-slate-400">Mạng xã hội, Báo chí & Web, và tin cần lưu ý</p>
+</div>
+<span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md font-medium">Timeline</span>
+</div>
+<div class="h-64"><canvas id="trendChart"></canvas></div>
+</div>
+
+<div class="lg:col-span-3 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-4">
+<h2 class="text-sm font-bold text-slate-800">Phân bổ kênh nguồn</h2>
+<p class="text-xs text-slate-400">Tỷ trọng từng nền tảng</p>
+</div>
+<div class="h-64 flex items-center justify-center"><canvas id="sourceChart"></canvas></div>
+</div>
+
+<div class="lg:col-span-3 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-4">
+<h2 class="text-sm font-bold text-slate-800">Sắc thái dư luận</h2>
+<p class="text-xs text-slate-400">Đánh giá tự động theo từ khóa</p>
+</div>
+<div class="h-64"><canvas id="sentimentChart"></canvas></div>
+</div>
+</div>
+
+<!-- Charts Row B -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-4">
+<h2 class="text-sm font-bold text-slate-800">Top 10 nguồn đăng nhiều nhất</h2>
+<p class="text-xs text-slate-400">Nền tảng hoặc tên miền báo</p>
+</div>
+<div class="h-72"><canvas id="domainChart"></canvas></div>
+</div>
+<div class="lg:col-span-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-4">
+<h2 class="text-sm font-bold text-slate-800">Chủ đề được nhắc đến</h2>
+<p class="text-xs text-slate-400">Phân loại tự động theo nội dung</p>
+</div>
+<div class="h-72"><canvas id="topicChart"></canvas></div>
+</div>
+<div class="lg:col-span-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-4">
+<h2 class="text-sm font-bold text-slate-800">Sắc thái theo loại kênh</h2>
+<p class="text-xs text-slate-400">Kênh nào có nhiều tin cần lưu ý</p>
+</div>
+<div class="h-72"><canvas id="channelSentChart"></canvas></div>
+</div>
+</div>
+
+
+</div>
+
+<!-- TAB 2: Tin bài -->
+<div id="tab-feed" class="hidden">
+<div class="lg:grid lg:grid-cols-12 lg:gap-5 items-start">
+
+<aside class="lg:col-span-3 mb-4 lg:mb-0">
+<button onclick="document.getElementById('facetBox').classList.toggle('hidden')" class="lg:hidden w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 flex items-center justify-between">
+<span><i class="fa-solid fa-sliders mr-2"></i>Bộ lọc</span><span id="activeFilterCount" class="text-xs text-blue-600"></span>
+</button>
+<div id="facetBox" class="hidden lg:block mt-2 lg:mt-0 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3 space-y-4 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto"></div>
+</aside>
+
+<section class="lg:col-span-9 space-y-3 min-w-0">
+<div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+<div class="relative sm:col-span-5">
+<i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+<input id="searchLocal" oninput="onSearch(this.value)" type="text" placeholder="Tìm tiêu đề, nội dung, tên nguồn (không cần gõ dấu)" class="w-full border border-slate-300 rounded-xl pl-8 pr-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none">
+</div>
+<select id="groupFilter" onchange="onViewChange()" class="sm:col-span-3 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-medium bg-white text-slate-700 outline-none">
+<option value="topic">Nhóm theo chủ đề</option>
+<option value="source">Nhóm theo nguồn</option>
+<option value="cat">Nhóm theo loại kênh</option>
+<option value="sentiment">Nhóm theo sắc thái</option>
+<option value="day">Nhóm theo ngày quét</option>
+<option value="none">Không nhóm</option>
+</select>
+<select id="sortFilter" onchange="onViewChange()" class="sm:col-span-2 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-medium bg-white text-slate-700 outline-none">
+<option value="new">Mới quét nhất</option>
+<option value="old">Cũ nhất</option>
+<option value="neg">Cần lưu ý trước</option>
+<option value="source">Nguồn A-Z</option>
+</select>
+<label class="sm:col-span-2 flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer" title="Các bài có cùng tiêu đề (ví dụ báo đăng lại) được gộp thành một mục">
+<input id="clusterToggle" type="checkbox" onchange="onViewChange()"> Gộp tin trùng
+</label>
+</div>
+
+<div class="flex flex-wrap items-center gap-2 min-h-[28px]" id="activeFilters"></div>
+
+<div class="flex justify-between items-center px-1">
+<h3 class="text-sm font-bold text-slate-700">Kết quả: <span id="filteredCount">0</span> tin <span id="clusterNote" class="text-xs font-medium text-slate-400"></span></h3>
+<span class="text-xs text-slate-400 hidden sm:inline">Dữ liệu đồng bộ từ Google Sheets</span>
+</div>
+
+<div id="resultsContainer" class="space-y-3"></div>
+<div id="loadMoreWrap" class="flex justify-center pt-2"></div>
+</section>
+</div>
+</div>
+
+<!-- TAB: Dòng thời gian (theo ngày đăng) -->
+<div id="tab-timeline" class="hidden space-y-4">
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
+<div class="flex flex-wrap items-center gap-2">
+<div class="relative flex-1 min-w-[220px]">
+<i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+<input id="tlSearch" oninput="tlDebounce()" type="text" placeholder="Tìm trong tiêu đề, nội dung, nguồn (không cần gõ dấu)" class="w-full border border-slate-300 rounded-xl pl-8 pr-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none">
+</div>
+<div class="flex flex-wrap gap-1.5">
+<button onclick="setTlPreset(7)" class="chip bg-slate-100 text-slate-700 hover:bg-slate-200">7 ngày</button>
+<button onclick="setTlPreset(30)" class="chip bg-slate-100 text-slate-700 hover:bg-slate-200">30 ngày</button>
+<button onclick="setTlPreset(90)" class="chip bg-slate-100 text-slate-700 hover:bg-slate-200">3 tháng</button>
+<button onclick="setTlPreset(365)" class="chip bg-slate-100 text-slate-700 hover:bg-slate-200">1 năm</button>
+<button onclick="setTlPreset(0)" class="chip bg-slate-900 text-white hover:bg-slate-700">Tất cả</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-2 text-xs">
+<label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400 uppercase">Đăng từ ngày</span><input id="tlFrom" type="date" onchange="renderTimeline()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white outline-none"></label>
+<label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400 uppercase">Đến ngày</span><input id="tlTo" type="date" onchange="renderTimeline()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white outline-none"></label>
+<label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400 uppercase">Gộp theo</span>
+<select id="tlGran" onchange="renderTimeline()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white outline-none">
+<option value="auto">Tự động</option><option value="day">Ngày</option><option value="week">Tuần</option><option value="month">Tháng</option><option value="year">Năm</option>
+</select></label>
+<label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400 uppercase">Sắp xếp</span>
+<select id="tlSort" onchange="renderTimeline()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white outline-none">
+<option value="desc">Đăng mới nhất trước</option><option value="asc">Đăng cũ nhất trước</option>
+</select></label>
+<label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400 uppercase">Loại kênh</span>
+<select id="tlCat" onchange="renderTimeline()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white outline-none">
+<option value="ALL">Tất cả</option><option value="SOCIAL">Mạng xã hội</option><option value="PRESS">Báo chí & Web</option><option value="FORUM">Diễn đàn</option><option value="GOV">Cổng TTĐT</option>
+</select></label>
+<label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400 uppercase">Sắc thái</span>
+<select id="tlSent" onchange="renderTimeline()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white outline-none">
+<option value="ALL">Tất cả</option><option value="Cần lưu ý">Cần lưu ý</option><option value="Tích cực">Tích cực</option><option value="Trung tính">Trung tính</option>
+</select></label>
+<label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400 uppercase">Chủ đề</span>
+<select id="tlTopic" onchange="renderTimeline()" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white outline-none"><option value="ALL">Tất cả</option></select></label>
+<div class="flex flex-col justify-end gap-1">
+<label class="flex items-center gap-1.5 cursor-pointer" title="Các bài cùng tiêu đề được xếp gọn thành một mục"><input id="tlCluster" type="checkbox" checked onchange="renderTimeline()"> Gộp tin trùng</label>
+<label class="flex items-center gap-1.5 cursor-pointer"><input id="tlHideUnknown" type="checkbox" onchange="renderTimeline()"> Ẩn chưa rõ ngày</label>
+</div>
+</div>
+</div>
+
+<div id="tlStats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-3">
+<h2 class="text-sm font-bold text-slate-800">Số bài đăng theo thời gian</h2>
+<p class="text-xs text-slate-400">Tính theo ngày đăng của bài (không phải ngày quét)</p>
+</div>
+<div class="h-56"><canvas id="tlChart"></canvas></div>
+</div>
+
+<div class="flex justify-between items-center px-1">
+<h3 class="text-sm font-bold text-slate-700">Dòng thời gian: <span id="tlCount">0</span> tin <span id="tlNote" class="text-xs font-medium text-slate-400"></span></h3>
+</div>
+<div id="tlResults" class="space-y-3"></div>
+<div id="tlMoreWrap" class="flex justify-center pt-2"></div>
+<p class="text-[11px] text-slate-400 px-1">Ghi chú: ngày đăng do Google cung cấp. Dạng "3 ngày trước" được quy đổi theo thời điểm quét nên có thể lệch 1 ngày; "x tháng/năm trước" chỉ gần đúng (dấu ~). Bài không có ngày sẽ được đoán từ đường dẫn nếu có dạng /2026/12/03/, và các bài còn lại xếp vào nhóm "Chưa rõ ngày đăng".</p>
+</div>
+
+<!-- TAB 3: Xu hướng tìm kiếm -->
+<div id="tab-trends" class="hidden space-y-6">
+<!-- Top phrases -->
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="mb-3">
+<h2 class="text-sm font-bold text-slate-800">Cụm từ xuất hiện nhiều</h2>
+<p class="text-xs text-slate-400">Bấm vào một cụm từ để tìm trong tab Tin bài</p>
+</div>
+<div id="phraseChips" class="flex flex-wrap gap-2"></div>
+</div>
+
+<!-- Search trends -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+<div class="px-5 py-3 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
+<h2 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i class="fa-brands fa-google text-blue-600"></i> Xu hướng tìm kiếm & Google Maps</h2>
+<span id="trendsStamp" class="text-[11px] text-slate-400">Chưa có dữ liệu, hãy chạy một lần quét</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-0 lg:divide-x divide-slate-100">
+<div class="p-4">
+<h3 class="text-xs font-bold text-slate-500 uppercase mb-2">Gợi ý tìm kiếm Google</h3>
+<div id="trendAutocomplete" class="flex flex-wrap gap-1.5"></div>
+</div>
+<div class="p-4">
+<h3 class="text-xs font-bold text-slate-500 uppercase mb-2">Tìm kiếm liên quan</h3>
+<div id="trendRelated" class="flex flex-wrap gap-1.5"></div>
+</div>
+<div class="p-4">
+<h3 class="text-xs font-bold text-slate-500 uppercase mb-2">Người dùng cũng hỏi</h3>
+<div id="trendPaa" class="space-y-2"></div>
+</div>
+<div class="p-4">
+<h3 class="text-xs font-bold text-slate-500 uppercase mb-2">Google Maps</h3>
+<div id="trendPlaces"></div>
+</div>
+</div>
+<p class="px-5 pb-3 text-[11px] text-slate-400">Ghi chú: đây là các gợi ý và câu hỏi Google hiển thị tại thời điểm quét, không phải biểu đồ Google Trends theo thời gian. Dữ liệu mục này lưu trong trình duyệt của bạn, không lưu lên Google Sheet.</p>
+</div>
+
+
+</div>
+
+</main>
+
+<script>
+// ====== CẤU HÌNH MẶC ĐỊNH (có thể ghi đè trong bảng "Kết nối API") ======
+const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbx1qxV8ohos0PQ_oX0QvRFkp6JQlPT2GEJzk6Xr_vwqp_Fu2R_c5YtbCcVwPLxwxF088Q/exec";
+const DEFAULT_SERPER_KEYS = ["02f92d524878c75c065c897fc0075f7ba8b42d08"];
+const RESULTS_PER_PAGE = 10;   // 10 kết quả = 1 credit mỗi lần gọi
+const CONCURRENCY = 3;         // số truy vấn chạy song song
+const FEED_PAGE_SIZE = 30;
+// ========================================================================
+
+const TYPES = ['search', 'news', 'videos', 'places', 'autocomplete'];
+const PAGEABLE = ['search', 'news', 'videos'];
+
+const DEFAULT_QUERIES_TEXT = `# Định dạng: loại | nhóm | truy vấn
+# Loại: search, news, videos, places, autocomplete. Thêm # đầu dòng để tắt một truy vấn.
+
+# ---------- Tổng quan & các cách gọi tên khác nhau ----------
+search | Tổng quan | "Trường Tiểu học Tràng An" "Hoàn Kiếm"
+search | Tổng quan | "Tiểu học Tràng An" "29 Nhà Chung"
+search | Tổng quan | "Tiểu học Tràng An" Hà Nội
+search | Tổng quan | "TH Tràng An" Hoàn Kiếm
+search | Tổng quan | "Tràng An" "Nhà Chung" trường tiểu học
+search | Tổng quan | "Trường Tiểu học Tràng An" hiệu trưởng
+search | Tổng quan | "Tiểu học Tràng An" website OR "cổng thông tin"
+
+# ---------- Báo chí (Google News) ----------
+news | Báo chí | "Tiểu học Tràng An" Hoàn Kiếm
+news | Báo chí | "Trường Tiểu học Tràng An"
+news | Báo chí | "Tiểu học Tràng An" học sinh
+news | Báo chí | "Tiểu học Tràng An" phụ huynh
+news | Báo chí | "Tràng An" tiểu học "Nhà Chung"
+
+# ---------- Báo chí theo nhóm trang ----------
+search | Báo chính thống | site:vnexpress.net OR site:dantri.com.vn OR site:tuoitre.vn OR site:thanhnien.vn OR site:vietnamnet.vn "Tiểu học Tràng An"
+search | Báo Hà Nội & giáo dục | site:hanoimoi.vn OR site:giaoducthoidai.vn OR site:kinhtedothi.vn OR site:laodong.vn OR site:nhandan.vn "Tiểu học Tràng An"
+search | Báo chính thống | site:tienphong.vn OR site:vov.vn OR site:vtv.vn OR site:vietnamplus.vn OR site:baotintuc.vn "Tiểu học Tràng An"
+search | Báo xã hội & gia đình | site:znews.vn OR site:soha.vn OR site:kenh14.vn OR site:afamily.vn OR site:giadinhmoi.vn "Tiểu học Tràng An"
+search | Cổng chính quyền | site:gov.vn "Tiểu học Tràng An"
+search | Cổng chính quyền | site:edu.vn "Tiểu học Tràng An" Hoàn Kiếm
+
+# ---------- Facebook ----------
+search | Facebook | site:facebook.com "Tiểu học Tràng An" "Hoàn Kiếm"
+search | Facebook | site:facebook.com "Trường Tiểu học Tràng An" Hà Nội
+search | Facebook | site:facebook.com "Tiểu học Tràng An" phụ huynh
+search | Facebook | site:facebook.com/groups "Tiểu học Tràng An"
+search | Facebook | site:facebook.com "TH Tràng An" Hoàn Kiếm
+search | Facebook | site:facebook.com "Tràng An" "Nhà Chung" trường
+search | Facebook | site:facebook.com "Tiểu học Tràng An" tuyển sinh
+search | Facebook | site:facebook.com "Tiểu học Tràng An" review OR "đánh giá"
+search | Facebook | site:facebook.com/reel "Tiểu học Tràng An"
+
+# ---------- TikTok ----------
+search | TikTok | site:tiktok.com "Tiểu học Tràng An"
+search | TikTok | site:tiktok.com "Tràng An" tiểu học Hoàn Kiếm
+search | TikTok | site:tiktok.com "trường Tràng An" Hà Nội
+
+# ---------- YouTube & video ----------
+search | YouTube | site:youtube.com "Tiểu học Tràng An" Hoàn Kiếm
+search | YouTube | site:youtube.com "Tiểu học Tràng An" "khai giảng"
+videos | Video | "Tiểu học Tràng An" Hoàn Kiếm
+videos | Video | "Trường Tiểu học Tràng An" Hà Nội
+
+# ---------- Threads, Instagram, X, Reddit ----------
+search | Threads/Instagram | site:threads.net OR site:instagram.com "Tiểu học Tràng An"
+search | X (Twitter) | site:x.com OR site:twitter.com "Tiểu học Tràng An"
+search | Reddit | site:reddit.com "Tiểu học Tràng An"
+
+# ---------- Diễn đàn & cộng đồng phụ huynh ----------
+search | Diễn đàn | site:webtretho.com OR site:voz.vn OR site:tinhte.vn OR site:otofun.net OR site:lamchame.com "Tiểu học Tràng An"
+search | Diễn đàn | "Tiểu học Tràng An" "diễn đàn" OR "review" phụ huynh
+
+# ---------- Chủ đề: tuyển sinh, học phí, bán trú ----------
+search | Tuyển sinh | "Tiểu học Tràng An" "tuyển sinh" "lớp 1"
+search | Tuyển sinh | "Tiểu học Tràng An" "tuyển sinh" 2026
+search | Tuyển sinh | "Tiểu học Tràng An" "tuyển sinh" 2027
+search | Tuyển sinh | "Tiểu học Tràng An" "tuyến tuyển sinh" Hoàn Kiếm
+search | Học phí & khoản thu | "Tiểu học Tràng An" "học phí"
+search | Học phí & khoản thu | "Tiểu học Tràng An" "bán trú"
+search | Học phí & khoản thu | "Tiểu học Tràng An" "các khoản thu"
+
+# ---------- Dư luận cần theo dõi ----------
+search | Phản ánh | "Tiểu học Tràng An" "phản ánh" OR "bức xúc" OR "khiếu nại"
+search | Phản ánh | "Tiểu học Tràng An" phốt OR "lạm thu" OR "sai phạm"
+search | An toàn | "Tiểu học Tràng An" "bạo lực" OR "bạo hành" OR "đánh học sinh"
+search | An toàn | "Tiểu học Tràng An" "ngộ độc" OR "an toàn" OR "tai nạn"
+search | Nhân sự | "Tiểu học Tràng An" giáo viên "kỷ luật" OR "vi phạm"
+search | Giao thông | "Tiểu học Tràng An" "tắc đường" OR "đón trả học sinh"
+
+# ---------- Thành tích & hoạt động ----------
+search | Thành tích | "Tiểu học Tràng An" "thành tích" OR "giải nhất" OR "huy chương"
+search | Thành tích | "Tiểu học Tràng An" "vinh danh" OR "khen thưởng" OR "tuyên dương"
+search | Thành tích | "Tiểu học Tràng An" Olympic OR Violympic OR IOE
+search | Hoạt động | "Tiểu học Tràng An" "hội thi" OR "cuộc thi" OR "giao lưu"
+search | Hoạt động | "Tiểu học Tràng An" "khai giảng" OR "tổng kết" OR "lễ"
+search | Nhân sự | "Tiểu học Tràng An" "cô giáo" OR "thầy giáo" OR "giáo viên"
+
+# ---------- Google Maps (điểm đánh giá của trường) ----------
+places | Google Maps | Trường Tiểu học Tràng An Hoàn Kiếm Hà Nội
+
+# ---------- Gợi ý tìm kiếm (autocomplete) ----------
+autocomplete | Xu hướng tìm kiếm | Tiểu học Tràng An
+autocomplete | Xu hướng tìm kiếm | Trường Tiểu học Tràng An
+autocomplete | Xu hướng tìm kiếm | Tiểu học Tràng An tuyển sinh
+autocomplete | Xu hướng tìm kiếm | Tiểu học Tràng An Hà Nội
+autocomplete | Xu hướng tìm kiếm | Tiểu học Tràng An review
+autocomplete | Xu hướng tìm kiếm | Tiểu học Tràng An học phí
+`;
+
+const negativeKeywords = ['phốt', 'bức xúc', 'lạm thu', 'thu sai', 'thu trái', 'ngộ độc', 'bạo lực', 'bạo hành', 'đánh học sinh', 'đánh trẻ', 'đánh con', 'khiếu nại', 'tố cáo', 'sai phạm', 'vi phạm', 'kỷ luật', 'ép buộc', 'ép học', 'tẩy chay', 'ồn ào', 'tranh cãi', 'tắc đường', 'ùn tắc', 'thất thoát', 'hỏa hoạn', 'vụ cháy', 'cháy nổ', 'tai nạn', 'đuối nước', 'mất an toàn', 'xâm hại', 'dâm ô', 'quấy rối', 'bê bối', 'phản ánh', 'khởi tố', 'xử phạt', 'đình chỉ', 'thanh tra', 'tiêu cực'];
+const positiveKeywords = ['thành tích', 'giải nhất', 'giải nhì', 'giải ba', 'giải đặc biệt', 'huy chương', 'tuyên dương', 'xuất sắc', 'sáng tạo', 'vinh danh', 'tự hào', 'khen thưởng', 'hiện đại', 'tiêu biểu', 'chất lượng cao', 'hạnh phúc', 'đạt giải', 'chiến thắng', 'thành công', 'đạt chuẩn quốc gia', 'điển hình', 'gương mặt', 'tặng quà', 'nhân văn', 'ý nghĩa'];
+
+const TOPICS = [
+  ['An toàn & Kỷ luật', ['ngộ độc', 'bạo lực', 'bạo hành', 'đánh học sinh', 'xâm hại', 'dâm ô', 'tai nạn', 'đuối nước', 'an toàn', 'kỷ luật', 'vi phạm', 'hỏa hoạn', 'vụ cháy', 'cháy nổ']],
+  ['Học phí & Khoản thu', ['học phí', 'khoản thu', 'lạm thu', 'thu sai', 'bán trú', 'tiền ăn', 'quỹ phụ huynh', 'quỹ lớp', 'miễn giảm']],
+  ['Tuyển sinh', ['tuyển sinh', 'tuyến tuyển sinh', 'chỉ tiêu', 'trúng tuyển', 'nhập học', 'đúng tuyến', 'trái tuyến', 'lớp 1']],
+  ['Thành tích & Giải thưởng', ['thành tích', 'giải nhất', 'giải nhì', 'giải ba', 'huy chương', 'tuyên dương', 'vinh danh', 'khen thưởng', 'olympic', 'violympic', 'ioe', 'học sinh giỏi', 'xuất sắc', 'tiêu biểu', 'đạt chuẩn']],
+  ['Hoạt động & Sự kiện', ['khai giảng', 'tổng kết', 'hội thi', 'cuộc thi', 'giao lưu', 'ngoại khóa', 'trải nghiệm', 'văn nghệ', 'hội khỏe', 'tết', 'trung thu', 'sân chơi', 'tham quan', 'dã ngoại', 'lễ']],
+  ['Đội ngũ & Giáo viên', ['giáo viên', 'cô giáo', 'thầy giáo', 'hiệu trưởng', 'hiệu phó', 'cán bộ', 'bổ nhiệm', 'chủ nhiệm']],
+  ['Cơ sở vật chất & Giao thông', ['cơ sở vật chất', 'phòng học', 'sân trường', 'xây dựng', 'sửa chữa', 'nâng cấp', 'tắc đường', 'ùn tắc', 'đón trả', 'bãi đỗ xe', 'giao thông']],
+  ['Đánh giá & Phản ánh', ['review', 'đánh giá', 'phản ánh', 'bức xúc', 'khiếu nại', 'ý kiến', 'kinh nghiệm', 'chia sẻ']]
+];
+
+const SOCIAL_PLATFORMS = ['Facebook', 'TikTok', 'YouTube', 'Threads', 'Instagram', 'X (Twitter)', 'Reddit', 'Zalo'];
+const FORUM_HOSTS = ['webtretho.com', 'voz.vn', 'tinhte.vn', 'otofun.net', 'lamchame.com'];
+
+const STOPWORDS = new Set(['và', 'của', 'là', 'có', 'cho', 'các', 'những', 'được', 'trong', 'với', 'một', 'này', 'khi', 'để', 'không', 'đã', 'từ', 'tại', 'về', 'đến', 'như', 'cũng', 'nhưng', 'hay', 'thì', 'mà', 'bị', 'ra', 'vào', 'lên', 'sẽ', 'đang', 'rất', 'nhiều', 'nhất', 'theo', 'sau', 'trên', 'dưới', 'năm', 'ngày', 'tháng', 'xem', 'thêm', 'the', 'and', 'of', 'to', 'in', 'on']);
+const BRAND_TOKENS = new Set(['tràng', 'an', 'tiểu', 'facebook', 'youtube', 'tiktok', 'hoàn', 'kiếm', 'http', 'https', 'www', 'com', 'vn', 'instagram', 'threads']);
+const BRAND_BIGRAMS = new Set(['nhà chung', 'hà nội', 'hoàn kiếm']);
+
+let allRecords = [];
+let lastScanISO = null;
+let charts = {};
+let visibleLimit = FEED_PAGE_SIZE;
+let creditsUsed = 0;
+let scanning = false;
+let deadKeysSession = new Set();
+
+/* ---------- Tiện ích ---------- */
+const LS = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : '#'; }
+function fold(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+}
+function isWordChar(c) { return !!c && /[\p{L}\p{N}]/u.test(c); }
+function hasKw(text, kw) {
+  let idx = text.indexOf(kw);
+  while (idx >= 0) {
+    if (!isWordChar(text[idx - 1]) && !isWordChar(text[idx + kw.length])) return true;
+    idx = text.indexOf(kw, idx + 1);
+  }
+  return false;
+}
+function norm(s) { return String(s || '').normalize('NFC').toLowerCase(); }
+
+/* ---------- Quản lý API key ---------- */
+function keyId(k) { return k.slice(-8) + ':' + k.length; }
+function getKeys() {
+  const raw = LS.get('serperKeys') ?? LS.get('serperKey') ?? DEFAULT_SERPER_KEYS.join('\n');
+  return String(raw).split(/[\n,;\s]+/).map(s => s.trim()).filter(Boolean);
+}
+function getDeadSet() {
+  let arr = [];
+  try { arr = JSON.parse(LS.get('deadKeys', '[]')) || []; } catch (e) {}
+  const s = new Set(arr);
+  deadKeysSession.forEach(x => s.add(x));
+  return s;
+}
+function availableKeys() {
+  const dead = getDeadSet();
+  return getKeys().filter(k => !dead.has(keyId(k)));
+}
+function markDead(key, status, text) {
+  const id = keyId(key);
+  deadKeysSession.add(id);
+  const arr = Array.from(getDeadSet());
+  LS.set('deadKeys', JSON.stringify(arr));
+  console.warn('Key bị đánh dấu hết/không dùng được:', id, status, String(text).slice(0, 100));
+  renderKeyStatus();
+  updateCreditsKPI();
+}
+function resetDeadKeys() {
+  deadKeysSession = new Set();
+  LS.set('deadKeys', '[]');
+  renderKeyStatus();
+  updateCreditsKPI();
+}
+function renderKeyStatus() {
+  const box = document.getElementById('keyStatusList');
+  const dead = getDeadSet();
+  const keys = getKeys();
+  if (!keys.length) { box.innerHTML = '<span class="text-xs text-red-500">Chưa có API key nào.</span>'; return; }
+  box.innerHTML = keys.map((k, i) => {
+    const isDead = dead.has(keyId(k));
+    return `<span class="chip ${isDead ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}"><i class="fa-solid ${isDead ? 'fa-ban' : 'fa-circle-check'}"></i>Key ${i + 1}: ••••${esc(k.slice(-6))} ${isDead ? '(hết/không dùng được)' : '(khả dụng)'}</span>`;
+  }).join('');
+}
+function updateCreditsKPI() {
+  document.getElementById('creditsUsed').innerText = creditsUsed;
+  const total = getKeys().length;
+  document.getElementById('keysStatus').innerText = `Key khả dụng: ${availableKeys().length}/${total}`;
+}
+
+async function serperCall(endpoint, body) {
+  let attempt = 0;
+  while (true) {
+    const keys = availableKeys();
+    if (!keys.length) {
+      const e = new Error('Tất cả API key đã hết credit hoặc bị từ chối. Hãy thêm key mới trong "Kết nối API".');
+      e.code = 'NO_KEY';
+      throw e;
+    }
+    const key = keys[0];
+    let res;
+    try {
+      res = await fetch(`https://google.serper.dev/${endpoint}`, {
+        method: 'POST',
+        headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+    } catch (netErr) {
+      if (attempt++ < 1) { await sleep(1000); continue; }
+      throw new Error('Không kết nối được tới Serper: ' + netErr.message);
+    }
+    if (res.ok) {
+      const data = await res.json();
+      creditsUsed += (typeof data.credits === 'number' ? data.credits : 1);
+      updateCreditsKPI();
+      return data;
+    }
+    const text = await res.text();
+    if (res.status === 429 && attempt < 2) {
+      attempt++;
+      await sleep(1500 * attempt);
+      continue;
+    }
+    if ([401, 403, 429].includes(res.status) || (res.status === 400 && /credit|quota|limit/i.test(text))) {
+      markDead(key, res.status, text);
+      continue;
+    }
+    throw new Error(`Serper lỗi ${res.status}: ${text.slice(0, 150)}`);
+  }
+}
+
+/* ---------- Cấu hình ---------- */
+function getGasUrl() { return (LS.get('gasUrl') || DEFAULT_GAS_URL || '').trim(); }
+
+window.onload = () => {
+  document.getElementById('gasUrl').value = getGasUrl();
+  document.getElementById('serperKeys').value = getKeys().join('\n');
+  document.getElementById('customQueries').value = LS.get('customQueriesV2') || DEFAULT_QUERIES_TEXT;
+  document.getElementById('optTime').value = LS.get('optTime', 'all');
+  document.getElementById('optPages').value = LS.get('optPages', '1');
+  document.getElementById('optRelevance').checked = LS.get('optRelevance', '1') === '1';
+
+  renderKeyStatus();
+  updateCreditsKPI();
+  updateEstimate();
+  renderTrends();
+  updateTimeBadge();
+  initFeedControls();
+  initTimelineControls();
+  switchTab(currentTab);
+
+  if (!getGasUrl() || !getKeys().length) {
+    document.getElementById('configPanel').classList.remove('hidden');
+  } else {
+    loadFromSheet();
+  }
+};
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+function saveConfig() {
+  LS.set('gasUrl', document.getElementById('gasUrl').value.trim());
+  const keys = document.getElementById('serperKeys').value.split(/[\n,;\s]+/).map(s => s.trim()).filter(Boolean);
+  LS.set('serperKeys', keys.join('\n'));
+  renderKeyStatus();
+  updateCreditsKPI();
+  document.getElementById('configPanel').classList.add('hidden');
+  loadFromSheet();
+}
+
+function saveOptions() {
+  LS.set('optTime', document.getElementById('optTime').value);
+  LS.set('optPages', document.getElementById('optPages').value);
+  LS.set('optRelevance', document.getElementById('optRelevance').checked ? '1' : '0');
+  updateEstimate();
+  updateTimeBadge();
+}
+
+function saveQueries() {
+  LS.set('customQueriesV2', document.getElementById('customQueries').value);
+  saveOptions();
+  const n = parseQueries(document.getElementById('customQueries').value).length;
+  document.getElementById('keywordsPanel').classList.add('hidden');
+  alert(`Đã lưu ${n} truy vấn quét!`);
+}
+
+function resetDefaultQueries() {
+  document.getElementById('customQueries').value = DEFAULT_QUERIES_TEXT;
+  LS.set('customQueriesV2', DEFAULT_QUERIES_TEXT);
+  updateEstimate();
+}
+
+function parseQueries(text) {
+  return String(text).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+    const parts = l.split('|').map(s => s.trim());
+    if (parts.length >= 3 && TYPES.includes(parts[0].toLowerCase())) {
+      return { type: parts[0].toLowerCase(), group: parts[1] || 'Khác', text: parts.slice(2).join('|').trim() };
+    }
+    return { type: 'search', group: 'Khác', text: l };
+  }).filter(q => q.text);
+}
+
+function updateEstimate() {
+  const qs = parseQueries(document.getElementById('customQueries').value);
+  const pages = parseInt(document.getElementById('optPages').value || '1', 10);
+  const credits = qs.reduce((sum, q) => sum + (PAGEABLE.includes(q.type) ? pages : 1), 0);
+  document.getElementById('estimateBox').innerText = `${qs.length} truy vấn • tối đa khoảng ${credits} credit mỗi lần quét`;
+}
+
+function getTbs() {
+  const opt = LS.get('optTime', 'all');
+  if (opt === 'all') return null;
+  if (opt === 'auto') return getAutoTbs();
+  return opt;
+}
+function getAutoTbs() {
+  if (!lastScanISO) return null;
+  const diffHours = (new Date() - new Date(lastScanISO)) / 36e5;
+  if (isNaN(diffHours)) return null;
+  if (diffHours <= 24) return 'qdr:d';
+  if (diffHours <= 168) return 'qdr:w';
+  if (diffHours <= 720) return 'qdr:m';
+  return 'qdr:y';
+}
+function updateTimeBadge() {
+  const label = { 'qdr:d': '24 giờ qua', 'qdr:w': '7 ngày qua', 'qdr:m': '30 ngày qua', 'qdr:y': '1 năm qua' };
+  const tbs = getTbs();
+  const opt = LS.get('optTime', 'all');
+  const txt = tbs ? label[tbs] : 'toàn bộ thời gian';
+  document.getElementById('timeFilterBadge').innerText = `Lần tới quét: ${txt}${opt === 'auto' ? ' (tự động)' : ''}`;
+}
+
+/* ---------- Trạng thái ---------- */
+function updateStatus(text, subText = '', progress = null, mode = 'run') {
+  const box = document.getElementById('statusAlert');
+  box.classList.remove('hidden', 'bg-blue-900', 'bg-red-800', 'bg-amber-700');
+  box.classList.add(mode === 'error' ? 'bg-red-800' : mode === 'warn' ? 'bg-amber-700' : 'bg-blue-900');
+  document.getElementById('statusText').innerText = text;
+  document.getElementById('statusSubText').innerText = subText;
+  if (progress !== null) document.getElementById('scanProgressBadge').innerText = `${progress}%`;
+  const icon = document.getElementById('statusIcon');
+  if (mode === 'error') icon.className = 'fa-solid fa-circle-xmark text-red-300 text-xl';
+  else if (mode === 'warn') icon.className = 'fa-solid fa-triangle-exclamation text-amber-200 text-xl';
+  else if (mode === 'done') {
+    icon.className = 'fa-solid fa-circle-check text-emerald-400 text-xl';
+    setTimeout(() => box.classList.add('hidden'), 10000);
+  } else icon.className = 'fa-solid fa-circle-notch fa-spin text-amber-400 text-xl';
+}
+
+/* ---------- Đọc dữ liệu từ Sheet ---------- */
+function parseScanned(s) {
+  s = String(s || '');
+  const d = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!d) { const t = Date.parse(s); return isNaN(t) ? null : new Date(t); }
+  const t = s.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  return new Date(+d[3], +d[2] - 1, +d[1], t ? +t[1] : 0, t ? +t[2] : 0, t && t[3] ? +t[3] : 0);
+}
+function categoryOf(source) {
+  if (SOCIAL_PLATFORMS.includes(source)) return 'SOCIAL';
+  if (FORUM_HOSTS.some(h => source === h || source.endsWith('.' + h))) return 'FORUM';
+  if (source === 'gov.vn' || /\.gov\.vn$/.test(source)) return 'GOV';
+  return 'PRESS';
+}
+function topicOf(text) {
+  const t = norm(text);
+  for (const [name, kws] of TOPICS) {
+    if (kws.some(k => hasKw(t, k))) return name;
+  }
+  return 'Khác';
+}
+function enrich(r) {
+  const d = parseScanned(r.scannedAt);
+  r._ts = d ? d.getTime() : 0;
+  r._cat = categoryOf(String(r.source || ''));
+  r._topic = topicOf(`${r.title || ''} ${r.snippet || ''}`);
+  const pb = parsePublished(r.publishedDate, r._ts, r.link);
+  r._pub = pb ? pb.ts : null;
+  r._pubSrc = pb ? pb.src : null;
+  r._pubApprox = pb ? pb.approx : false;
+  return r;
+}
+
+async function loadFromSheet(silent = false) {
+  const gasUrl = getGasUrl();
+  if (!gasUrl) return;
+  if (!silent) updateStatus('Đang đồng bộ cơ sở dữ liệu từ Google Sheets...', 'Đọc dữ liệu lịch sử & mốc thời gian quét gần nhất', 50);
+  try {
+    const res = await fetch(`${gasUrl}?action=get`);
+    if (!res.ok) throw new Error(`Apps Script trả về mã ${res.status}`);
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { throw new Error('Apps Script không trả về JSON (có thể chưa deploy "Anyone" hoặc URL sai). Phản hồi: ' + text.slice(0, 80).replace(/\s+/g, ' ')); }
+    if (data.error) throw new Error('Apps Script: ' + data.error);
+
+    allRecords = (data.records || []).map(enrich);
+    lastScanISO = data.lastScan || null;
+    document.getElementById('lastScanDisplay').innerText = lastScanISO ? new Date(lastScanISO).toLocaleString('vi-VN') : 'Chưa quét lần nào';
+    updateTimeBadge();
+
+    refreshDashboard();
+    if (!silent) updateStatus('Đồng bộ hoàn tất!', `Đã tải ${allRecords.length} bản ghi từ Google Sheets`, 100, 'done');
+  } catch (err) {
+    console.error(err);
+    document.getElementById('lastScanDisplay').innerText = 'Lỗi kết nối';
+    updateStatus('Lỗi kết nối Google Sheets!', String(err.message || err), 0, 'error');
+  }
+}
+
+function refreshDashboard() {
+  updateKPIs();
+  renderAlerts();
+  if (currentTab === 'overview') renderCharts();
+  renderPhrases();
+  renderFacets();
+  renderFeed(true);
+  renderTimeline();
+}
+
+/* ---------- Phát hiện nguồn & sắc thái ---------- */
+function detectSource(url) {
+  let host = '';
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, '').replace(/^m\./, ''); }
+  catch { return 'Báo chí / Web'; }
+  if (host.endsWith('facebook.com') || host === 'fb.com' || host === 'fb.watch') return 'Facebook';
+  if (host.endsWith('tiktok.com')) return 'TikTok';
+  if (host.endsWith('youtube.com') || host === 'youtu.be') return 'YouTube';
+  if (host.endsWith('threads.net') || host.endsWith('threads.com')) return 'Threads';
+  if (host.endsWith('instagram.com')) return 'Instagram';
+  if (host === 'x.com' || host.endsWith('twitter.com')) return 'X (Twitter)';
+  if (host.endsWith('reddit.com')) return 'Reddit';
+  if (host.endsWith('zalo.me')) return 'Zalo';
+  return host;
+}
+
+function analyzeSentiment(text) {
+  const t = norm(text);
+  if (negativeKeywords.some(k => hasKw(t, k))) return 'Cần lưu ý';
+  if (positiveKeywords.some(k => hasKw(t, k))) return 'Tích cực';
+  return 'Trung tính';
+}
+
+function isRelevant(item) {
+  const f = fold(`${item.title} ${item.snippet} ${decodeURIComponentSafe(item.link).replace(/[-_/.]/g, ' ')}`);
+  if (!f.includes('trang an')) return false;
+  const schoolHint = ['tieu hoc', 'th trang an', 'hoan kiem', 'nha chung', 'ha noi', 'truong'].some(k => f.includes(k));
+  if (!schoolHint) return false;
+  const tourism = ['ninh binh', 'tam coc', 'bai dinh', 'khu du lich', 'quan the danh thang', 'di san van hoa va thien nhien'].some(k => f.includes(k));
+  if (tourism && !['hoan kiem', 'nha chung'].some(k => f.includes(k))) return false;
+  return true;
+}
+function decodeURIComponentSafe(s) { try { return decodeURIComponent(s || ''); } catch (e) { return s || ''; } }
+
+function normLink(u) {
+  try {
+    const x = new URL(u);
+    x.hash = '';
+    ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(p => x.searchParams.delete(p));
+    return (x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, '') + x.search).toLowerCase();
+  } catch (e) { return String(u || '').toLowerCase(); }
+}
+
+/* ---------- Quét dữ liệu ---------- */
+function collectCount(map, key, extra) {
+  if (!key) return;
+  const k = String(key).trim();
+  if (!k) return;
+  if (!map[k]) map[k] = Object.assign({ count: 0 }, extra || {});
+  map[k].count++;
+}
+
+function toItem(raw, type) {
+  let snippet = raw.snippet || raw.description || '';
+  if (type === 'videos') {
+    const extra = [raw.channel, raw.duration].filter(Boolean).join(' • ');
+    if (extra) snippet = snippet ? `${extra} — ${snippet}` : extra;
+  }
+  if (type === 'news' && raw.source && !snippet.includes(raw.source)) snippet = snippet ? `${snippet}` : `Nguồn: ${raw.source}`;
+  const title = raw.title || '';
+  return {
+    title,
+    link: raw.link,
+    snippet,
+    date: raw.date || raw.publishedDate || 'Mới cập nhật',
+    source: detectSource(raw.link),
+    sentiment: analyzeSentiment(`${title} ${snippet}`)
+  };
+}
+
+async function runQuery(q, ctx) {
+  const out = [];
+  const pageable = PAGEABLE.includes(q.type);
+  const pages = pageable ? ctx.pages : 1;
+  for (let p = 1; p <= pages; p++) {
+    const body = { q: q.text, gl: 'vn', hl: 'vi' };
+    if (pageable) {
+      body.num = RESULTS_PER_PAGE;
+      if (p > 1) body.page = p;
+      if (ctx.tbs) body.tbs = ctx.tbs;
+    }
+    const data = await serperCall(q.type, body);
+    let list = [];
+
+    if (q.type === 'search') {
+      list = data.organic || [];
+      (data.relatedSearches || []).forEach(r => { if (fold(r.query).includes('trang an')) collectCount(ctx.trends.related, r.query); });
+      (data.peopleAlsoAsk || []).forEach(r => {
+        const blob = fold(`${r.question} ${r.title} ${r.snippet}`);
+        if (blob.includes('trang an')) collectCount(ctx.trends.paa, r.question, { snippet: r.snippet || '', link: r.link || '', title: r.title || '' });
+      });
+    } else if (q.type === 'news') list = data.news || [];
+    else if (q.type === 'videos') list = data.videos || [];
+    else if (q.type === 'places') {
+      (data.places || []).forEach(pl => {
+        if (fold(pl.title).includes('trang an')) ctx.trends.places.push(pl);
+      });
+      return out;
+    } else if (q.type === 'autocomplete') {
+      (data.suggestions || []).forEach(s => collectCount(ctx.trends.autocomplete, s.value));
+      return out;
+    }
+
+    list.forEach(item => { if (item.link) out.push(toItem(item, q.type)); });
+    if (list.length < 5) break;
+  }
+  return out;
+}
+
+async function saveItems(gasUrl, items) {
+  let added = 0;
+  const chunkSize = 150;
+  const chunks = items.length ? Math.ceil(items.length / chunkSize) : 1;
+  for (let i = 0; i < chunks; i++) {
+    const chunk = items.slice(i * chunkSize, (i + 1) * chunkSize);
+    const res = await fetch(gasUrl, { method: 'POST', body: JSON.stringify({ items: chunk }) });
+    if (!res.ok) throw new Error(`Apps Script trả về mã ${res.status}`);
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { throw new Error('Apps Script không trả về JSON khi lưu: ' + text.slice(0, 80).replace(/\s+/g, ' ')); }
+    if (data.error) throw new Error('Apps Script: ' + data.error);
+    added += data.added || 0;
+  }
+  return added;
+}
+
+async function startListening() {
+  if (scanning) return;
+  const gasUrl = getGasUrl();
+  if (!gasUrl || !getKeys().length) {
+    alert('Vui lòng cấu hình Google Apps Script URL và Serper API Key trước!');
+    togglePanel('configPanel');
+    return;
+  }
+  if (!availableKeys().length) {
+    alert('Tất cả API key đã hết credit. Hãy thêm key mới hoặc bấm "Đặt lại trạng thái các key" trong phần Kết nối API.');
+    togglePanel('configPanel');
+    return;
+  }
+  const queries = parseQueries(document.getElementById('customQueries').value);
+  if (!queries.length) { alert('Chưa có truy vấn nào. Hãy mở "Bộ từ khóa & Tùy chọn quét".'); return; }
+
+  scanning = true;
+  const btn = document.getElementById('scanBtn');
+  btn.disabled = true;
+  btn.classList.add('opacity-50');
+  saveOptions();
+
+  const ctx = {
+    tbs: getTbs(),
+    pages: parseInt(LS.get('optPages', '1'), 10) || 1,
+    trends: { autocomplete: {}, related: {}, paa: {}, places: [] }
+  };
+
+  const queue = queries.slice();
+  const collected = [];
+  const failed = [];
+  let done = 0;
+  let noKeyErr = null;
+
+  const worker = async () => {
+    while (queue.length && !noKeyErr) {
+      const q = queue.shift();
+      try {
+        const items = await runQuery(q, ctx);
+        collected.push(...items);
+      } catch (e) {
+        if (e.code === 'NO_KEY') noKeyErr = e;
+        else { console.error('Lỗi truy vấn:', q.text, e); failed.push({ q, e }); }
+      }
+      done++;
+      const pct = Math.round((done / queries.length) * 85);
+      updateStatus(`Đang quét ${done}/${queries.length} truy vấn...`, `Vừa xong: [${q.group}] ${q.text}`, pct);
+    }
+  };
+
+  try {
+    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+    const okCount = done - failed.length - (noKeyErr ? 1 : 0);
+    if (okCount <= 0) throw noKeyErr || (failed[0] && failed[0].e) || new Error('Không truy vấn nào thành công. Kiểm tra mạng hoặc API Key.');
+
+    // Loại trùng, lọc liên quan
+    const seen = new Set();
+    let duplicates = 0, irrelevant = 0;
+    const filterOn = LS.get('optRelevance', '1') === '1';
+    const finalItems = [];
+    for (const it of collected) {
+      const key = normLink(it.link);
+      if (seen.has(key)) { duplicates++; continue; }
+      seen.add(key);
+      if (filterOn && !isRelevant(it)) { irrelevant++; continue; }
+      finalItems.push(it);
+    }
+
+    updateStatus(`Đang lưu ${finalItems.length} kết quả vào Google Sheets...`, 'Hệ thống tự động loại bỏ bài đã có & cập nhật mốc thời gian mới', 92);
+    const added = await saveItems(gasUrl, finalItems);
+
+    saveTrends(ctx.trends);
+    renderTrends();
+    await loadFromSheet(true);
+
+    const warnings = [];
+    if (failed.length) warnings.push(`${failed.length} truy vấn lỗi (ví dụ: ${failed[0].e.message})`);
+    if (noKeyErr) warnings.push(`${queue.length + 1} truy vấn chưa chạy vì hết key: ${noKeyErr.message}`);
+    const summary = `Tìm thấy ${collected.length} kết quả, loại ${duplicates} trùng${filterOn ? `, ${irrelevant} không liên quan` : ''}, lưu ${finalItems.length} bài (thêm mới ${added}).`;
+    updateStatus(`Quét hoàn tất! Thêm mới ${added} tin bài.`, warnings.length ? `${summary} Lưu ý: ${warnings.join(' | ')}` : summary, 100, warnings.length ? 'warn' : 'done');
+  } catch (error) {
+    console.error(error);
+    updateStatus('Lỗi trong quá trình quét!', String(error.message || error), 0, 'error');
+  } finally {
+    scanning = false;
+    btn.disabled = false;
+    btn.classList.remove('opacity-50');
+    renderKeyStatus();
+    updateCreditsKPI();
+  }
+}
+
+/* ---------- Xu hướng tìm kiếm ---------- */
+function toSortedList(map) {
+  return Object.entries(map).map(([q, v]) => Object.assign({ q }, v)).sort((a, b) => b.count - a.count);
+}
+function saveTrends(t) {
+  let prev = {};
+  try { prev = JSON.parse(LS.get('trendsV2', '{}')) || {}; } catch (e) {}
+  const next = {
+    at: new Date().toISOString(),
+    autocomplete: Object.keys(t.autocomplete).length ? toSortedList(t.autocomplete).slice(0, 40) : (prev.autocomplete || []),
+    related: Object.keys(t.related).length ? toSortedList(t.related).slice(0, 40) : (prev.related || []),
+    paa: Object.keys(t.paa).length ? toSortedList(t.paa).slice(0, 12) : (prev.paa || []),
+    places: t.places.length ? t.places.slice(0, 3) : (prev.places || [])
+  };
+  LS.set('trendsV2', JSON.stringify(next));
+}
+function renderTrends() {
+  let t = null;
+  try { t = JSON.parse(LS.get('trendsV2', 'null')); } catch (e) {}
+  const empty = '<span class="text-xs text-slate-400">Chưa có dữ liệu</span>';
+  if (!t) {
+    ['trendAutocomplete', 'trendRelated', 'trendPaa', 'trendPlaces'].forEach(id => document.getElementById(id).innerHTML = empty);
+    return;
+  }
+  document.getElementById('trendsStamp').innerText = 'Cập nhật: ' + new Date(t.at).toLocaleString('vi-VN');
+  const chips = (arr, cls) => arr.length
+    ? arr.map(x => `<span class="chip ${cls}" data-phrase="${esc(x.q)}" onclick="searchPhrase(this.dataset.phrase)">${esc(x.q)}${x.count > 1 ? ` <b>×${x.count}</b>` : ''}</span>`).join('')
+    : empty;
+  document.getElementById('trendAutocomplete').innerHTML = chips(t.autocomplete || [], 'bg-blue-50 text-blue-700 hover:bg-blue-100');
+  document.getElementById('trendRelated').innerHTML = chips(t.related || [], 'bg-violet-50 text-violet-700 hover:bg-violet-100');
+  document.getElementById('trendPaa').innerHTML = (t.paa || []).length
+    ? t.paa.map(p => `<div class="text-xs"><div class="font-semibold text-slate-800">${esc(p.q)}</div>${p.snippet ? `<div class="text-slate-500 line-clamp-3">${esc(p.snippet)}</div>` : ''}${p.link ? `<a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(p.link))}">${esc(p.title || 'Nguồn')}</a>` : ''}</div>`).join('')
+    : empty;
+  document.getElementById('trendPlaces').innerHTML = (t.places || []).length
+    ? t.places.map(pl => {
+        const q = encodeURIComponent(`${pl.title || ''} ${pl.address || ''}`);
+        return `<div class="text-xs mb-2">
+<div class="font-bold text-slate-800">${esc(pl.title)}</div>
+<div class="text-amber-500 font-bold text-base">${pl.rating != null ? '★ ' + esc(pl.rating) : '-'} <span class="text-xs text-slate-500 font-medium">${pl.ratingCount != null ? '(' + esc(pl.ratingCount) + ' đánh giá)' : ''}</span></div>
+<div class="text-slate-500">${esc(pl.address || '')}</div>
+${pl.category ? `<div class="text-slate-400">${esc(pl.category)}</div>` : ''}
+<a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${q}">Mở trên Google Maps</a></div>`;
+      }).join('')
+    : empty;
+}
+
+/* ---------- KPI ---------- */
+function updateKPIs() {
+  const total = allRecords.length;
+  const social = allRecords.filter(r => r._cat === 'SOCIAL').length;
+  const news = total - social;
+  const alerts = allRecords.filter(r => r.sentiment === 'Cần lưu ý').length;
+  const pos = allRecords.filter(r => r.sentiment === 'Tích cực').length;
+  const now = Date.now();
+  const n24 = allRecords.filter(r => r._ts && now - r._ts <= 864e5).length;
+  const n7 = allRecords.filter(r => r._ts && now - r._ts <= 7 * 864e5).length;
+
+  document.getElementById('totalCount').innerText = total;
+  document.getElementById('socialCount').innerText = social;
+  document.getElementById('newsCount').innerText = news;
+  document.getElementById('alertCount').innerText = alerts;
+  document.getElementById('socialPercent').innerText = total ? `(${Math.round(social / total * 100)}%)` : '(0%)';
+  document.getElementById('newsPercent').innerText = total ? `(${Math.round(news / total * 100)}%)` : '(0%)';
+  document.getElementById('new24h').innerText = n24;
+  document.getElementById('new7d').innerText = n7;
+
+  const idx = total ? Math.round((pos - alerts) / total * 100) : 0;
+  const idxEl = document.getElementById('sentimentIndex');
+  idxEl.innerText = (idx > 0 ? '+' : '') + idx;
+  idxEl.className = 'text-2xl font-extrabold ' + (idx > 0 ? 'text-emerald-600' : idx < 0 ? 'text-red-600' : 'text-slate-900');
+  document.getElementById('positiveRate').innerText = total ? `(${Math.round(pos / total * 100)}% tích cực)` : '(0% tích cực)';
+
+  const counts = {};
+  allRecords.forEach(r => { counts[r.source] = (counts[r.source] || 0) + 1; });
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  document.getElementById('distinctSources').innerText = entries.length;
+  document.getElementById('topSourceNote').innerText = entries.length ? `Nhiều nhất: ${entries[0][0]} (${entries[0][1]})` : '-';
+  updateCreditsKPI();
+}
+
+/* ---------- Cảnh báo ---------- */
+function renderAlerts() {
+  const list = allRecords.filter(r => r.sentiment === 'Cần lưu ý').sort((a, b) => b._ts - a._ts).slice(0, 6);
+  const box = document.getElementById('alertList');
+  if (!list.length) {
+    box.innerHTML = '<div class="col-span-full text-sm text-emerald-600 py-4 text-center"><i class="fa-solid fa-circle-check mr-1"></i>Hiện chưa có tin nào chứa từ khóa nhạy cảm.</div>';
+    return;
+  }
+  box.innerHTML = list.map(r => `
+<div class="border border-red-200 bg-red-50/30 rounded-xl p-3">
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-bold text-slate-700">${esc(r.source)}</span>
+<span class="text-slate-400">Quét: ${esc(r.scannedAt)}</span>
+</div>
+<a href="${esc(safeUrl(r.link))}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-slate-900 hover:text-red-700 line-clamp-2">${esc(r.title)}</a>
+<p class="text-xs text-slate-600 line-clamp-2 mt-1">${esc(r.snippet)}</p>
+</div>`).join('');
+}
+
+/* ---------- Biểu đồ ---------- */
+function makeChart(key, id, config) {
+  if (charts[key]) charts[key].destroy();
+  charts[key] = new Chart(document.getElementById(id), config);
+}
+
+function renderCharts() {
+  // 1. Xu hướng theo ngày quét
+  const g = {};
+  allRecords.forEach(r => {
+    let key = '0000';
+    if (r._ts) {
+      const d = new Date(r._ts);
+      key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    if (!g[key]) g[key] = { social: 0, news: 0, alert: 0 };
+    if (r._cat === 'SOCIAL') g[key].social++; else g[key].news++;
+    if (r.sentiment === 'Cần lưu ý') g[key].alert++;
+  });
+  const keys = Object.keys(g).sort().slice(-14);
+  const lbl = k => k === '0000' ? 'Khác' : `${k.slice(8)}/${k.slice(5, 7)}`;
+  makeChart('trend', 'trendChart', {
+    type: 'line',
+    data: {
+      labels: keys.length ? keys.map(lbl) : ['Chưa có dữ liệu'],
+      datasets: [
+        { label: 'Báo chí & Web', data: keys.map(k => g[k].news), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', fill: true, tension: 0.35 },
+        { label: 'Mạng xã hội', data: keys.map(k => g[k].social), borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.12)', fill: true, tension: 0.35 },
+        { label: 'Cần lưu ý', data: keys.map(k => g[k].alert), borderColor: '#ef4444', borderDash: [5, 4], fill: false, tension: 0.35 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  // 2. Phân bổ kênh
+  const sc = { 'Facebook': 0, 'TikTok': 0, 'YouTube': 0, 'Threads/IG': 0, 'MXH khác': 0, 'Diễn đàn': 0, 'Cổng TTĐT': 0, 'Báo chí & Web': 0 };
+  allRecords.forEach(r => {
+    if (r.source === 'Facebook') sc['Facebook']++;
+    else if (r.source === 'TikTok') sc['TikTok']++;
+    else if (r.source === 'YouTube') sc['YouTube']++;
+    else if (r.source === 'Threads' || r.source === 'Instagram') sc['Threads/IG']++;
+    else if (r._cat === 'SOCIAL') sc['MXH khác']++;
+    else if (r._cat === 'FORUM') sc['Diễn đàn']++;
+    else if (r._cat === 'GOV') sc['Cổng TTĐT']++;
+    else sc['Báo chí & Web']++;
+  });
+  makeChart('source', 'sourceChart', {
+    type: 'doughnut',
+    data: { labels: Object.keys(sc), datasets: [{ data: Object.values(sc), backgroundColor: ['#2563eb', '#0f172a', '#ef4444', '#8b5cf6', '#f59e0b', '#14b8a6', '#64748b', '#10b981'], borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } }
+  });
+
+  // 3. Sắc thái
+  const se = { 'Tích cực': 0, 'Trung tính': 0, 'Cần lưu ý': 0 };
+  allRecords.forEach(r => { if (se[r.sentiment] !== undefined) se[r.sentiment]++; else se['Trung tính']++; });
+  makeChart('sentiment', 'sentimentChart', {
+    type: 'bar',
+    data: { labels: Object.keys(se), datasets: [{ label: 'Số bài viết', data: Object.values(se), backgroundColor: ['#10b981', '#94a3b8', '#ef4444'], borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  // 4. Top nguồn
+  const dc = {};
+  allRecords.forEach(r => { dc[r.source] = (dc[r.source] || 0) + 1; });
+  const top = Object.entries(dc).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  makeChart('domain', 'domainChart', {
+    type: 'bar',
+    data: { labels: top.map(x => x[0]), datasets: [{ label: 'Số bài', data: top.map(x => x[1]), backgroundColor: '#3b82f6', borderRadius: 5 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  // 5. Chủ đề
+  const tc = {};
+  allRecords.forEach(r => { tc[r._topic] = (tc[r._topic] || 0) + 1; });
+  const tEntries = Object.entries(tc).sort((a, b) => b[1] - a[1]);
+  makeChart('topic', 'topicChart', {
+    type: 'bar',
+    data: { labels: tEntries.map(x => x[0]), datasets: [{ label: 'Số bài', data: tEntries.map(x => x[1]), backgroundColor: '#8b5cf6', borderRadius: 5 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  // 6. Sắc thái theo loại kênh
+  const cats = [['SOCIAL', 'Mạng xã hội'], ['PRESS', 'Báo chí & Web'], ['FORUM', 'Diễn đàn'], ['GOV', 'Cổng TTĐT']];
+  const countBy = s => cats.map(([c]) => allRecords.filter(r => r._cat === c && r.sentiment === s).length);
+  makeChart('channelSent', 'channelSentChart', {
+    type: 'bar',
+    data: {
+      labels: cats.map(c => c[1]),
+      datasets: [
+        { label: 'Tích cực', data: countBy('Tích cực'), backgroundColor: '#10b981' },
+        { label: 'Trung tính', data: countBy('Trung tính'), backgroundColor: '#94a3b8' },
+        { label: 'Cần lưu ý', data: countBy('Cần lưu ý'), backgroundColor: '#ef4444' }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+}
+
+/* ---------- Cụm từ nổi bật ---------- */
+function renderPhrases() {
+  const counts = {};
+  allRecords.forEach(r => {
+    const tokens = norm(`${r.title || ''} ${r.snippet || ''}`).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const seenHere = new Set();
+    for (let i = 0; i < tokens.length - 1; i++) {
+      const a = tokens[i], b = tokens[i + 1];
+      if (a.length < 2 || b.length < 2) continue;
+      if (STOPWORDS.has(a) || STOPWORDS.has(b) || BRAND_TOKENS.has(a) || BRAND_TOKENS.has(b)) continue;
+      if (/^\d+$/.test(a) || /^\d+$/.test(b)) continue;
+      const bg = `${a} ${b}`;
+      if (BRAND_BIGRAMS.has(bg) || seenHere.has(bg)) continue;
+      seenHere.add(bg);
+      counts[bg] = (counts[bg] || 0) + 1;
+    }
+  });
+  const top = Object.entries(counts).filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  const box = document.getElementById('phraseChips');
+  box.innerHTML = top.length
+    ? top.map(([p, c]) => `<span class="chip bg-slate-100 text-slate-700 hover:bg-slate-200" data-phrase="${esc(p)}" onclick="searchPhrase(this.dataset.phrase)">${esc(p)} <b class="text-slate-500">${c}</b></span>`).join('')
+    : '<span class="text-xs text-slate-400">Chưa đủ dữ liệu để thống kê cụm từ.</span>';
+}
+
+
+/* ---------- Tab điều hướng ---------- */
+const TAB_IDS = ['overview', 'feed', 'timeline', 'trends'];
+let currentTab = LS.get('tab', 'overview');
+function switchTab(t) {
+  if (!TAB_IDS.includes(t)) t = 'overview';
+  currentTab = t;
+  LS.set('tab', t);
+  TAB_IDS.forEach(x => {
+    document.getElementById('tab-' + x).classList.toggle('hidden', x !== t);
+    document.getElementById('tabBtn-' + x).className = 'tab-btn ' + (x === t ? 'tab-active' : 'tab-idle');
+  });
+  if (t === 'overview') renderCharts();
+  if (t === 'timeline') renderTimeline();
+}
+
+/* ---------- Bộ lọc, nhóm & danh sách tin ---------- */
+const F = { cat: 'ALL', source: 'ALL', topic: 'ALL', sent: 'ALL', range: 'ALL', q: '' };
+const CAT_LABELS = { SOCIAL: 'Mạng xã hội', PRESS: 'Báo chí & Web', FORUM: 'Diễn đàn', GOV: 'Cổng TTĐT' };
+const RANGE_LABELS = { '1': '24 giờ qua', '7': '7 ngày qua', '30': '30 ngày qua' };
+const SENT_ORDER = ['Cần lưu ý', 'Tích cực', 'Trung tính'];
+const SENT_DOT = { 'Cần lưu ý': 'bg-red-500', 'Tích cực': 'bg-emerald-500', 'Trung tính': 'bg-slate-400' };
+const pad2 = n => String(n).padStart(2, '0');
+
+function initFeedControls() {
+  document.getElementById('groupFilter').value = LS.get('feedGroup', 'topic');
+  document.getElementById('sortFilter').value = LS.get('feedSort', 'new');
+  document.getElementById('clusterToggle').checked = LS.get('feedCluster', '1') === '1';
+}
+function onViewChange() {
+  LS.set('feedGroup', document.getElementById('groupFilter').value);
+  LS.set('feedSort', document.getElementById('sortFilter').value);
+  LS.set('feedCluster', document.getElementById('clusterToggle').checked ? '1' : '0');
+  renderFeed(true);
+}
+let searchTimer = null;
+function onSearch(v) {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { F.q = v.trim(); renderFacets(); renderFeed(true); }, 200);
+}
+function setF(k, v) {
+  F[k] = (F[k] === v) ? 'ALL' : v;
+  renderFacets();
+  renderFeed(true);
+}
+function clearF(k) {
+  if (k === 'q') { F.q = ''; document.getElementById('searchLocal').value = ''; } else F[k] = 'ALL';
+  renderFacets();
+  renderFeed(true);
+}
+function clearAllF() {
+  Object.keys(F).forEach(k => { F[k] = k === 'q' ? '' : 'ALL'; });
+  document.getElementById('searchLocal').value = '';
+  renderFacets();
+  renderFeed(true);
+}
+function showAlerts() {
+  clearAllF();
+  F.sent = 'Cần lưu ý';
+  switchTab('feed');
+  renderFacets();
+  renderFeed(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function searchPhrase(p) {
+  clearAllF();
+  F.q = p;
+  document.getElementById('searchLocal').value = p;
+  switchTab('feed');
+  renderFacets();
+  renderFeed(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function sortList(list) {
+  const sort = document.getElementById('sortFilter').value;
+  if (sort === 'new') list.sort((a, b) => b._ts - a._ts);
+  else if (sort === 'old') list.sort((a, b) => a._ts - b._ts);
+  else if (sort === 'neg') list.sort((a, b) => (b.sentiment === 'Cần lưu ý') - (a.sentiment === 'Cần lưu ý') || b._ts - a._ts);
+  else if (sort === 'source') list.sort((a, b) => String(a.source).localeCompare(String(b.source)) || b._ts - a._ts);
+  return list;
+}
+
+// exclude: tên bộ lọc bỏ qua khi đếm số lượng cho thanh bên (để biết chọn thêm sẽ ra bao nhiêu tin)
+function getFiltered(exclude) {
+  const now = Date.now();
+  const qf = fold(F.q);
+  const list = allRecords.filter(item => {
+    if (exclude !== 'cat' && F.cat !== 'ALL' && item._cat !== F.cat) return false;
+    if (exclude !== 'sent' && F.sent !== 'ALL' && item.sentiment !== F.sent) return false;
+    if (exclude !== 'topic' && F.topic !== 'ALL' && item._topic !== F.topic) return false;
+    if (exclude !== 'source' && F.source !== 'ALL' && item.source !== F.source) return false;
+    if (exclude !== 'range' && F.range !== 'ALL' && !(item._ts && now - item._ts <= parseInt(F.range, 10) * 864e5)) return false;
+    if (qf) {
+      if (!item._blob) item._blob = fold(`${item.title} ${item.snippet} ${item.source}`);
+      if (!item._blob.includes(qf)) return false;
+    }
+    return true;
+  });
+  return exclude ? list : sortList(list);
+}
+
+function countBy(list, fn) {
+  const m = {};
+  list.forEach(r => { const k = fn(r); m[k] = (m[k] || 0) + 1; });
+  return m;
+}
+
+function facetBlock(title, key, opts) {
+  const rows = opts.filter(o => o.count > 0 || F[key] === o.value).map(o => {
+    const act = F[key] === o.value;
+    return `<button data-k="${key}" data-v="${esc(o.value)}" onclick="setF(this.dataset.k, this.dataset.v)" class="w-full flex items-center justify-between gap-2 text-left px-2.5 py-1.5 rounded-lg text-xs transition ${act ? 'bg-slate-900 text-white font-bold' : 'hover:bg-slate-100 text-slate-700'}"><span class="truncate">${o.label}</span><span class="font-mono ${act ? 'text-slate-300' : 'text-slate-400'}">${o.count}</span></button>`;
+  }).join('');
+  return `<div><h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1 px-1">${title}</h4><div class="space-y-0.5">${rows || '<div class="text-xs text-slate-400 px-2">Không có dữ liệu</div>'}</div></div>`;
+}
+
+function renderFacets() {
+  const box = document.getElementById('facetBox');
+  document.getElementById('tabCountFeed').innerText = allRecords.length;
+  const now = Date.now();
+
+  const cCat = countBy(getFiltered('cat'), r => r._cat);
+  const cSent = countBy(getFiltered('sent'), r => r.sentiment);
+  const cTopic = countBy(getFiltered('topic'), r => r._topic);
+  const cSrc = countBy(getFiltered('source'), r => r.source);
+  const cRange = { '1': 0, '7': 0, '30': 0 };
+  getFiltered('range').forEach(r => {
+    if (!r._ts) return;
+    const d = now - r._ts;
+    if (d <= 864e5) cRange['1']++;
+    if (d <= 7 * 864e5) cRange['7']++;
+    if (d <= 30 * 864e5) cRange['30']++;
+  });
+
+  const srcEntries = Object.entries(cSrc).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  if (F.source !== 'ALL' && !srcEntries.some(e => e[0] === F.source)) srcEntries.push([F.source, cSrc[F.source] || 0]);
+
+  const html = [
+    facetBlock('Sắc thái', 'sent', SENT_ORDER.map(s => ({ value: s, label: `<span class="inline-block w-2 h-2 rounded-full ${SENT_DOT[s]} mr-1.5"></span>${s}`, count: cSent[s] || 0 }))),
+    facetBlock('Loại kênh', 'cat', Object.keys(CAT_LABELS).map(c => ({ value: c, label: CAT_LABELS[c], count: cCat[c] || 0 }))),
+    facetBlock('Chủ đề', 'topic', Object.entries(cTopic).sort((a, b) => b[1] - a[1]).map(([t, c]) => ({ value: t, label: esc(t), count: c }))),
+    facetBlock('Nguồn (top 15)', 'source', srcEntries.map(([s, c]) => ({ value: s, label: esc(s), count: c }))),
+    facetBlock('Thời điểm quét', 'range', ['1', '7', '30'].map(r => ({ value: r, label: RANGE_LABELS[r], count: cRange[r] })))
+  ].join('');
+
+  const activeN = Object.keys(F).filter(k => (k === 'q' ? F.q : F[k] !== 'ALL')).length;
+  document.getElementById('activeFilterCount').innerText = activeN ? `${activeN} bộ lọc đang bật` : '';
+  box.innerHTML = (activeN ? '<button onclick="clearAllF()" class="w-full text-xs font-semibold text-blue-600 hover:underline text-left px-1">× Xóa tất cả bộ lọc</button>' : '') + html;
+}
+
+function renderActiveFilters() {
+  const parts = [];
+  if (F.sent !== 'ALL') parts.push(['sent', 'Sắc thái: ' + F.sent]);
+  if (F.cat !== 'ALL') parts.push(['cat', 'Kênh: ' + CAT_LABELS[F.cat]]);
+  if (F.topic !== 'ALL') parts.push(['topic', 'Chủ đề: ' + F.topic]);
+  if (F.source !== 'ALL') parts.push(['source', 'Nguồn: ' + F.source]);
+  if (F.range !== 'ALL') parts.push(['range', 'Quét ' + RANGE_LABELS[F.range]]);
+  if (F.q) parts.push(['q', 'Từ khóa: ' + F.q]);
+  document.getElementById('activeFilters').innerHTML = parts.map(([k, l]) =>
+    `<span class="chip bg-blue-50 text-blue-700">${esc(l)}<button data-k="${k}" onclick="clearF(this.dataset.k)" class="ml-1 hover:text-red-600" title="Bỏ bộ lọc">×</button></span>`
+  ).join('') + (parts.length > 1 ? '<button onclick="clearAllF()" class="text-xs text-slate-500 underline">Xóa tất cả</button>' : '');
+}
+
+/* Gộp tin trùng nội dung: cùng tiêu đề (đã bỏ tên trường, địa danh, đuôi tên báo) hoặc cùng link */
+const BRAND_STRIP = ['truong tieu hoc trang an', 'tieu hoc trang an', 'th trang an', 'ha noi', 'hoan kiem', 'nha chung', 'facebook', 'tiktok', 'youtube'];
+function clusterKey(r) {
+  const t = String(r.title || '').replace(/\s+[-|–—·]\s+[^-|–—·]{2,45}$/, '');
+  let k = fold(t).replace(/[^a-z0-9]+/g, ' ').trim();
+  BRAND_STRIP.forEach(b => { k = k.split(b).join(' '); });
+  k = k.replace(/\s+/g, ' ').trim();
+  return k.length >= 18 ? 'T:' + k.slice(0, 80) : 'L:' + normLink(r.link);
+}
+function clusterize(list) {
+  const map = new Map();
+  const out = [];
+  list.forEach(r => {
+    const k = clusterKey(r);
+    if (map.has(k)) map.get(k).extras.push(r);
+    else { const c = { item: r, extras: [] }; map.set(k, c); out.push(c); }
+  });
+  return out;
+}
+
+function groupLabelOf(r, mode) {
+  if (mode === 'topic') return r._topic;
+  if (mode === 'source') return String(r.source);
+  if (mode === 'cat') return CAT_LABELS[r._cat] || r._cat;
+  if (mode === 'sentiment') return r.sentiment;
+  if (mode === 'day') {
+    if (!r._ts) return 'Không rõ ngày quét';
+    const d = new Date(r._ts);
+    return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+  }
+  return '';
+}
+function buildGroups(clusters, mode) {
+  if (mode === 'none') return [{ label: null, items: clusters }];
+  const map = new Map();
+  clusters.forEach(c => {
+    const l = groupLabelOf(c.item, mode);
+    if (!map.has(l)) map.set(l, { label: l, items: [], ts: 0 });
+    const g = map.get(l);
+    g.items.push(c);
+    g.ts = Math.max(g.ts, c.item._ts || 0);
+  });
+  const groups = Array.from(map.values());
+  if (mode === 'sentiment') groups.sort((a, b) => SENT_ORDER.indexOf(a.label) - SENT_ORDER.indexOf(b.label));
+  else if (mode === 'day') groups.sort((a, b) => b.ts - a.ts);
+  else groups.sort((a, b) => b.items.length - a.items.length);
+  return groups;
+}
+
+function sourceIcon(item) {
+  return {
+    'Facebook': '<i class="fa-brands fa-facebook text-blue-600"></i>',
+    'TikTok': '<i class="fa-brands fa-tiktok text-slate-900"></i>',
+    'YouTube': '<i class="fa-brands fa-youtube text-red-600"></i>',
+    'Threads': '<i class="fa-brands fa-threads text-slate-800"></i>',
+    'Instagram': '<i class="fa-brands fa-instagram text-pink-600"></i>',
+    'X (Twitter)': '<i class="fa-brands fa-x-twitter text-slate-900"></i>',
+    'Reddit': '<i class="fa-brands fa-reddit text-orange-600"></i>'
+  }[item.source] || (item._cat === 'FORUM' ? '<i class="fa-regular fa-comments text-teal-600"></i>' : item._cat === 'GOV' ? '<i class="fa-solid fa-landmark text-slate-600"></i>' : '<i class="fa-regular fa-newspaper text-emerald-600"></i>');
+}
+
+function itemHtml(c, showTopic) {
+  const item = c.item;
+  let badge = '<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full text-[11px] font-medium">Trung tính</span>';
+  let border = 'border-slate-200/90';
+  if (item.sentiment === 'Cần lưu ý') {
+    badge = '<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-[11px] font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i>Cần lưu ý</span>';
+    border = 'border-red-300 bg-red-50/20';
+  } else if (item.sentiment === 'Tích cực') {
+    badge = '<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[11px] font-semibold"><i class="fa-solid fa-check mr-1"></i>Tích cực</span>';
+  }
+  const extras = c.extras.length
+    ? `<details class="mt-1.5"><summary class="text-[11px] text-blue-600 cursor-pointer select-none"><i class="fa-regular fa-copy mr-1"></i>+${c.extras.length} nguồn cùng nội dung</summary><ul class="mt-1 space-y-0.5 pl-1">${c.extras.map(e => `<li class="text-[11px] text-slate-500"><span class="font-semibold text-slate-600">${esc(e.source)}</span> · <a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(e.link))}">${esc(e.title)}</a></li>`).join('')}</ul></details>`
+    : '';
+  return `
+<article class="bg-white border ${border} rounded-xl p-3 flex gap-3 hover:border-blue-400 transition">
+<div class="w-8 h-8 shrink-0 rounded-lg bg-slate-100 flex items-center justify-center text-base">${sourceIcon(item)}</div>
+<div class="min-w-0 flex-1">
+<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
+<span class="font-bold text-slate-700">${esc(item.source)}</span><span>·</span>
+<span><i class="fa-regular fa-calendar mr-1"></i>Đăng: ${esc(item.publishedDate)}</span><span>·</span>
+<span>Quét: ${esc(item.scannedAt)}</span>
+</div>
+<a href="${esc(safeUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="block text-sm font-bold text-slate-900 hover:text-blue-700 leading-snug mt-0.5">${esc(item.title)}</a>
+<p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mt-0.5">${esc(item.snippet)}</p>
+<div class="flex flex-wrap items-center gap-1.5 mt-1.5">${badge}${showTopic ? `<span class="text-[10px] font-semibold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-md">${esc(item._topic)}</span>` : ''}</div>
+${extras}
+</div>
+</article>`;
+}
+
+function loadMore() { visibleLimit += FEED_PAGE_SIZE; renderFeed(false); }
+
+function renderFeed(reset = true) {
+  if (reset) visibleLimit = FEED_PAGE_SIZE;
+  renderActiveFilters();
+  const container = document.getElementById('resultsContainer');
+  const mode = document.getElementById('groupFilter').value;
+  const cluster = document.getElementById('clusterToggle').checked;
+
+  const flat = getFiltered();
+  const clusters = cluster ? clusterize(flat) : flat.map(i => ({ item: i, extras: [] }));
+  document.getElementById('filteredCount').innerText = flat.length;
+  document.getElementById('clusterNote').innerText = cluster && clusters.length !== flat.length
+    ? `(gộp còn ${clusters.length} mục, ${flat.length - clusters.length} tin trùng nội dung được xếp gọn)` : '';
+
+  if (!clusters.length) {
+    container.innerHTML = '<div class="bg-white p-10 rounded-2xl text-center text-slate-400 border border-slate-200">Không có bài viết nào khớp với bộ lọc hiện tại.</div>';
+    document.getElementById('loadMoreWrap').innerHTML = '';
+    return;
+  }
+
+  const groups = buildGroups(clusters, mode);
+  const showTopic = mode !== 'topic';
+  let budget = visibleLimit;
+  let rendered = 0;
+  let html = '';
+  groups.forEach((g, gi) => {
+    if (budget <= 0) return;
+    const shown = g.items.slice(0, budget);
+    budget -= shown.length;
+    rendered += shown.length;
+    const inner = shown.map(c => itemHtml(c, showTopic)).join('');
+    if (g.label === null) { html += `<div class="space-y-2">${inner}</div>`; return; }
+    const hidden = g.items.length - shown.length;
+    html += `<details open class="group">
+<summary class="cursor-pointer select-none flex items-center justify-between bg-slate-200/70 hover:bg-slate-200 rounded-lg px-3 py-2 text-sm font-bold text-slate-700">
+<span><i class="fa-solid fa-chevron-right chev text-[10px] mr-2"></i>${esc(g.label)}</span>
+<span class="text-xs font-mono text-slate-500">${g.items.length}</span>
+</summary>
+<div class="space-y-2 mt-2 mb-4">${inner}${hidden ? `<div class="text-xs text-slate-400 px-2">… còn ${hidden} mục trong nhóm này, bấm "Xem thêm" bên dưới</div>` : ''}</div>
+</details>`;
+  });
+  container.innerHTML = html;
+
+  const remaining = clusters.length - rendered;
+  document.getElementById('loadMoreWrap').innerHTML = remaining > 0
+    ? `<button onclick="loadMore()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow">Xem thêm ${Math.min(remaining, FEED_PAGE_SIZE)} mục (còn ${remaining})</button>`
+    : '';
+}
+
+/* ---------- Đọc ngày đăng ---------- */
+const MONTHS_EN = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12, january: 1, february: 2, march: 3, april: 4, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+function mkDate(y, mo, d) {
+  y = +y; mo = +mo; d = +d;
+  if (!(y >= 2005 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+  const dt = new Date(y, mo - 1, d, 12, 0, 0);
+  return dt.getMonth() === mo - 1 ? dt.getTime() : null;
+}
+function parsePublished(str, base, link) {
+  const raw = String(str || '').trim();
+  const now = Date.now();
+  const bts = base || now;
+  let res = null, src = 'field', approx = false;
+  const noYear = (mo, d) => {
+    const y = new Date(bts).getFullYear();
+    let t = mkDate(y, mo, d);
+    if (t !== null && t > bts + 864e5) t = mkDate(y - 1, mo, d);
+    return t;
+  };
+
+  if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) {            // Sheets tự đổi thành kiểu ngày
+    const t = Date.parse(raw);
+    if (!isNaN(t)) res = t;
+  }
+  if (res === null && raw) {
+    const s = fold(raw);
+    let m;
+    if ((m = s.match(/(\d+)\s*([a-z]+)\s*(?:truoc|ago)/))) {      // "3 ngày trước", "2 weeks ago"
+      const n = +m[1], u = m[2];
+      let ms = null;
+      if (/^(phut|min)/.test(u)) ms = n * 6e4;
+      else if (/^(gio|hour|hr)/.test(u)) ms = n * 36e5;
+      else if (/^(ngay|day)/.test(u)) ms = n * 864e5;
+      else if (/^(tuan|week)/.test(u)) ms = n * 7 * 864e5;
+      else if (/^(thang|month)/.test(u)) { ms = n * 30.4 * 864e5; approx = true; }
+      else if (/^(nam|year)/.test(u)) { ms = n * 365 * 864e5; approx = true; }
+      if (ms !== null) res = bts - ms;
+    } else if (/hom qua|yesterday/.test(s)) res = bts - 864e5;
+    else if (/hom nay|today|vua xong|just now/.test(s)) res = bts;
+    else if ((m = s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d{2})/))) res = mkDate(m[3], m[2], m[1]);
+    else if ((m = s.match(/(20\d{2})-(\d{1,2})-(\d{1,2})/))) res = mkDate(m[1], m[2], m[3]);
+    else if ((m = s.match(/(\d{1,2})\s*(?:thg|thang)\s*(\d{1,2})\s*,?\s*(20\d{2})/))) res = mkDate(m[3], m[2], m[1]);
+    else if ((m = s.match(/([a-z]{3,9})\.?\s+(\d{1,2})\s*,?\s*(20\d{2})/)) && MONTHS_EN[m[1]]) res = mkDate(m[3], MONTHS_EN[m[1]], m[2]);
+    else if ((m = s.match(/(\d{1,2})\s+([a-z]{3,9})\.?\s*,?\s*(20\d{2})/)) && MONTHS_EN[m[2]]) res = mkDate(m[3], MONTHS_EN[m[2]], m[1]);
+    else if ((m = s.match(/^(\d{1,2})\s*(?:thg|thang)\s*(\d{1,2})$/))) res = noYear(m[2], m[1]);
+    else if ((m = s.match(/^([a-z]{3,9})\.?\s+(\d{1,2})$/)) && MONTHS_EN[m[1]]) res = noYear(MONTHS_EN[m[1]], m[2]);
+    else if ((m = s.match(/^(\d{1,2})\s+([a-z]{3,9})\.?$/)) && MONTHS_EN[m[2]]) res = noYear(MONTHS_EN[m[2]], m[1]);
+  }
+  if (res === null) {                                  // đoán từ đường dẫn
+    const L = decodeURIComponentSafe(link || '');
+    let m = L.match(/\/(20\d{2})\/(\d{1,2})\/(\d{1,2})(?:\/|$|\?)/) || L.match(/-(20\d{2})(\d{2})(\d{2})\d{6}\.(?:htm|html)/);
+    if (m) { res = mkDate(m[1], m[2], m[3]); src = 'link'; }
+  }
+  if (res !== null && res > now + 864e5) res = null;   // ngày ở tương lai là sai
+  return res === null ? null : { ts: res, src, approx };
+}
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+}
+function periodOf(ts, gran) {
+  const d = new Date(ts);
+  const y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  if (gran === 'day') return { key: `${y}-${pad2(m + 1)}-${pad2(day)}`, label: fmtDate(ts), start: new Date(y, m, day).getTime() };
+  if (gran === 'week') {
+    const mon = new Date(y, m, day - ((d.getDay() + 6) % 7));
+    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+    return { key: 'w' + mon.getTime(), label: `Tuần ${pad2(mon.getDate())}/${pad2(mon.getMonth() + 1)} – ${fmtDate(sun.getTime())}`, start: mon.getTime() };
+  }
+  if (gran === 'year') return { key: String(y), label: `Năm ${y}`, start: new Date(y, 0, 1).getTime() };
+  return { key: `${y}-${pad2(m + 1)}`, label: `Tháng ${m + 1}/${y}`, start: new Date(y, m, 1).getTime() };
+}
+
+/* ---------- Tab Dòng thời gian ---------- */
+function initTimelineControls() {
+  const sel = document.getElementById('tlTopic');
+  sel.innerHTML = '<option value="ALL">Tất cả</option>' + TOPICS.map(t => `<option value="${esc(t[0])}">${esc(t[0])}</option>`).join('') + '<option value="Khác">Khác</option>';
+}
+let tlTimer = null;
+function tlDebounce() { clearTimeout(tlTimer); tlTimer = setTimeout(renderTimeline, 200); }
+let tlLimit = FEED_PAGE_SIZE;
+function tlMore() { tlLimit += FEED_PAGE_SIZE; renderTimeline(false); }
+function toInputDate(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+function setTlPreset(days) {
+  const from = document.getElementById('tlFrom'), to = document.getElementById('tlTo');
+  if (!days) { from.value = ''; to.value = ''; }
+  else { const t = new Date(); const f = new Date(); f.setDate(f.getDate() - days); from.value = toInputDate(f); to.value = toInputDate(t); }
+  renderTimeline();
+}
+
+function renderTimeline(reset = true) {
+  if (reset) tlLimit = FEED_PAGE_SIZE;
+  const q = fold(document.getElementById('tlSearch').value.trim());
+  const from = document.getElementById('tlFrom').value, to = document.getElementById('tlTo').value;
+  const fromTs = from ? new Date(from + 'T00:00:00').getTime() : null;
+  const toTs = to ? new Date(to + 'T23:59:59').getTime() : null;
+  const rangeOn = fromTs !== null || toTs !== null;
+  const cat = document.getElementById('tlCat').value, sent = document.getElementById('tlSent').value, topic = document.getElementById('tlTopic').value;
+  const sortDir = document.getElementById('tlSort').value;
+  const hideUnknown = document.getElementById('tlHideUnknown').checked;
+  const cluster = document.getElementById('tlCluster').checked;
+  let gran = document.getElementById('tlGran').value;
+
+  const base = allRecords.filter(r => {
+    if (cat !== 'ALL' && r._cat !== cat) return false;
+    if (sent !== 'ALL' && r.sentiment !== sent) return false;
+    if (topic !== 'ALL' && r._topic !== topic) return false;
+    if (q) {
+      if (!r._blob) r._blob = fold(`${r.title} ${r.snippet} ${r.source}`);
+      if (!r._blob.includes(q)) return false;
+    }
+    return true;
+  });
+  const knownAll = base.filter(r => r._pub !== null);
+  const known = knownAll.filter(r => (fromTs === null || r._pub >= fromTs) && (toTs === null || r._pub <= toTs));
+  const unknownAll = base.filter(r => r._pub === null);
+  const unknown = (rangeOn || hideUnknown) ? [] : unknownAll;
+
+  const dir = sortDir === 'asc' ? 1 : -1;
+  known.sort((a, b) => dir * (a._pub - b._pub) || b._ts - a._ts);
+
+  // thống kê
+  document.getElementById('tabCountTimeline').innerText = allRecords.filter(r => r._pub !== null).length;
+  const minTs = known.length ? Math.min(...known.map(r => r._pub)) : null;
+  const maxTs = known.length ? Math.max(...known.map(r => r._pub)) : null;
+  const card = (label, val, sub) => `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80"><span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${label}</span><div class="text-xl font-extrabold text-slate-900 mt-1">${val}</div><div class="text-[11px] text-slate-500 mt-0.5">${sub}</div></div>`;
+  document.getElementById('tlStats').innerHTML =
+    card('Có ngày đăng', known.length, `trên ${base.length} tin khớp bộ lọc`) +
+    card('Đăng gần nhất', maxTs ? fmtDate(maxTs) : '-', 'trong kết quả đang xem') +
+    card('Đăng xa nhất', minTs ? fmtDate(minTs) : '-', 'trong kết quả đang xem') +
+    card('Chưa rõ ngày đăng', unknownAll.length, rangeOn ? 'đang ẩn vì lọc theo khoảng ngày' : (hideUnknown ? 'đang ẩn theo lựa chọn' : 'xếp ở cuối danh sách'));
+
+  if (gran === 'auto') {
+    const span = known.length ? (maxTs - minTs) / 864e5 : 0;
+    gran = span <= 31 ? 'day' : span <= 120 ? 'week' : span <= 800 ? 'month' : 'year';
+  }
+
+  // biểu đồ
+  renderTimelineChart(known, gran);
+
+  const clusters = c => cluster ? clusterize(c) : c.map(i => ({ item: i, extras: [] }));
+  const groupsMap = new Map();
+  clusters(known).forEach(c => {
+    const p = periodOf(c.item._pub, gran);
+    if (!groupsMap.has(p.key)) groupsMap.set(p.key, { label: p.label, start: p.start, items: [] });
+    groupsMap.get(p.key).items.push(c);
+  });
+  const groups = Array.from(groupsMap.values()).sort((a, b) => dir * (a.start - b.start));
+  const unknownClusters = clusters(unknown);
+  if (unknownClusters.length) groups.push({ label: 'Chưa rõ ngày đăng', start: 0, items: unknownClusters, unknown: true });
+
+  const totalItems = groups.reduce((n, g) => n + g.items.length, 0);
+  document.getElementById('tlCount').innerText = known.length + unknown.length;
+  document.getElementById('tlNote').innerText = cluster && totalItems !== known.length + unknown.length
+    ? `(gộp còn ${totalItems} mục)` : '';
+
+  const out = document.getElementById('tlResults');
+  if (!totalItems) {
+    out.innerHTML = '<div class="bg-white p-10 rounded-2xl text-center text-slate-400 border border-slate-200">Không có bài nào khớp với bộ lọc này.</div>';
+    document.getElementById('tlMoreWrap').innerHTML = '';
+    return;
+  }
+
+  let budget = tlLimit, rendered = 0, html = '';
+  groups.forEach(g => {
+    if (budget <= 0) return;
+    const shown = g.items.slice(0, budget);
+    budget -= shown.length;
+    rendered += shown.length;
+    const rows = shown.map(c => {
+      const it = c.item;
+      const dateCol = it._pub !== null
+        ? `<div class="w-[74px] shrink-0 text-center" title="Google ghi: ${esc(it.publishedDate)}${it._pubSrc === 'link' ? ' | ngày đoán từ đường dẫn' : ''}${it._pubApprox ? ' | gần đúng' : ''}">
+<div class="text-sm font-extrabold text-slate-800">${it._pubApprox || it._pubSrc === 'link' ? '~' : ''}${pad2(new Date(it._pub).getDate())}/${pad2(new Date(it._pub).getMonth() + 1)}</div>
+<div class="text-[11px] text-slate-400">${new Date(it._pub).getFullYear()}</div></div>`
+        : '<div class="w-[74px] shrink-0 text-center text-slate-300 text-lg">—</div>';
+      return `<div class="flex gap-2 items-start"><div class="pt-3">${dateCol}</div><div class="flex-1 min-w-0">${itemHtml(c, true)}</div></div>`;
+    }).join('');
+    const hidden = g.items.length - shown.length;
+    html += `<details open class="group">
+<summary class="cursor-pointer select-none flex items-center justify-between ${g.unknown ? 'bg-amber-100 hover:bg-amber-200' : 'bg-slate-200/70 hover:bg-slate-200'} rounded-lg px-3 py-2 text-sm font-bold text-slate-700">
+<span><i class="fa-solid fa-chevron-right chev text-[10px] mr-2"></i>${esc(g.label)}</span><span class="text-xs font-mono text-slate-500">${g.items.length}</span>
+</summary>
+<div class="space-y-2 mt-2 mb-4">${rows}${hidden ? `<div class="text-xs text-slate-400 px-2">… còn ${hidden} mục trong nhóm này, bấm "Xem thêm" bên dưới</div>` : ''}</div>
+</details>`;
+  });
+  out.innerHTML = html;
+  const remaining = totalItems - rendered;
+  document.getElementById('tlMoreWrap').innerHTML = remaining > 0
+    ? `<button onclick="tlMore()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow">Xem thêm ${Math.min(remaining, FEED_PAGE_SIZE)} mục (còn ${remaining})</button>` : '';
+}
+
+function renderTimelineChart(known, gran) {
+  if (currentTab !== 'timeline') return;
+  const map = new Map();
+  known.forEach(r => {
+    const p = periodOf(r._pub, gran);
+    if (!map.has(p.key)) map.set(p.key, { label: p.label.replace(/^(Tháng|Năm) /, ''), start: p.start, social: 0, news: 0, alert: 0 });
+    const g = map.get(p.key);
+    if (r._cat === 'SOCIAL') g.social++; else g.news++;
+    if (r.sentiment === 'Cần lưu ý') g.alert++;
+  });
+  const list = Array.from(map.values()).sort((a, b) => a.start - b.start).slice(-40);
+  makeChart('timeline', 'tlChart', {
+    type: 'bar',
+    data: {
+      labels: list.length ? list.map(x => x.label) : ['Chưa có dữ liệu'],
+      datasets: [
+        { label: 'Mạng xã hội', data: list.map(x => x.social), backgroundColor: '#6366f1', stack: 's', borderRadius: 3 },
+        { label: 'Báo chí & Web', data: list.map(x => x.news), backgroundColor: '#10b981', stack: 's', borderRadius: 3 },
+        { label: 'Cần lưu ý', data: list.map(x => x.alert), type: 'line', borderColor: '#ef4444', backgroundColor: '#ef4444', tension: 0.3, pointRadius: 3 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+}
+
+/* ---------- Xuất CSV ---------- */
+function exportToCSV() {
+  if (!allRecords.length) return alert('Chưa có dữ liệu để xuất!');
+  const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const headers = ['Thời gian quét', 'Ngày đăng (Google ghi)', 'Ngày đăng (quy đổi)', 'Nguồn', 'Loại kênh', 'Chủ đề', 'Đánh giá', 'Tiêu đề', 'Tóm tắt', 'Link'];
+  const catName = { SOCIAL: 'Mạng xã hội', PRESS: 'Báo chí & Web', FORUM: 'Diễn đàn', GOV: 'Cổng TTĐT' };
+  const rows = getFiltered().map(r => [q(r.scannedAt), q(r.publishedDate), q(r._pub !== null ? fmtDate(r._pub) : ''), q(r.source), q(catName[r._cat]), q(r._topic), q(r.sentiment), q(r.title), q(r.snippet), q(r.link)]);
+  const csv = '\uFEFF' + [headers.map(q).join(','), ...rows.map(e => e.join(','))].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Bao_Cao_Social_Listening_Trang_An_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+</script>
+</body>
+</html>
